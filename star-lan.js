@@ -232,6 +232,13 @@
     updateHandsMode();
   }
 
+  function isRealMobileUA() {
+    const ua = navigator.userAgent || '';
+    return /iPhone|iPad|iPod|Android|Mobile/i.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+      !!window.StarAndroid;
+  }
+
   function isTouchOrCompact() {
     return (window.matchMedia && (matchMedia('(pointer: coarse)').matches || matchMedia('(max-width: 1024px)').matches)) ||
       'ontouchstart' in window || navigator.maxTouchPoints > 0 || !!window.StarAndroid;
@@ -245,9 +252,121 @@
     if (!ui.save.d.solo) return false;
     if (state.manualHands === false) return false;
     if (state.manualHands === true) return true;
-    if (window.StarAndroid) return true;
+    if (isRealMobileUA()) return true;
     if (document.body.classList.contains('expanded') && isTouchOrCompact()) return true;
     return false;
+  }
+
+  function syncVisualViewport() {
+    const vv = window.visualViewport;
+    const w = Math.max(240, Math.round(vv ? vv.width : window.innerWidth));
+    const h = Math.max(200, Math.round(vv ? vv.height : window.innerHeight));
+    const docEl = document.documentElement;
+    docEl.style.setProperty('--vvw', w + 'px');
+    docEl.style.setProperty('--vvh', h + 'px');
+    stickRectCache = null;
+
+    const landscape = w > h;
+    const lockActive = !!ui && (
+      shouldUseHandsUI() ||
+      (isInRoom() && ui.getState().scene === 'fight') ||
+      (isRealMobileUA() && landscape)
+    );
+    docEl.classList.toggle('mobile-lock', lockActive);
+
+    if (lockActive) {
+      if (window.scrollX !== 0 || window.scrollY !== 0) {
+        try { window.scrollTo(0, 0); } catch {}
+      }
+      // 如果 iOS Safari 在旋转或误触后残留缩放比例 > 1，通过重置 viewport meta 立即拉回 1.0
+      if (vv && vv.scale > 1.02) {
+        const meta = document.querySelector('meta[name="viewport"]');
+        if (meta) {
+          const base = 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+          if (meta.getAttribute('content') !== base) meta.setAttribute('content', base);
+          else {
+            meta.setAttribute('content', base + ' ');
+            meta.setAttribute('content', base);
+          }
+        }
+      }
+    }
+  }
+
+  let viewportLockInstalled = false;
+  function installMobileViewportLock() {
+    if (viewportLockInstalled) return;
+    viewportLockInstalled = true;
+
+    const isEditable = el => !!(el && el.closest && el.closest('input, textarea, [contenteditable="true"]'));
+    const isSelectable = el => !!(el && el.closest && el.closest('input, textarea, .lan-url, [contenteditable="true"]'));
+    const inDialog = el => !!(el && el.closest && el.closest('#s-dialog') && !document.querySelector('.s-mask')?.hidden);
+    const inGamePads = el => !!(el && el.closest && el.closest('#lan-pads, #s-pads'));
+
+    // 1. 屏蔽 iOS Safari 双指捏合/旋转手势（彻底杜绝页面放大）
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) {
+      document.addEventListener(ev, e => {
+        if (isTouchOrCompact()) e.preventDefault();
+      }, { passive: false });
+    }
+
+    // 2. 拦截多指捏合与游戏触控区默认行为（保留所有 pointerdown/pointermove/pointerup 零延迟响应）
+    document.addEventListener('touchstart', e => {
+      if (!isTouchOrCompact()) return;
+      if (e.touches.length > 1 && !isEditable(e.target)) {
+        e.preventDefault();
+        return;
+      }
+      if (inGamePads(e.target)) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // 3. 锁定战斗/横屏下页面滑动与橡皮筋回弹（弹窗内部仍允许单指上下滚动）
+    document.addEventListener('touchmove', e => {
+      if (!isTouchOrCompact()) return;
+      if (e.touches.length > 1) {
+        e.preventDefault();
+        return;
+      }
+      if (inDialog(e.target)) return;
+      if (document.documentElement.classList.contains('mobile-lock') || inGamePads(e.target)) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // 4. 阻止快速双击背景/画布触发 iOS Safari 双击放大（不影响普通按钮点击）
+    let lastTouchEndAt = 0;
+    document.addEventListener('touchend', e => {
+      if (!isTouchOrCompact()) return;
+      const now = performance.now();
+      const interactive = e.target?.closest?.('button, a, input, textarea, [data-cmd]');
+      if (!interactive && now - lastTouchEndAt < 340) {
+        e.preventDefault();
+      }
+      lastTouchEndAt = now;
+    }, { passive: false });
+
+    // 5. 阻止长按弹出菜单与误选文字（保留房间号输入框与联机链接可选可复制）
+    document.addEventListener('dblclick', e => {
+      if (isTouchOrCompact() && !isEditable(e.target)) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('contextmenu', e => {
+      if (isTouchOrCompact() && !isSelectable(e.target)) e.preventDefault();
+    });
+    document.addEventListener('selectstart', e => {
+      if (isTouchOrCompact() && !isSelectable(e.target)) e.preventDefault();
+    });
+
+    // 6. 监听 visualViewport 与输入框收起，实时锁定可见区域并防偏移
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncVisualViewport);
+      window.visualViewport.addEventListener('scroll', syncVisualViewport);
+    }
+    window.addEventListener('focusout', () => {
+      if (isTouchOrCompact()) setTimeout(syncVisualViewport, 80);
+    });
+    syncVisualViewport();
   }
 
   function updateHandsMode() {
@@ -260,6 +379,7 @@
     document.body.classList.toggle('mobile-hands', active);
     const pads = document.getElementById('lan-pads');
     if (pads) pads.hidden = !active;
+    syncVisualViewport();
     updateRotateAndSafariTips();
   }
 
@@ -277,7 +397,8 @@
       const isIOS = /iPhone|iPad|iPod/i.test(ua);
       const isSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
       const standalone = !!window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-      tip.hidden = state.safariTipDismissed || !isSafari || standalone || location.protocol !== 'http:';
+      const inFight = ui?.getState()?.scene === 'fight';
+      tip.hidden = state.safariTipDismissed || !isSafari || standalone || inFight || location.protocol !== 'http:';
     }
   }
 
@@ -1285,6 +1406,17 @@
       });
     }
 
+    const releaseActPointer = pointerId => {
+      const rec = actPointers.get(pointerId);
+      if (!rec) return;
+      actPointers.delete(pointerId);
+      actDownCounts[rec.act] = Math.max(0, actDownCounts[rec.act] - 1);
+      if (actDownCounts[rec.act] === 0) {
+        rec.btnEl.classList.remove('down');
+        ui.releaseKey(rec.code, 'hands');
+      }
+    };
+
     const actToKey = { attack: 'KeyE', jump: 'KeyW', dash: 'KeyQ', skill: 'KeyS', hug: 'Space' };
     pads.querySelectorAll('[data-lan-act]').forEach(btnEl => {
       const act = btnEl.dataset.lanAct;
@@ -1300,18 +1432,23 @@
         if (actDownCounts[act] === 1) ui.pressKey(code, 'hands');
       });
       for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-        btnEl.addEventListener(ev, e => {
-          const rec = actPointers.get(e.pointerId);
-          if (!rec) return;
-          actPointers.delete(e.pointerId);
-          actDownCounts[rec.act] = Math.max(0, actDownCounts[rec.act] - 1);
-          if (actDownCounts[rec.act] === 0) {
-            rec.btnEl.classList.remove('down');
-            ui.releaseKey(rec.code, 'hands');
-          }
-        });
+        btnEl.addEventListener(ev, e => releaseActPointer(e.pointerId));
       }
     });
+
+    // 全局兜底：iOS Safari 多点触控下即使 setPointerCapture 失效或手指滑出按钮，也能可靠松键不卡死
+    for (const ev of ['pointerup', 'pointercancel']) {
+      window.addEventListener(ev, e => {
+        if (e.pointerId === stickPointerId) releaseStick();
+        if (actPointers.has(e.pointerId)) releaseActPointer(e.pointerId);
+      });
+    }
+    window.addEventListener('pointermove', e => {
+      if (e.pointerId === stickPointerId) {
+        e.preventDefault();
+        applyStick(e.clientX, false);
+      }
+    }, { passive: false });
 
     // Also enhance classic #s-pads left direction buttons with continuous slide switching
     const classicLeft = document.querySelector('#s-pads > div:first-child');
@@ -1848,8 +1985,14 @@
   function init(bridge) {
     ui = bridge;
     bindHandsControls();
-    window.addEventListener('resize', () => { stickRectCache = null; updateRotateAndSafariTips(); });
-    window.addEventListener('orientationchange', () => { stickRectCache = null; updateRotateAndSafariTips(); });
+    installMobileViewportLock();
+    const onResize = () => { syncVisualViewport(); updateRotateAndSafariTips(); };
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', () => {
+      onResize();
+      setTimeout(onResize, 160);
+      setTimeout(onResize, 380);
+    });
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && isInRoom() && (!ws || ws.readyState !== WebSocket.OPEN)) {
         reconnectAttempt = 0;
