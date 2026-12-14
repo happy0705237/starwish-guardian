@@ -138,6 +138,8 @@ body.lan-active,body.mobile-hands{overflow:hidden;touch-action:none}
   .lan-qr-box{padding:.55em}
 }
 
+body.mobile-hands:before{display:none}
+
 /* ================= 手机单人双手横屏触控布局 (#lan-pads) ================= */
 #lan-pads{
   display:none;
@@ -154,54 +156,62 @@ body.lan-active,body.mobile-hands{overflow:hidden;touch-action:none}
   touch-action:none;
 }
 
-/* 左手滑动方向垫 */
+/* 左手大热区方向垫（点按左右半区即走，滑动无缝换向） */
 .lp-left{
   display:flex;align-items:flex-end;justify-content:flex-start;pointer-events:auto;
+  padding:20px 18px 8px 8px;
+  margin:-20px -18px -8px -8px;
+  touch-action:none;
 }
 .lp-stick{
   position:relative;
-  width:clamp(132px,22vw,186px);
-  height:clamp(58px,15dvh,74px);
+  width:clamp(162px,23vw,206px);
+  height:clamp(68px,19dvh,84px);
   border-radius:999px;
-  border:3px solid #14102c;
-  background:linear-gradient(180deg,#3d3469e6,#231c42ee);
-  box-shadow:inset 0 0 0 2px #9a88c8,inset 0 -4px #181330,0 4px 12px #090617a0;
+  border:3px solid #14102ccc;
+  background:linear-gradient(180deg,#3d3469cc,#231c42d9);
+  box-shadow:inset 0 0 0 2px #9a88c8b0,inset 0 -4px #181330cc;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 16px;
+  padding:0 22px;
   touch-action:none;
 }
+.lp-stick:after{
+  content:'';position:absolute;top:18%;bottom:18%;left:50%;width:2px;margin-left:-1px;
+  background:#ffffff24;border-radius:2px;pointer-events:none;
+}
 .lp-stick .lp-dir{
-  position:relative;z-index:2;font:bold 22px/1 sans-serif;color:#cfc2ee;
-  pointer-events:none;transition:color .08s,transform .08s;
+  position:relative;z-index:2;font:bold 26px/1 sans-serif;color:#dfd4f8;
+  pointer-events:none;
 }
 .lp-stick[data-active="-1"] .lp-l,
 .lp-stick[data-active="1"] .lp-r{
-  color:#ffe987;transform:scale(1.18);text-shadow:0 0 8px #ffd859;
+  color:#ffe987;transform:scale(1.18);
 }
 .lp-stick[data-active="-1"]{
-  box-shadow:inset 0 0 0 2px #ff9ec4,inset 16px 0 24px #ff6e9f44,0 4px 12px #090617a0;
+  box-shadow:inset 0 0 0 2px #ff9ec4,inset 24px 0 26px #ff6e9f44;
 }
 .lp-stick[data-active="1"]{
-  box-shadow:inset 0 0 0 2px #86e6ff,inset -16px 0 24px #52bfff44,0 4px 12px #090617a0;
+  box-shadow:inset 0 0 0 2px #86e6ff,inset -24px 0 26px #52bfff44;
 }
 .lp-nub{
   position:absolute;top:50%;left:50%;z-index:1;
-  width:clamp(44px,11dvh,56px);height:clamp(44px,11dvh,56px);
+  width:clamp(48px,13dvh,60px);height:clamp(48px,13dvh,60px);
+  margin-left:calc(clamp(48px,13dvh,60px) / -2);
+  margin-top:calc(clamp(48px,13dvh,60px) / -2);
   border-radius:50%;
-  transform:translate(calc(-50% + var(--dx, 0px)),-50%);
+  transform:translate3d(0,0,0);
+  will-change:transform;
   background:radial-gradient(circle at 35% 30%,#fff6c8,#ffbf66 65%,#c96a4a);
   border:2px solid #2b1535;
-  box-shadow:0 2px 8px #0c061eb0;
   pointer-events:none;
-  opacity:.88;
-  transition:transform .04s linear;
+  opacity:.82;
 }
 
-/* 右手手游扇形 5 键区 */
+/* 右手手游黄金大扇形 5 键区（间距 >=14px 防误触） */
 .lp-right{
   position:relative;
-  width:clamp(192px,29vw,236px);
-  height:clamp(138px,39dvh,168px);
+  width:clamp(194px,32vw,236px);
+  height:clamp(142px,40dvh,172px);
   pointer-events:none;
   flex:none;
 }
@@ -209,92 +219,94 @@ body.lan-active,body.mobile-hands{overflow:hidden;touch-action:none}
   position:absolute;
   pointer-events:auto;
   border-radius:50%;
-  border:3px solid #16112d;
+  border:3px solid #16112dd4;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   touch-action:none;
-  box-shadow:inset 0 0 0 2px #ffffff44,inset 0 -3px #00000040,0 4px 10px #0a061aa8;
+  box-shadow:inset 0 0 0 2px #ffffff44,inset 0 -3px #00000038;
   color:#fff8e0;
   padding:0;min-height:0;
   font-family:pixel,'Microsoft YaHei',sans-serif;
-  transition:transform .07s,filter .08s;
+  opacity:.88;
+  transition:transform .06s;
 }
-.lp-btn.down{transform:scale(.93);filter:brightness(1.24)}
+.lp-btn.down{transform:scale(.92);opacity:1;border-color:#fff4a8}
 .lp-btn .lp-ring{
   position:absolute;inset:-4px;border-radius:50%;pointer-events:none;
   mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
 }
 
-/* 1. 攻（最大主圆钮，右下） */
+/* 1. 攻（最大主圆钮，右下角自然拇指位） */
 .lp-atk{
   right:0;bottom:0;
-  width:clamp(62px,18dvh,80px);height:clamp(62px,18dvh,80px);
+  width:clamp(68px,19.5dvh,84px);height:clamp(68px,19.5dvh,84px);
   background:radial-gradient(circle at 35% 28%,#fff2a6,#ffca58 60%,#df7c42);
-  color:#411b35;font-size:clamp(18px,4.5dvh,24px);
+  color:#411b35;font-size:clamp(20px,5.2dvh,26px);
 }
 .lp-atk .lp-ring{
   background:conic-gradient(#78fff6 calc(var(--charge,0) * 1%),transparent 0);
 }
 .lp-atk.charged .lp-ring{
   background:conic-gradient(#ffe55c calc(var(--charge,100) * 1%),transparent 0);
-  filter:drop-shadow(0 0 6px #ffe55c);
 }
 
-/* 2. 跳（攻的左上方） */
+/* 2. 跳（攻正左方，横版手游最顺手的跳+攻连续拇指弧） */
 .lp-jump{
-  right:clamp(70px,20.5dvh,90px);bottom:clamp(52px,14.5dvh,64px);
-  width:clamp(48px,13.5dvh,60px);height:clamp(48px,13.5dvh,60px);
+  right:clamp(82px,23dvh,100px);bottom:clamp(4px,1.5dvh,8px);
+  width:clamp(58px,16.5dvh,72px);height:clamp(58px,16.5dvh,72px);
   background:radial-gradient(circle at 35% 28%,#9fe9ff,#4c96e8 70%,#2a539c);
-  font-size:clamp(15px,3.8dvh,19px);
+  font-size:clamp(17px,4.5dvh,22px);
 }
 
-/* 3. 冲（攻的左侧） */
+/* 3. 冲（跳正上方、攻左上方，充足间距防误触） */
 .lp-dash{
-  right:clamp(70px,20.5dvh,90px);bottom:0;
-  width:clamp(44px,12.2dvh,54px);height:clamp(44px,12.2dvh,54px);
+  right:clamp(76px,21.5dvh,94px);bottom:clamp(76px,21.5dvh,94px);
+  width:clamp(52px,14.5dvh,62px);height:clamp(52px,14.5dvh,62px);
   background:radial-gradient(circle at 35% 28%,#72f3e8,#2a8e9c 70%,#1d4c68);
-  font-size:clamp(14px,3.5dvh,18px);
+  font-size:clamp(15px,4dvh,20px);
 }
 .lp-dash .lp-ring{
   background:conic-gradient(#7efff5 calc(var(--cd,100) * 1%),#1c173866 0);
 }
-.lp-dash.cooling{opacity:.72}
+.lp-dash.cooling{opacity:.66}
 
-/* 4. 技能（攻正上方偏左） */
+/* 4. 技能（攻正上方，拇指上抬即按） */
 .lp-skill{
-  right:clamp(4px,1.5dvh,8px);bottom:clamp(72px,20.8dvh,92px);
-  width:clamp(48px,13.5dvh,60px);height:clamp(48px,13.5dvh,60px);
+  right:clamp(2px,1dvh,6px);bottom:clamp(82px,23.2dvh,100px);
+  width:clamp(54px,15.2dvh,66px);height:clamp(54px,15.2dvh,66px);
   background:radial-gradient(circle at 35% 28%,#ba98ff,#6647a6 70%,#38246b);
   font-size:11px;
 }
-.lp-skill i[data-star]{width:clamp(20px,5.6dvh,26px)}
+.lp-skill i[data-star]{width:clamp(22px,6dvh,28px)}
 .lp-skill small{font-size:10px;line-height:1;color:#ffe694}
-.lp-skill.waiting{opacity:.62;filter:grayscale(.45)}
+.lp-skill.waiting{opacity:.58}
 
-/* 5. 拥抱（扇形外弧左上） */
+/* 5. 拥抱（外弧左上，仅满能量时点按，绝不误触） */
 .lp-bond{
-  right:clamp(126px,36dvh,160px);bottom:clamp(54px,15dvh,66px);
-  width:clamp(44px,12.2dvh,54px);height:clamp(44px,12.2dvh,54px);
+  right:clamp(142px,39.5dvh,174px);bottom:clamp(68px,19.5dvh,86px);
+  width:clamp(48px,13.5dvh,58px);height:clamp(48px,13.5dvh,58px);
   background:radial-gradient(circle at 35% 28%,#ff9dc4,#b5437c 70%,#681f4c);
-  font-size:10px;opacity:.52;
+  font-size:10px;opacity:.58;
 }
-.lp-bond i[data-star]{width:clamp(18px,4.8dvh,22px)}
+.lp-bond i[data-star]{width:clamp(19px,5.2dvh,24px)}
 .lp-bond small{font-size:9px;line-height:1;color:#fff2cc}
 .lp-bond.ready{
-  opacity:1;border-color:#ffe474;
+  opacity:.96;border-color:#ffe474;
   background:radial-gradient(circle at 35% 28%,#fff2a8,#ffb84d 62%,#e35b8a);
   color:#4a1d39;
+  will-change:transform;
   animation:lan-pulse 1s ease-in-out infinite;
 }
 .lp-bond.ready small{color:#4a1d39}
 @keyframes lan-pulse{
-  0%,100%{box-shadow:0 0 0 2px #ffe474,0 0 12px #ffcf54}
-  50%{box-shadow:0 0 0 4px #fff7b8,0 0 20px #ffe56b;transform:scale(1.06)}
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.07)}
 }
 
-/* 横屏模式（含 iPhone/安卓横屏与平板）：沉浸全屏 + 左右拇指安全区浮层 */
+/* 横屏模式（含 iPhone/安卓横屏与平板）：沉浸全屏 + 左右拇指舒适抬高安全区 */
 @media(orientation:landscape){
-  #battle.hands-ui[data-scene=fight]{
+  body #battle.hands-ui[data-scene=fight],
+  body:not(.expanded) #battle.hands-ui[data-scene=fight]{
     width:min(100vw,177.77778dvh);
     font-size:min(1.55vw,2.75dvh);
   }
@@ -304,19 +316,19 @@ body.lan-active,body.mobile-hands{overflow:hidden;touch-action:none}
   #battle.hands-ui[data-scene=fight] #arena{border-radius:0;box-shadow:none}
   #battle.hands-ui[data-scene=fight] #s-team{
     inset:auto auto 0 50%;transform:translateX(-50%);
-    width:clamp(210px,38vw,340px);height:12.5%;border-radius:.55em .55em 0 0;
+    width:clamp(200px,34vw,310px);height:11.5%;border-radius:.55em .55em 0 0;
     border:.1em solid #9f86c8;border-bottom:0;padding:0 .5em;gap:.45em;
     background:#1e1938dc;
   }
   #battle.hands-ui[data-scene=fight] #s-team .skill,
   #battle.hands-ui[data-scene=fight] #s-team .bond{display:none}
-  #battle.hands-ui[data-scene=fight] .ally canvas{width:1.95em}
+  #battle.hands-ui[data-scene=fight] .ally canvas{width:1.9em}
   #battle.hands-ui[data-scene=fight] #lan-pads{
     position:fixed;inset:auto 0 0 0;z-index:10;pointer-events:none;
     justify-content:space-between;align-items:flex-end;
-    padding:0 max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+    padding:0 max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
   }
-  #battle.hands-ui[data-scene=fight] .lan-ping{bottom:13.8%;right:50%;transform:translateX(50%)}
+  #battle.hands-ui[data-scene=fight] .lan-ping{bottom:12.8%;right:50%;transform:translateX(50%)}
 }
 
 /* 竖屏模式（含 390x844, 320x568）：触控区放在战场下方，与战场/HUD 零重叠 */
@@ -326,16 +338,17 @@ body.lan-active,body.mobile-hands{overflow:hidden;touch-action:none}
     justify-content:space-between;align-items:flex-end;gap:.35em;
     padding:0 max(4px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
   }
+  #battle.hands-ui[data-scene=fight] .lp-left{padding:8px 6px;margin:-8px -6px}
   #battle.hands-ui[data-scene=fight] .lp-stick{
-    width:clamp(112px,35vw,156px);height:54px;padding:0 12px;
+    width:clamp(112px,35vw,156px);height:58px;padding:0 14px;
   }
-  #battle.hands-ui[data-scene=fight] .lp-nub{width:38px;height:38px}
+  #battle.hands-ui[data-scene=fight] .lp-nub{width:38px;height:38px;margin-left:-19px;margin-top:-19px}
   #battle.hands-ui[data-scene=fight] .lp-right{
-    width:clamp(164px,54vw,202px);height:122px;
+    width:clamp(168px,54vw,206px);height:132px;
   }
-  #battle.hands-ui[data-scene=fight] .lp-atk{width:56px;height:56px;font-size:18px}
-  #battle.hands-ui[data-scene=fight] .lp-jump{width:44px;height:44px;right:62px;bottom:48px;font-size:15px}
-  #battle.hands-ui[data-scene=fight] .lp-dash{width:42px;height:42px;right:62px;bottom:0;font-size:14px}
-  #battle.hands-ui[data-scene=fight] .lp-skill{width:44px;height:44px;right:4px;bottom:64px}
-  #battle.hands-ui[data-scene=fight] .lp-bond{width:42px;height:42px;right:114px;bottom:48px}
+  #battle.hands-ui[data-scene=fight] .lp-atk{width:56px;height:56px;font-size:18px;right:0;bottom:0}
+  #battle.hands-ui[data-scene=fight] .lp-jump{width:48px;height:48px;right:64px;bottom:2px;font-size:15px}
+  #battle.hands-ui[data-scene=fight] .lp-dash{width:44px;height:44px;right:62px;bottom:62px;font-size:14px}
+  #battle.hands-ui[data-scene=fight] .lp-skill{width:46px;height:46px;right:2px;bottom:66px}
+  #battle.hands-ui[data-scene=fight] .lp-bond{width:42px;height:42px;right:116px;bottom:56px}
 }

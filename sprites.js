@@ -430,5 +430,11 @@
     ctx.drawImage(image,-32,-52);
     ctx.restore();
   }
-  window.LoveSprites = {draw};
+  function prewarm(id, level, pose, frame) {
+    const wardrobe = id ? boy : girl;
+    const outfit = wardrobe[level] || wardrobe[0];
+    const key = [id,level,pose,frame,0].join(':');
+    if(!atlas.has(key)) atlas.set(key, makeCel(id,outfit,pose,frame,false));
+  }
+  window.LoveSprites = {draw, prewarm};
 })();

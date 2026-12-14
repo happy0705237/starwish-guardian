@@ -70,11 +70,15 @@
       c.restore();
     }
     function rotor(x,y,r,t){
+      c.save();c.translate(R(x),R(y));
       for(let j=0;j<4;j++){
-        const a=t*.55+j*PI*.5,dx=cos(a),dy=sin(a);
-        line(x,y,x+dx*r,y+dy*r,'#693652',3);
-        for(let k=9;k<r;k++)line(x+dx*k,y+dy*k,x+dx*k-7*dy,y+dy*k+7*dx,k%6?'#fff1bc':'#d38761',2);
+        c.save();c.rotate(t*.55+j*PI*.5);
+        c.fillStyle='#fff1bc';c.fillRect(9,0,r-9,7);
+        c.fillStyle='#d38761';for(let k=12;k<r;k+=6)c.fillRect(k,0,2,7);
+        c.fillStyle='#693652';c.fillRect(0,-1,r,3);
+        c.restore();
       }
+      c.restore();
       oval(x,y,6,6,'#8b4253');oval(x,y,4,4,'#ffc567');star(x,y,2);
     }
     function coral(x,y,s){
@@ -221,8 +225,8 @@
     });
     const {rotor,box,star,line}=art(c);
     if(zone===4)rotor([493,125,439][act],159,65,t);
-    if(zone===3&&rift)for(let j=0;j<14;j++)for(let i=0;i<84;i++){
-      const a=i*.07+t+j*.4,r=11+j*16;box(320+cos(a)*r,245+sin(a)*r*.19,3,1,'#bafaff80');
+    if(zone===3&&rift)for(let j=0;j<14;j++)for(let i=0;i<84;i+=2){
+      const a=i*.07+t+j*.4,r=11+j*16;box(320+cos(a)*r,245+sin(a)*r*.19,4,1,'#bafaff80');
     }
     for(let i=0;i<52;i++){
       const x=(i*89+t*(9+i%7))%646,y=(i*57+t*(zone===4||zone===0?19:7))%304;

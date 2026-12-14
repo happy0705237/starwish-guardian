@@ -596,5 +596,12 @@
     }
     ctx.restore();
   }
-  window.StarCreatures={draw};
+  function prewarm(kind,f=0){
+    if(!Object.hasOwn(painters,kind))return;
+    const boss=kind==='fox'||kind==='dragon'||kind==='eclipse';
+    const count=boss?16:12,idx=f%count,q=idx*twopi/count;
+    const key=[kind,idx,0,0,0,0].join(':');
+    if(!frames.has(key))frames.set(key,makeFrame(kind,boss,{q,wind:0,hot:false,down:false,blink:false}));
+  }
+  window.StarCreatures={draw,prewarm};
 })();

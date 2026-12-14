@@ -37,7 +37,7 @@
     showQr: false,
     pendingRoom: '',
     waitingPeer: false,
-    manualHands: false,
+    manualHands: null, // null = auto (on for Android/expanded/LAN), true = force on, false = force classic
     rotateDismissed: false,
     safariTipDismissed: false,
   };
@@ -68,9 +68,12 @@
   // Hands UI runtime state
   let stickPointerId = null;
   let stickDir = 0;
+  let stickRectCache = null;
   const actPointers = new Map(); // pointerId -> action
   const actDownCounts = { attack: 0, jump: 0, dash: 0, skill: 0, hug: 0 };
   let lastSkillIcon = '';
+  let handsEls = null;
+  let handsPrev = null;
 
   const isSupported = () => location.protocol === 'http:' || location.protocol === 'https:' || !!window.StarAndroid;
   const isInRoom = () => state.mode !== 'idle' && !!state.room;
@@ -239,8 +242,11 @@
     const { scene } = ui.getState();
     if (scene !== 'fight') return false;
     if (isInRoom()) return true;
-    if (state.manualHands && ui.save.d.solo) return true;
-    if (document.body.classList.contains('expanded') && ui.save.d.solo && isTouchOrCompact()) return true;
+    if (!ui.save.d.solo) return false;
+    if (state.manualHands === false) return false;
+    if (state.manualHands === true) return true;
+    if (window.StarAndroid) return true;
+    if (document.body.classList.contains('expanded') && isTouchOrCompact()) return true;
     return false;
   }
 
@@ -1212,19 +1218,32 @@
   function bindHandsControls() {
     const pads = document.getElementById('lan-pads');
     if (!pads) return;
+    const leftZone = pads.querySelector('.lp-left');
     const stick = pads.querySelector('[data-stick]');
     const nub = pads.querySelector('.lp-nub');
+    handsEls = {
+      pads,
+      atkBtn: pads.querySelector('.lp-atk'),
+      dashBtn: pads.querySelector('.lp-dash'),
+      skillBtn: pads.querySelector('.lp-skill'),
+      skillIcon: pads.querySelector('.lp-skill i[data-star]'),
+      skillSmall: pads.querySelector('.lp-skill small'),
+      bondBtn: pads.querySelector('.lp-bond'),
+      bondSmall: pads.querySelector('.lp-bond small'),
+    };
+    handsPrev = { charge: -1, charged: null, cd: -1, cooling: null, skWait: null, skText: '', bReady: null, bText: '' };
 
-    function applyStick(clientX) {
-      const rect = stick.getBoundingClientRect();
+    function applyStick(clientX, isInitial = false) {
+      const rect = stickRectCache || stick.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
-      const maxOffset = Math.max(18, rect.width / 2 - 24);
+      const maxOffset = Math.max(22, rect.width / 2 - 28);
       const rawDx = clientX - cx;
       const clamped = Math.max(-maxOffset, Math.min(maxOffset, rawDx));
-      const dead = rect.width * 0.12;
+      // 首次落指死区更小，点按左/右半区立刻响应；拖动时防中心微抖
+      const dead = rect.width * (isInitial ? 0.05 : 0.08);
       const nextDir = rawDx < -dead ? -1 : rawDx > dead ? 1 : 0;
-      nub.style.setProperty('--dx', clamped.toFixed(1) + 'px');
-      stick.dataset.active = String(nextDir);
+      nub.style.transform = 'translate3d(' + clamped.toFixed(1) + 'px,0,0)';
+      if (stick.dataset.active !== String(nextDir)) stick.dataset.active = String(nextDir);
       if (nextDir !== stickDir) {
         if (stickDir === -1) ui.releaseKey('KeyA', 'stick');
         if (stickDir === 1) ui.releaseKey('KeyD', 'stick');
@@ -1237,28 +1256,31 @@
     function releaseStick() {
       if (stickPointerId == null) return;
       stickPointerId = null;
-      nub.style.setProperty('--dx', '0px');
+      stickRectCache = null;
+      nub.style.transform = 'translate3d(0,0,0)';
       stick.dataset.active = '0';
       if (stickDir === -1) ui.releaseKey('KeyA', 'stick');
       if (stickDir === 1) ui.releaseKey('KeyD', 'stick');
       stickDir = 0;
     }
 
-    stick.addEventListener('pointerdown', e => {
+    const stickHost = leftZone || stick;
+    stickHost.addEventListener('pointerdown', e => {
       if (e.button > 0) return;
       e.preventDefault();
       ui.audio.unlock();
       stickPointerId = e.pointerId;
-      try { stick.setPointerCapture(e.pointerId); } catch {}
-      applyStick(e.clientX);
+      stickRectCache = stick.getBoundingClientRect();
+      try { stickHost.setPointerCapture(e.pointerId); } catch {}
+      applyStick(e.clientX, true);
     });
-    stick.addEventListener('pointermove', e => {
+    stickHost.addEventListener('pointermove', e => {
       if (e.pointerId !== stickPointerId) return;
       e.preventDefault();
-      applyStick(e.clientX);
+      applyStick(e.clientX, false);
     });
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-      stick.addEventListener(ev, e => {
+      stickHost.addEventListener(ev, e => {
         if (e.pointerId === stickPointerId) releaseStick();
       });
     }
@@ -1331,10 +1353,12 @@
   function clearHandsInput() {
     stickPointerId = null;
     stickDir = 0;
+    stickRectCache = null;
     const stick = document.querySelector('#lan-pads [data-stick]');
     if (stick) {
       stick.dataset.active = '0';
-      stick.querySelector('.lp-nub')?.style.setProperty('--dx', '0px');
+      const nub = stick.querySelector('.lp-nub');
+      if (nub) nub.style.transform = 'translate3d(0,0,0)';
     }
     actPointers.clear();
     for (const k of Object.keys(actDownCounts)) actDownCounts[k] = 0;
@@ -1342,56 +1366,78 @@
   }
 
   function updateHandsHUD(game) {
-    if (!shouldUseHandsUI() || !game) return;
-    const pads = document.getElementById('lan-pads');
+    if (!shouldUseHandsUI() || !game || !handsEls) return;
+    const { pads, atkBtn, dashBtn, skillBtn, skillIcon, skillSmall, bondBtn, bondSmall } = handsEls;
     if (!pads || pads.hidden) return;
     const role = isInRoom() ? myRole() : 0;
     const h = game.team?.[role];
     if (!h) return;
 
-    // 1. Attack charge ring
-    const atkBtn = pads.querySelector('.lp-atk');
+    // 1. Attack charge ring (diff-only to prevent per-frame Skia mask repaint)
     if (atkBtn) {
       const limit = (items[h.kit[0]]?.hold || 0.5) * (game.holdRate || 1);
       const pct = h.wind > 0 ? Math.min(100, Math.round((h.wind / limit) * 100)) : 0;
-      atkBtn.style.setProperty('--charge', String(pct));
-      atkBtn.classList.toggle('charged', pct >= 100);
+      if (handsPrev.charge !== pct) {
+        handsPrev.charge = pct;
+        atkBtn.style.setProperty('--charge', String(pct));
+      }
+      const charged = pct >= 100;
+      if (handsPrev.charged !== charged) {
+        handsPrev.charged = charged;
+        atkBtn.classList.toggle('charged', charged);
+      }
     }
 
-    // 2. Dash cooldown ring
-    const dashBtn = pads.querySelector('.lp-dash');
+    // 2. Dash cooldown ring (diff-only)
     if (dashBtn) {
       const cdMax = 1.1 * (game.dashRate || 1);
       const readyPct = h.dashCD > 0 ? Math.max(0, Math.round((1 - h.dashCD / cdMax) * 100)) : 100;
-      dashBtn.style.setProperty('--cd', String(readyPct));
-      dashBtn.classList.toggle('cooling', h.dashCD > 0);
+      if (handsPrev.cd !== readyPct) {
+        handsPrev.cd = readyPct;
+        dashBtn.style.setProperty('--cd', String(readyPct));
+      }
+      const cooling = h.dashCD > 0;
+      if (handsPrev.cooling !== cooling) {
+        handsPrev.cooling = cooling;
+        dashBtn.classList.toggle('cooling', cooling);
+      }
     }
 
-    // 3. Skill icon & cooldown
-    const skillBtn = pads.querySelector('.lp-skill');
+    // 3. Skill icon & cooldown (diff-only)
     if (skillBtn) {
       const skillId = h.kit[2] || 'meteor';
       if (skillId !== lastSkillIcon) {
         lastSkillIcon = skillId;
-        const iEl = skillBtn.querySelector('i[data-star]');
-        if (iEl) {
-          iEl.dataset.star = skillId;
-          iEl.style.backgroundImage = 'url("' + StarIcons.icon(skillId) + '")';
+        if (skillIcon) {
+          skillIcon.dataset.star = skillId;
+          skillIcon.style.backgroundImage = 'url("' + StarIcons.icon(skillId) + '")';
         }
       }
       const blocked = game.barrier && skillId === 'meteor';
-      skillBtn.classList.toggle('waiting', !!h.cd || !h.hp || !!blocked);
-      const sm = skillBtn.querySelector('small');
-      if (sm) sm.textContent = !h.hp ? '倒下' : h.cd > 0 ? Math.ceil(h.cd) + 's' : blocked ? '破盾' : '就绪';
+      const waiting = !!h.cd || !h.hp || !!blocked;
+      if (handsPrev.skWait !== waiting) {
+        handsPrev.skWait = waiting;
+        skillBtn.classList.toggle('waiting', waiting);
+      }
+      const txt = !h.hp ? '倒下' : h.cd > 0 ? Math.ceil(h.cd) + 's' : blocked ? '破盾' : '就绪';
+      if (skillSmall && handsPrev.skText !== txt) {
+        handsPrev.skText = txt;
+        skillSmall.textContent = txt;
+      }
     }
 
-    // 4. Bond energy & pulse
-    const bondBtn = pads.querySelector('.lp-bond');
+    // 4. Bond energy & pulse (diff-only)
     if (bondBtn) {
       const ready = game.charge >= 100;
-      bondBtn.classList.toggle('ready', ready);
-      const sm = bondBtn.querySelector('small');
-      if (sm) sm.textContent = ready ? (game.near ? '拥抱!' : '靠近') : Math.floor(game.charge) + '%';
+      if (handsPrev.bReady !== ready) {
+        handsPrev.bReady = ready;
+        bondBtn.classList.toggle('ready', ready);
+      }
+      const txt = ready ? (game.near ? '拥抱!' : '靠近') : Math.floor(game.charge) + '%';
+      if (bondSmall && handsPrev.bText !== txt) {
+        handsPrev.bText = txt;
+        bondSmall.textContent = txt;
+      }
     }
   }
 
@@ -1737,9 +1783,10 @@
         return true;
       }
       case 'toggleHands': {
-        state.manualHands = !state.manualHands;
+        const currentOn = shouldUseHandsUI();
+        state.manualHands = !currentOn;
         updateHandsMode();
-        ui.toast(state.manualHands ? '已切换：手游双手布局' : '已切换：经典触控键位');
+        ui.toast(state.manualHands ? '已切换：手游双手大键布局' : '已切换：经典触控键位');
         if (ui.getState().menu) ui.show(ui.getState().menu, true);
         return true;
       }
@@ -1801,18 +1848,14 @@
   function init(bridge) {
     ui = bridge;
     bindHandsControls();
-    window.addEventListener('resize', updateRotateAndSafariTips);
-    window.addEventListener('orientationchange', updateRotateAndSafariTips);
+    window.addEventListener('resize', () => { stickRectCache = null; updateRotateAndSafariTips(); });
+    window.addEventListener('orientationchange', () => { stickRectCache = null; updateRotateAndSafariTips(); });
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && isInRoom() && (!ws || ws.readyState !== WebSocket.OPEN)) {
         reconnectAttempt = 0;
         connectWs(() => sendRaw({ t: 'rejoin', room: state.room, token: state.token }));
       }
     });
-    // In Android host APK, auto-enter expanded landscape for fullscreen immersion
-    if (window.StarAndroid) {
-      document.body.classList.add('expanded');
-    }
     updateHeaderBadge();
     checkAutoJoin();
   }

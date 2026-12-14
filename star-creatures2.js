@@ -8,8 +8,29 @@
   const honey=['#8a333e','#dd702f',gold,sun],tide=['#271e6d','#3753bc','#329ee3','#70f6ff'];
   const pearl=['#5b5694','#ae9fe0','#ddedff',shine],bud=['#962657','#ec4675','#ff96a3','#fff4d7'];
   const leaf=['#214356','#138779','#60d389','#dbff9b'];
-  let g;
-  const box=(c,x,y,w=1,h=1)=>{g.fillStyle=c;g.fillRect(R(x),R(y),w,h)};
+  let g,buf=null;
+  const colors=new Map();
+  function pixelColor(c){
+    let v=colors.get(c);
+    if(v===undefined){
+      const s=c.length===4?c[1]+c[1]+c[2]+c[2]+c[3]+c[3]:c.slice(1);
+      const n=parseInt(s,16);
+      v=new Uint32Array(new Uint8Array([(n>>16)&255,(n>>8)&255,n&255,255]).buffer)[0];
+      colors.set(c,v);
+    }
+    return v;
+  }
+  const box=(c,x,y,w=1,h=1)=>{
+    if(buf){
+      const col=pixelColor(c);
+      let x0=R(x)+buf.ox,y0=R(y)+buf.oy,x1=x0+R(w),y1=y0+R(h);
+      if(x0<0)x0=0;if(y0<0)y0=0;if(x1>buf.w)x1=buf.w;if(y1>buf.h)y1=buf.h;
+      if(x0>=x1||y0>=y1)return;
+      for(let yy=y0;yy<y1;yy++)buf.data.fill(col,yy*buf.w+x0,yy*buf.w+x1);
+      return;
+    }
+    g.fillStyle=c;g.fillRect(R(x),R(y),w,h);
+  };
   function oval(c,x,y,w,h=w){
     for(let j=-h;j<=h;j++){
       const dx=Math.floor((w+.4)*Math.sqrt(1-(j/(h+.3))**2));
@@ -317,24 +338,41 @@
   }
   const paint={whale,stag,phoenix,jelly,crab,bee,vine,cloudling,sentinel};
   function frame(kind,size,s){
-    const cv=document.createElement('canvas');cv.width=size;cv.height=size===48?48:104;
-    g=cv.getContext('2d',{willReadFrequently:true});g.translate(size/2,cv.height/2);
+    const h=size===48?48:104;
+    const cv=document.createElement('canvas');cv.width=size;cv.height=h;
+    const ctx=cv.getContext('2d');
+    const pic=ctx.createImageData(size,h);
+    const data=pic.data,u32=new Uint32Array(data.buffer);
+    buf={w:size,h,data:u32,ox:size>>1,oy:h>>1};
     paint[kind](s);
-    const pic=g.getImageData(0,0,size,cv.height),data=pic.data,copy=new Uint32Array(data.buffer).slice();
-    for(let i=size;i<copy.length-size;i++){
-      const k=i*4;
-      if(!copy[i]&&(copy[i+1]||copy[i-1]||copy[i-size]||copy[i+size])){
-        const color=s.hot?(kind==='whale'?[74,236,255]:[255,194,62]):[32,21,48];
-        data.set([...color,255],k);
-      }
-      if(s.down&&data[k+3]){
-        const avg=(data[k]+data[k+1]+data[k+2])/3;
-        for(let j=k;j<k+3;j++)data[j]=data[j]*.33+avg*.67;
+    buf=null;
+    const copy=u32.slice();
+    const rimCol=pixelColor(s.hot?(kind==='whale'?'#4aecff':'#ffc23e'):'#201530');
+    for(let y=1;y<h-1;y++){
+      const row=y*size;
+      for(let i=row+1;i<row+size-1;i++){
+        if(!copy[i]&&(copy[i+1]||copy[i-1]||copy[i-size]||copy[i+size]))u32[i]=rimCol;
       }
     }
-    g.putImageData(pic,0,0);g=null;return cv;
+    if(s.down){
+      for(let i=0;i<data.length;i+=4){
+        if(!data[i+3])continue;
+        const avg=(data[i]+data[i+1]+data[i+2])/3;
+        data[i]=data[i]*.33+avg*.67;data[i+1]=data[i+1]*.33+avg*.67;data[i+2]=data[i+2]*.33+avg*.67;
+      }
+    }
+    ctx.putImageData(pic,0,0);return cv;
+  }
+  const legacyPrewarm=window.StarCreatures.prewarm;
+  function warmKind(kind,f){
+    if(!Object.hasOwn(paint,kind))return legacyPrewarm?.(kind,f);
+    const big=['whale','stag','phoenix'].includes(kind),n=big?16:12;
+    const idx=f%n,q=idx*TAU/n;
+    const key=[kind,idx,0,0,0,0].join(':');
+    if(!frames.has(key))frames.set(key,frame(kind,big?120:48,{q,hot:false,wind:0,blink:false,down:false}));
   }
   let tint;
+  window.StarCreatures.prewarm=warmKind;
   window.StarCreatures.draw=(ctx,o)=>{
     const {kind,x=0,y=0,t=0,dir=-1,wind=0,rage=false,flash=0}=o;
     if(!Object.hasOwn(paint,kind))return legacy(ctx,o);

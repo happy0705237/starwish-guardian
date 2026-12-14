@@ -7,10 +7,52 @@
   const root=$('#battle'),canvas=$('#combat'),ctx=canvas.getContext('2d'),view=new StarView(canvas);
   const hub=$('#hub'),dialog=$('#s-dialog'),mask=$('.s-mask'),call=$('#s-call');
   const oldNodes=[[77,221],[168,153],[261,217],[361,134],[451,226],[559,142]];
-  const pressed=new Set(),held=new Map(),pointers=new Map();
+  const pressed=new Set(),held=new Map(),pointers=new Map(),pushEls=new Map();
   const position=([x,y])=>'left:'+x/6.4+'%;top:'+y/3.6+'%';
-  let scene='',game=null,menu='',params=[],backTo='',time=0,prev=0,acc=0,delay=0,toastId,tip='',ttl=0,homeStamp='';
-  let homeData=null,pending=null,ending=null,endingTime=0,voyage=null;
+  let scene='',game=null,menu='',params=[],backTo='',time=0,prev=0,lastDraw=0,acc=0,delay=0,toastId,tip='',ttl=0,homeStamp='';
+  let homeData=null,pending=null,ending=null,endingTime=0,voyage=null,warmTimer=0;
+  let hud=null,hudCache=null;
+  const isMobileTouch=()=>!!window.StarAndroid||(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
+  function rebuildPushCache(){
+    pushEls.clear();
+    for(const el of all('[data-push]')){
+      const k=el.dataset.push;
+      let list=pushEls.get(k);
+      if(!list){list=[];pushEls.set(k,list)}
+      list.push(el);
+    }
+  }
+  function stopPrewarm(){if(warmTimer){clearTimeout(warmTimer);warmTimer=0}}
+  function prewarmBattle(g){
+    stopPrewarm();
+    if(!g)return;
+    const tasks=[];
+    const lv=g.level;
+    for(let id=0;id<2;id++){
+      const outfit=g.outfits[id]??lv.outfit;
+      for(let f=0;f<12;f++)tasks.push(()=>LoveSprites.prewarm?.(id,outfit,'run',f));
+      tasks.push(()=>LoveSprites.prewarm?.(id,outfit,'jump',0));
+      tasks.push(()=>LoveSprites.prewarm?.(id,outfit,'fall',0));
+      tasks.push(()=>LoveSprites.prewarm?.(id,outfit,'fall',1));
+    }
+    const kinds=new Set();
+    if(lv.boss)kinds.add(lv.boss);
+    if(lv.waves)for(const w of lv.waves)for(const k of w)kinds.add(k);
+    for(const e of g.enemies)kinds.add(e.kind);
+    for(const kind of kinds){
+      const count=['fox','dragon','eclipse','whale','stag','phoenix'].includes(kind)?16:12;
+      for(let f=0;f<count;f++)tasks.push(()=>StarCreatures.prewarm?.(kind,f));
+    }
+    let idx=0;
+    const pump=()=>{
+      warmTimer=0;
+      if(scene!=='fight'||game!==g||idx>=tasks.length)return;
+      const t0=performance.now();
+      while(idx<tasks.length&&performance.now()-t0<4)tasks[idx++]();
+      if(idx<tasks.length)warmTimer=setTimeout(pump,16);
+    };
+    warmTimer=setTimeout(pump,20);
+  }
   const refresh=()=>{if(scene==='home')cottage(true);else{header();if(scene==='map')atlas()}};
   const clear=()=>{if(game&&!game.isMirror)for(const h of game.team){h.wind=0;h.used=false;h.pending=null}
     pressed.clear();held.clear();pointers.clear();StarLan.clearHandsInput();all('.down').forEach(b=>b.classList.remove('down'))};
@@ -39,7 +81,7 @@
     for(const el of all('.s-modes button')){
       el.setAttribute('aria-pressed',String((el.dataset.cmd==='solo')===d.solo));
     }
-    paint($('header'));paint($('footer'));
+    paint($('header'));paint($('footer'));rebuildPushCache();
   }
   function hide(){
     menu='';params=[];pending=null;ending=null;voyage=null;mask.hidden=true;dialog.replaceChildren();audio.pause(false);clear();acc=0;prev=performance.now();
@@ -55,7 +97,9 @@
       name==='night'?NightView.entrance(save):name==='kitchen'?StarExtras.kitchen(save):name==='trial'?StarExtras.trial(save,args[0]):
       name==='transfer'||name==='confirmImport'?StarExtras.transfer(save,pending):build(save,game,name,args);
     if(['gear','pause','help'].includes(name)){
-      const toggle='<div class="assist-row"><button role="switch" aria-checked="'+d.autoAttack+'" data-cmd="autoAttack">自动普攻辅助　'+(d.autoAttack?'开':'关')+'</button></div>';
+      const handsBtn=(name==='pause'&&d.solo&&!StarLan.isInRoom()&&isMobileTouch())
+        ?'<button role="switch" aria-checked="'+StarLan.shouldUseHandsUI()+'" data-cmd="lan:toggleHands">手游大键布局　'+(StarLan.shouldUseHandsUI()?'开':'关')+'</button>':'';
+      const toggle='<div class="assist-row" style="gap:.55em;flex-wrap:wrap"><button role="switch" aria-checked="'+d.autoAttack+'" data-cmd="autoAttack">自动普攻辅助　'+(d.autoAttack?'开':'关')+'</button>'+handsBtn+'</div>';
       page.body=name==='gear'?page.body.replace('<div class="gear-main">',toggle+'<div class="gear-main">'):toggle+page.body;
     }
     const {title,body,ico,wide}=page;
@@ -161,7 +205,16 @@
     $('#s-team').innerHTML=ally(a)+skill(a)+`<button class="bond" data-push="Space">${icon('bond')}<span>拥抱 <small></small>${meter(0,100)}</span></button>`+skill(b)+ally(b);
     $('.bond').title=game.combo.name+' · '+game.combo.text;
     all('.ally canvas').forEach((el,id)=>LoveSprites.draw(el.getContext('2d'),{id,x:18,y:49,dir:id?-1:1,level:game.outfits[id]??l.outfit}));
-    paint($('#s-team'));updateHUD();StarLan.updateHandsMode();StarLan.updateHandsHUD(game);
+    paint($('#s-team'));rebuildPushCache();
+    hud={
+      stageB:$('.s-stage b'),stageSpan:$('.s-stage span'),enemyBox:$('#enemy-info'),
+      enemySpan:null,bossHp:null,bossStag:null,isBoss:null,
+      allies:[0,1].map(id=>{const el=$('.a'+id);return {hp:el.querySelector('span'),bar:el.querySelector('u')}}),
+      skills:[0,1].map(id=>{const el=$('.k'+id);return {btn:el,small:el.querySelector('small')}}),
+      bondBtn:$('.bond'),bondBar:$('.bond u'),bondSmall:$('.bond small')
+    };
+    hudCache={stageB:'',stageSpan:'',enemyText:'',bossHp:'',bossStag:'',hp:['',''],hpW:['',''],skW:[null,null],skT:['',''],bondR:null,bondW:'',bondT:'',callHidden:null,callText:''};
+    updateHUD();StarLan.updateHandsMode();StarLan.updateHandsHUD(game);prewarmBattle(game);
   }
   function prepare(trial,retry){
     if(StarLan.isHost()){
@@ -190,33 +243,54 @@
   }
   const set=(el,value)=>{if(el.textContent!==value)el.textContent=value};
   function updateHUD(){
-    const e=game.enemies[0],box=$('#enemy-info'),boss=!!game.level.boss&&!game.has('hall');
-    if(!box.firstChild||box.classList.contains('boss')!==boss){
+    if(!hud||!game)return;
+    const e=game.enemies[0],box=hud.enemyBox,boss=!!game.level.boss&&!game.has('hall');
+    if(hud.isBoss!==boss){
+      hud.isBoss=boss;
       box.className=boss?'boss':'';
       box.innerHTML=boss?'<span></span><div class="boss-bars"><u></u><b></b></div>':'<span></span>';
+      hud.enemySpan=box.querySelector('span');
+      hud.bossHp=box.querySelector('.boss-bars u');
+      hud.bossStag=box.querySelector('.boss-bars b');
+      hudCache.enemyText='';hudCache.bossHp='';hudCache.bossStag='';
     }
-    if(game.endless)set($('.s-stage b'),'∞ '+game.round);
-    if(!game.endless)set($('.s-stage span'),game.scene.name);
+    if(game.endless){
+      const sb='∞ '+game.round;
+      if(hudCache.stageB!==sb){hudCache.stageB=sb;hud.stageB.textContent=sb}
+    }else{
+      const ss=game.scene.name;
+      if(hudCache.stageSpan!==ss){hudCache.stageSpan=ss;hud.stageSpan.textContent=ss}
+    }
     if(boss&&e){
-      set($('#enemy-info span'),(game.endless?'':'第 '+(game.act+1)+'/3 幕 · ')+(e.rage&&!game.barrier?'Ⅱ':'Ⅰ')+'　'+e.hp+' / '+e.max);
-      $('.boss-bars u').style.width=(e.hp/e.max*100)+'%';
-      $('.boss-bars b').style.width=(e.stagger/e.limit*100)+'%';
+      const et=(game.endless?'':'第 '+(game.act+1)+'/3 幕 · ')+(e.rage&&!game.barrier?'Ⅱ':'Ⅰ')+'　'+e.hp+' / '+e.max;
+      if(hudCache.enemyText!==et){hudCache.enemyText=et;hud.enemySpan.textContent=et}
+      const hpW=(e.hp/e.max*100).toFixed(1)+'%';
+      if(hudCache.bossHp!==hpW){hudCache.bossHp=hpW;hud.bossHp.style.width=hpW}
+      const stW=(e.stagger/e.limit*100).toFixed(1)+'%';
+      if(hudCache.bossStag!==stW){hudCache.bossStag=stW;hud.bossStag.style.width=stW}
     }else if(!boss){
       const progress=game.endless?'第 '+game.round+' 波 · '+StarNight.weather[game.chart.climate][0]:'第 '+(game.act+1)+'/3 幕';
-      set($('#enemy-info span'),progress+'　'+(game.endless?game.pickup?'☆ 未拾取':'★ 已拾取':game.objective()));
+      const et=progress+'　'+(game.endless?game.pickup?'☆ 未拾取':'★ 已拾取':game.objective());
+      if(hudCache.enemyText!==et){hudCache.enemyText=et;hud.enemySpan.textContent=et}
     }
     for(const h of game.team){
-      const a=$('.a'+h.id),k=$('.k'+h.id);
-      set(a.querySelector('span'),h.hp+'/'+h.max);
-      a.querySelector('u').style.width=(100*h.hp/h.max)+'%';
+      const i=h.id,a=hud.allies[i],k=hud.skills[i];
+      const hpStr=h.hp+'/'+h.max;
+      if(hudCache.hp[i]!==hpStr){hudCache.hp[i]=hpStr;a.hp.textContent=hpStr}
+      const hpW=(100*h.hp/h.max).toFixed(1)+'%';
+      if(hudCache.hpW[i]!==hpW){hudCache.hpW[i]=hpW;a.bar.style.width=hpW}
       const blocked=game.barrier&&h.kit[2]==='meteor';
-      k.classList.toggle('waiting',!!h.cd||!h.hp||!!blocked);
-      set(k.querySelector('small'),!h.hp?'倒下':h.cd?Math.ceil(h.cd)+' s':blocked?'先破盾':h.id&&d.solo?'自动':h.id?'↓ 就绪':'S 就绪');
+      const wait=!!h.cd||!h.hp||!!blocked;
+      if(hudCache.skW[i]!==wait){hudCache.skW[i]=wait;k.btn.classList.toggle('waiting',wait)}
+      const skT=!h.hp?'倒下':h.cd?Math.ceil(h.cd)+' s':blocked?'先破盾':i&&d.solo?'自动':i?'↓ 就绪':'S 就绪';
+      if(hudCache.skT[i]!==skT){hudCache.skT[i]=skT;k.small.textContent=skT}
     }
     const ready=game.charge>=100;
-    $('.bond').classList.toggle('ready',ready);
-    $('.bond u').style.width=game.charge+'%';
-    set($('.bond small'),ready?game.near?'就绪':'靠近':Math.floor(game.charge)+'%');
+    if(hudCache.bondR!==ready){hudCache.bondR=ready;hud.bondBtn.classList.toggle('ready',ready)}
+    const bw=Math.round(game.charge)+'%';
+    if(hudCache.bondW!==bw){hudCache.bondW=bw;hud.bondBar.style.width=bw}
+    const bt=ready?game.near?'就绪':'靠近':Math.floor(game.charge)+'%';
+    if(hudCache.bondT!==bt){hudCache.bondT=bt;hud.bondSmall.textContent=bt}
     let msg=ttl>0?tip:'';
     if(game.started&&!game.result){
       if(game.team.some(h=>!h.hp))msg='靠近倒下的伙伴 '+game.rescueTime+' 秒即可救援';
@@ -229,7 +303,9 @@
       if(game.prison)msg='伙伴被冻住了！靠近攻击冰晶或拥抱';
       if(game.barrier)msg=game.barrier==='whale'?'踩响潮汐海螺 · 还剩 '+game.seals.length+' 枚':game.barrier==='stag'?'四秒内点亮双花苞 '+(game.padTime?game.padTime.toFixed(1):''):game.barrier==='phoenix'?(game.seals.length?'各接一股星流 · 还剩 '+game.seals.length+' 股':'靠近拥抱 · 敲响晨钟'):game.barrier==='fox'?'跳上浮台夺回信件，击破护盾':game.barrier==='dragon'?'触碰冰铃破盾 · 还剩 '+game.seals.length+' 枚':'靠拢后按空格或点拥抱，击破月影';
     }
-    call.hidden=!msg||!!game.result;set(call,msg);
+    const ch=!msg||!!game.result;
+    if(hudCache.callHidden!==ch){hudCache.callHidden=ch;call.hidden=ch}
+    if(!ch&&hudCache.callText!==msg){hudCache.callText=msg;call.textContent=msg}
   }
   function playEffectCore(type,p,n,source){
     if(!game)return;
@@ -291,37 +367,45 @@
   }
   function render(now){
     const dt=Math.max(0,Math.min(.09,(now-prev)/1000));prev=now;
+    // 在 90/120Hz 高刷手机屏上：输入与 120Hz 物理每帧照常步进（零输入延迟），仅将 Canvas 绘制平滑锁定在 ~60fps
+    const shouldDraw=!isMobileTouch()||!lastDraw||now-lastDraw>=14.2;
+    if(shouldDraw)lastDraw=now;
     StarPad.poll();
     if(!menu||StarLan.isActiveBattle()){
       time+=dt;
-      if(scene==='map'&&!menu)route(time);
-      else if(scene==='home'&&!menu)StarHome.draw(ctx,homeData,time);
+      if(scene==='map'&&!menu){if(shouldDraw)route(time)}
+      else if(scene==='home'&&!menu){if(shouldDraw)StarHome.draw(ctx,homeData,time)}
       else if(scene==='fight'&&game){
         if(StarLan.isGuestActive()){
           const m=StarLan.guestTick(dt);
           if(m){
             ttl-=dt;updateHUD();StarLan.updateHandsHUD(m);
-            view.render(m,time,dt);
-            if(m.endless)NightView.overlay(ctx,m,time);
+            if(shouldDraw){
+              view.render(m,time,dt);
+              if(m.endless)NightView.overlay(ctx,m,time);
+            }
           }
           if(delay>0){delay=Math.max(0,delay-dt);if(!delay)show('result')}
         }else{
           if(game.started&&!StarLan.isPausedWaiting()){
-            acc+=dt;while(acc>=1/120){step();acc-=1/120}
+            acc+=dt;let steps=0;while(acc>=1/120&&steps<11){step();acc-=1/120;steps++}
+            if(steps===11&&acc>1/120)acc=0;
             ttl-=dt;updateHUD();
           }else if(game.started){
             updateHUD();
           }
           if(StarLan.isHostActive())StarLan.hostTick(dt,game);
           StarLan.updateHandsHUD(game);
-          view.render(game,time,dt);
-          if(game.endless)NightView.overlay(ctx,game,time);
+          if(shouldDraw){
+            view.render(game,time,dt);
+            if(game.endless)NightView.overlay(ctx,game,time);
+          }
           if(delay>0){delay=Math.max(0,delay-dt);if(!delay)show('result')}
         }
       }
     }
-    if(menu&&ending)StarExtras.sunrise(ending,game,endingTime+=dt);
-    else if(menu&&voyage)NightView.paint(voyage,d,endingTime+=dt);
+    if(menu&&ending&&shouldDraw)StarExtras.sunrise(ending,game,endingTime+=dt);
+    else if(menu&&voyage&&shouldDraw)NightView.paint(voyage,d,endingTime+=dt);
     requestAnimationFrame(render);
   }
   function swapMode(solo){
@@ -470,7 +554,7 @@
     if(held.has(k)){held.get(k).add(source);return}
     if(!game.isMirror)begin();
     held.set(k,new Set([source]));pressed.add(k);
-    all('[data-push="'+k+'"]').forEach(b=>b.classList.add('down'));
+    const els=pushEls.get(k);if(els)for(let i=0;i<els.length;i++)els[i].classList.add('down');
     if(StarLan.isGuestActive()){
       StarLan.setGuestInputFromKeys(singleInput(),pressed.has('Space'));
       pressed.clear();
@@ -480,7 +564,8 @@
     const sources=held.get(k);
     if(!sources)return;
     sources.delete(source);if(sources.size)return;
-    held.delete(k);all('[data-push="'+k+'"]').forEach(b=>b.classList.remove('down'));
+    held.delete(k);
+    const els=pushEls.get(k);if(els)for(let i=0;i<els.length;i++)els[i].classList.remove('down');
     if(StarLan.isGuestActive()){
       StarLan.setGuestInputFromKeys(singleInput(),false);
     }

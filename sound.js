@@ -154,7 +154,7 @@
       if (!context) {
         const Audio = window.AudioContext || window.webkitAudioContext;
         if (!Audio) return;
-        context = new Audio({ latencyHint: 'interactive' });
+        context = new Audio({ latencyHint: window.StarAndroid ? 'balanced' : 'interactive' });
         waves = {
           box: makeWave([0, 1, 0.23, 0.035, 0.055, 0.03]),
           flute: makeWave([0, 1, 0.09, 0.039]),
