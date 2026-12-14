@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191933">
+  <title>心动双人行Ⅱ · 星愿守护战 V3.0 · 晨光群岛</title>
+  <link rel="stylesheet" href="star.css">
+  <link rel="stylesheet" href="star-v2.css">
+  <link rel="stylesheet" href="star-garden.css">
+  <link rel="stylesheet" href="star-book.css">
+  <link rel="stylesheet" href="star-pad.css">
+  <link rel="stylesheet" href="star-badges.css">
+  <link rel="stylesheet" href="star-lan.css">
+</head>
+<body>
+  <main id="battle" aria-label="星愿守护战" hidden>
+    <header>
+      <h1><i class="s-icon" data-star="spark"></i><span>星愿<span>守护战</span></span></h1>
+      <nav aria-label="队伍菜单">
+        <button data-cmd="profile" id="s-lv" aria-label="队伍成长"></button>
+        <button data-cmd="quests" id="s-coin" aria-label="金币与委托"></button>
+        <button data-cmd="lan" id="s-lan" aria-label="面对面联机"><i class="lan-dot" aria-hidden="true"></i><i data-star="bond"></i><span>联机</span></button>
+        <button data-cmd="sound" aria-label="关闭声音"><i data-star="sound"></i></button>
+        <button data-cmd="help" aria-label="玩法说明">?</button>
+      </nav>
+    </header>
+    <div id="arena-frame">
+      <section id="arena">
+        <canvas id="combat" width="640" height="360" aria-label="星愿战场"></canvas>
+        <div id="hub"></div>
+        <div id="combat-ui">
+        <div class="s-hud">
+          <button class="s-stage" data-cmd="map"><b></b><span></span></button>
+          <div id="enemy-info"></div>
+          <div class="s-tools">
+            <button data-cmd="reset" aria-label="本关重来" title="本关重来 (R)"><i data-star="reset"></i></button>
+            <button data-cmd="pause" aria-label="暂停" title="暂停 (Esc)"><i data-star="pause"></i></button>
+            <button data-cmd="full" aria-label="全屏" title="全屏 (F)"><i data-star="expand"></i></button>
+          </div>
+        </div>
+        <div id="s-call" aria-live="polite" hidden></div>
+        <div id="s-intro">
+          <p></p>
+          <button class="s-start" data-cmd="start"><i data-star="cross"></i>开始战斗</button>
+          <small></small>
+        </div>
+        <div id="s-team"></div>
+        <div id="lan-wait" hidden role="status">
+          <strong>等待搭档重连…</strong>
+          <p>搭档切回游戏页面后会自动恢复战斗，当前进度已暂停保留。</p>
+          <button data-cmd="lan:backLobby">返回联机大厅</button>
+        </div>
+        </div>
+        <div id="lan-ping" class="lan-ping" hidden></div>
+      </section>
+    </div>
+    <footer>
+      <div id="s-nav"></div>
+      <div class="s-keys">
+        <span><em>媛媛</em><kbd data-push="KeyA">A</kbd><kbd data-push="KeyD">D</kbd><kbd data-push="KeyW">W</kbd>跳 <kbd data-push="KeyE">E</kbd>攻 <kbd data-push="KeyS">S</kbd>技 <kbd data-push="KeyQ">Q</kbd>冲</span>
+        <span class="pair"><em>dandan</em><kbd data-push="ArrowLeft">←</kbd><kbd data-push="ArrowRight">→</kbd><kbd data-push="ArrowUp">↑</kbd>跳 <kbd data-push="Slash">/</kbd>攻 <kbd data-push="ArrowDown">↓</kbd>技 <kbd data-push="ShiftRight">右⇧</kbd>冲</span>
+        <span class="one"><em>单人也可</em><kbd data-push="KeyJ">J</kbd>攻 <kbd data-push="KeyK">K</kbd>技 <kbd data-push="KeyL">L</kbd>冲</span>
+        <span><kbd data-push="Space">空格</kbd>拥抱</span>
+      </div>
+      <div class="s-modes"><button data-cmd="solo">单人</button><button data-cmd="duo">双人</button></div>
+    </footer>
+    <div id="toast" hidden role="status"></div>
+    <div id="s-pads">
+      <div><button data-push="KeyA" aria-label="媛媛向左">◀</button><button data-push="KeyD" aria-label="媛媛向右">▶</button><button data-push="KeyW" aria-label="媛媛跳跃">▲</button><button data-push="KeyQ" aria-label="媛媛冲刺">冲</button><button data-push="KeyE" aria-label="媛媛攻击，长按蓄力">攻</button></div>
+      <div><button data-push="ArrowLeft" aria-label="dandan向左">◀</button><button data-push="ArrowRight" aria-label="dandan向右">▶</button><button data-push="ArrowUp" aria-label="dandan跳跃">▲</button><button data-push="ShiftRight" aria-label="dandan冲刺">冲</button><button data-push="Slash" aria-label="dandan攻击，长按蓄力">攻</button></div>
+    </div>
+    <div id="lan-pads" hidden aria-label="双手触控手柄">
+      <div class="lp-left">
+        <div class="lp-stick" data-stick data-active="0" role="group" aria-label="左手滑动方向垫">
+          <span class="lp-dir lp-l" aria-hidden="true">◀</span>
+          <span class="lp-nub" aria-hidden="true"></span>
+          <span class="lp-dir lp-r" aria-hidden="true">▶</span>
+        </div>
+      </div>
+      <div class="lp-right" aria-label="右手扇形动作键">
+        <button class="lp-btn lp-bond" data-lan-act="hug" aria-label="同心拥抱"><i data-star="bond"></i><small>0%</small></button>
+        <button class="lp-btn lp-skill" data-lan-act="skill" aria-label="主动技能"><i data-star="meteor"></i><small>就绪</small></button>
+        <button class="lp-btn lp-dash" data-lan-act="dash" aria-label="冲刺"><b>冲</b><span class="lp-ring"></span></button>
+        <button class="lp-btn lp-jump" data-lan-act="jump" aria-label="跳跃"><b>跳</b></button>
+        <button class="lp-btn lp-atk" data-lan-act="attack" aria-label="攻击，长按蓄力"><b>攻</b><span class="lp-ring"></span></button>
+      </div>
+    </div>
+    <div id="safari-tip" hidden role="note">
+      <span>提示：点地址栏左侧「隐藏工具栏」可获得近似全屏体验</span>
+      <button data-cmd="lan:dismissSafari" aria-label="关闭提示">×</button>
+    </div>
+    <div id="lan-rotate" hidden role="note">
+      <span>横屏游玩手感更佳，旋转手机即可开启双手宽屏操控</span>
+      <button data-cmd="lan:dismissRotate">知道了</button>
+    </div>
+    <div class="s-mask" hidden><section id="s-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="s-title"></section></div>
+  </main>
+  <script src="sprites.js"></script>
+  <script src="sound.js"></script>
+  <script src="star-icons.js"></script>
+  <script src="star-skies.js"></script>
+  <script src="star-map.js"></script>
+  <script src="star-home.js"></script>
+  <script src="star-arenas.js"></script>
+  <script src="star-creatures.js"></script>
+  <script src="star-battle.js"></script>
+  <script src="star-acts.js"></script>
+  <script src="star-dawn.js"></script>
+  <script src="star-skies2.js"></script>
+  <script src="star-map2.js"></script>
+  <script src="star-arenas2.js"></script>
+  <script src="star-creatures2.js"></script>
+  <script src="star-view.js"></script>
+  <script src="star-badges.js"></script>
+  <script src="star-save.js"></script>
+  <script src="star-trial.js"></script>
+  <script src="star-night.js"></script>
+  <script src="star-transfer.js"></script>
+  <script src="star-menus.js"></script>
+  <script src="star-garden.js"></script>
+  <script src="star-book.js"></script>
+  <script src="star-extras.js"></script>
+  <script src="star-night-view.js"></script>
+  <script src="star-pad.js"></script>
+  <script src="star-qr.js"></script>
+  <script src="star-lan.js"></script>
+  <script src="star-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">星愿守护战</string>
+    <string name="host_channel_name">局域网联机房间</string>
+    <string name="host_channel_desc">保持面对面双机局域网联机服务在后台稳定运行</string>
+</resources>

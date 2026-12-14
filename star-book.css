@@ -1,0 +1,56 @@
+/* 星愿手账与双人衣橱 */
+.wb-tabs{display:flex;align-items:center;justify-content:center;gap:.55em;margin:0 0 1em}
+.wb-tabs small{color:var(--gold);margin-left:auto}
+.wb-tabs button,.wb-indexes button{position:relative}
+.wb-news::after{content:'';position:absolute;right:-.25em;top:-.25em;width:.56em;height:.56em;border:2px solid #401935;border-radius:50%;background:#ff527d;box-shadow:inset 0 1.5px #ffc3b0}
+.wb-closet,.wb-spread{display:grid;gap:1em;grid-template-columns:35% 1fr}
+.wb-mirror{text-align:center;align-self:center}
+.wb-mirror>small{display:block;color:#f0d9f6;font-size:.78em;min-height:1.4em}
+.wb-scene{border:.16em solid #18182e;border-radius:.68em;background:linear-gradient(#2e205b,#7d4d8e 66%,#35234b 67%);box-shadow:inset 0 0 0 .13em #c29ad9,0 3px #1d112b;padding:.3em .25em .6em}
+.wb-scene canvas{display:block;width:100%}
+.wb-names{display:flex;justify-content:space-around;font-size:.86em;color:#ffdfa1}
+.wb-names span{flex:1}
+.wb-names small{display:block;color:#fff5ff}
+.wb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.54em}
+#s-dialog .wb-tile{position:relative;flex-direction:column;gap:.1em;padding:.4em .2em .55em;border-radius:.56em;font-size:.79em}
+.wb-tile canvas{width:100%;max-width:6.6em}
+.wb-tile.sealed:not(.on) canvas{opacity:.65;filter:saturate(.55)}
+.wb-tile i,.wb-tile em{position:absolute;top:.1em;right:.1em}
+.wb-tile em{color:#fff8d7;background:#3e2350;padding:.08em .4em .14em;border-radius:.35em;font-size:.86em}
+.wb-spread{grid-template-columns:26% 1fr}
+.wb-indexes{display:grid;align-self:start;gap:.5em;grid-template-columns:minmax(0,1fr)}
+#s-dialog .wb-index{justify-content:flex-start;font-size:.86em;gap:.4em;padding:0 .54em .1em;min-height:2.45em}
+.wb-index em{width:1.6em;display:inline-grid;place-items:center}
+.wb-page{border:3px solid #2d1b32;box-shadow:inset 0 0 0 .15em #e6b480,0 .15em #21172c;border-radius:.6em;padding:1em 1.15em;color:#562c46;background:#fff1c9;text-align:center;min-width:0}
+.wb-banner{display:block;width:100%;border:2px solid #75415a;border-radius:.28em;box-shadow:0 2px #eaae77}
+#s-dialog .wb-page h3{color:#8b3a46;margin:.7em 0 .36em}
+#s-dialog .wb-page p{font-size:.84em;line-height:1.56;text-align:left;margin:.6em 0}
+#s-dialog .wb-move{padding:.54em .75em;background:#f3d3a4;border-radius:.4em}
+.wb-page>small{display:block;color:#815555;font-size:.74em}
+.wb-sign{text-align:right;font-size:.91em;color:#953d57;margin-top:1em}
+.wb-locked{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:1.32em 0}
+.wb-locked>i[data-star]{width:4em}
+@media(max-width:720px){
+  .wb-tabs{gap:.43em;flex-wrap:wrap}
+  #s-dialog .wb-tabs button{padding:0 .62em .1em;font-size:.9em;min-height:2.52em}
+  .wb-tabs small{margin:0}
+  .wb-closet,.wb-spread{grid-template-columns:minmax(0,1fr);gap:.85em}
+  .wb-mirror{display:grid;grid-template-columns:46% minmax(0,1fr);column-gap:.6em;align-items:center}
+  .wb-scene{grid-row:1/4}
+  #s-dialog .wb-mirror h3{margin:.1em 0}
+  .wb-mirror .row{margin:0;gap:.45em}
+  #s-dialog .wb-mirror button{font-size:.86em;padding:0 .58em}
+  .wb-grid{gap:.38em}
+  #s-dialog .wb-tile{font-size:min(.83em,3.65vw);padding:.42em .14em .52em}
+  .wb-indexes{grid-template-columns:repeat(3,minmax(0,1fr));gap:.36em}
+  #s-dialog .wb-index{justify-content:center;padding:0 .1em .1em;gap:.14em;font-size:min(.83em,3.48vw);min-height:2.7em}
+  .wb-index em{width:1.4em}
+  .wb-page{padding:.82em .93em}
+  #s-dialog .wb-page p{font-size:.93em}
+}
+@media(max-width:360px){
+  .wb-tabs{gap:.28em}
+  #s-dialog .wb-tabs button{padding:0 .46em .1em}
+  #s-dialog .wb-mirror button{padding:0 .4em}
+  #s-dialog .wb-index{font-size:3.24vw}
+}

@@ -1,0 +1,64 @@
+/* 委托簿与成就展示架。所有颜色只作用于本菜单。 */
+.wish-tabs{display:flex;justify-content:center;gap:.74em;margin:.35em 0 .9em}
+.wish-tabs button{position:relative}
+.wish-tabs .wish-dot:after,.wish-mark.won:after{content:'';position:absolute;right:-.18em;top:-.22em;width:.58em;aspect-ratio:1;background:#ff4b80;border:.11em solid #20132e;border-radius:50%;box-shadow:inset .07em .07em #ffacc0}
+.wish-stamp{display:block;width:3.4em;height:auto;image-rendering:pixelated;flex:none}
+.wish-detail,.wish-daily article{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.88em;position:relative;
+  padding:.75em 1.14em;border:.11em solid #9e81bb;border-radius:.62em;background:linear-gradient(114deg,#423466,#251e46 73%);box-shadow:inset 0 -.24em #1d1738,0 .15em #181232}
+.wish-detail{background:linear-gradient(105deg,#693f66,#452c56 48%,#2b2449);border-color:#ffa693}
+.wish-detail .wish-stamp{width:4.5em;filter:drop-shadow(0 .2em .16em #1f143988)}
+.wish-detail strong,.wish-daily strong{font-size:1.06em;color:#ffe69a}
+.wish-detail aside,.wish-daily aside{display:grid;justify-items:center;gap:.2em;white-space:nowrap;color:#ffda70}
+.wish-detail aside button,.wish-daily aside button{min-width:5.2em;color:#fffbdb}
+.wish-detail .meter,.wish-daily .meter{height:.45em;display:block;width:100%;max-width:14em}
+.wish-detail .meter u,.wish-daily .meter u{background:#fada79}
+.wish-track{display:flex;align-items:center;gap:.72em;color:#ffe8a5}
+.wish-track small{white-space:nowrap}
+#s-dialog .wish-detail p,#s-dialog .wish-daily p{margin:.24em 0 .36em;line-height:1.5}
+#s-dialog .wish-day,.wish-caption{text-align:center;font-size:.78em;color:#dcccee;margin:.5em 0 .83em}
+.wish-daily{display:grid;gap:.7em}
+.wish-daily article.paid{background:#2a2648;border-color:#73629b}
+.wish-daily article.paid .wish-stamp{opacity:.7}
+.wish-daily small{display:block;color:#d7c3ed;font-size:.76em;line-height:1.6}
+.wish-daily p span{white-space:nowrap;color:#ffe7ae}
+.wish-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.44em;margin:.86em 0 .65em}
+#s-dialog .wish-mark{position:relative;flex-direction:column;gap:.08em;font-size:.8em;padding:.25em .05em .47em;background:#272042;line-height:1.34}
+#s-dialog .wish-mark .wish-stamp{width:3.4em}
+#s-dialog .wish-mark.paid{background:#304460;color:#abeaff}
+#s-dialog .wish-mark.waiting{color:#cdbfe1}
+#s-dialog .wish-mark.waiting:not(.current) .wish-stamp{filter:grayscale(72%);opacity:.63}
+#s-dialog .wish-mark.won{background:#5f315d;color:#ffdb87}
+#s-dialog .wish-mark.current{background:#754064;box-shadow:inset 0 0 0 .13em #ffd471,inset 0 -.22em #9f5372,0 .13em #120e28;color:#fff4cd}
+@media(max-width:620px){
+ .wish-tabs{gap:.34em}
+ #s-dialog .wish-tabs button{padding:0 .5em;min-height:2.5em;font-size:min(.94em,4vw)}
+ .wish-detail,.wish-daily article{gap:.52em;padding:.68em .55em .83em}
+ .wish-detail .wish-stamp,.wish-daily .wish-stamp{width:3em}
+ .wish-detail strong,.wish-daily strong{font-size:1em}
+ .wish-detail aside button,.wish-daily aside button{min-width:4.15em;padding-inline:.34em}
+ .wish-daily small{font-size:.81em}
+ .wish-grid{gap:.32em}
+ #s-dialog .wish-mark{font-size:min(.82em,2.8vw)}
+ #s-dialog .wish-mark .wish-stamp{width:min(3.9em,11vw)}
+ #s-dialog .wish-detail p,#s-dialog .wish-daily p{font-size:.86em}
+ .wish-caption{font-size:.8em}
+}
+@media(max-width:395px){
+ #s-dialog .wish-mark{font-size:.76em}
+ #s-dialog .wish-mark span{display:none}
+ .wish-grid{gap:.25em}
+ #s-dialog .wish-mark .wish-stamp{width:10vw}
+ .wish-track{gap:.36em}
+ .wish-detail .wish-stamp,.wish-daily .wish-stamp{width:2.6em}
+}
+@media(max-width:620px) and (max-height:650px){
+ .wish-daily small{display:none}
+ .wish-daily article{padding:.44em .51em .6em}
+}
+@media(max-height:525px) and (orientation:landscape){
+ #s-dialog .wish-mark{display:flex;flex-direction:row;padding:.2em .08em .38em;font-size:.74em}
+ #s-dialog .wish-mark .wish-stamp{width:2.42em}
+ .wish-detail{padding:.48em}
+ .wish-detail .wish-stamp{width:3.6em}
+ .wish-grid{gap:.25em}
+}

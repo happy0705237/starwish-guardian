@@ -1,0 +1,104 @@
+/* 星夜试炼、厨房与战报沿用小院的紫色像素面板。 */
+.route-top{gap:.45em}
+.route-top [data-cmd=chart]{margin-right:auto;display:flex;align-items:center;color:#ffecd2}
+.route-top [data-cmd=chart] b{font-size:.86em}
+.encounter{position:absolute;left:29%;top:63%;transform:translate(-50%,-50%);background:#352554;color:#fff6a7;font-size:.96em;border:solid .12em #ffdd78;border-radius:1em;padding:.28em .52em}
+.encounter.bay{left:28%;top:64%}
+@media(pointer:coarse) and (orientation:landscape) and (min-height:551px){
+ body:not(.expanded) #battle[data-scene=fight]{width:min(93vw,125dvh);font-size:min(1.60vw,2.15dvh)}
+}
+#s-dialog .boss-line{flex-wrap:wrap}
+@media(max-width:820px){
+ .route-top [data-cmd=chart]{flex-direction:column;justify-content:center;font-size:.9em}
+ .route-top [data-cmd=chart] b{font-size:.82em;line-height:1.1}
+ .route-top [data-star]{display:none}
+ .route-top>button{white-space:nowrap}
+ .encounter{font-size:1.32em}
+ .s-stage span{font-size:.86em}
+}
+@media(max-width:500px){
+ .route-top button{font-size:.9em}
+ .route-top [data-cmd=chart]{font-size:.82em}
+ .expanded .route-top [data-cmd=chart] b{display:none}
+ .s-stage span{display:none}
+ .encounter,.encounter.bay{left:26.3%;top:69.4%;font-size:1.24em;padding-inline:.23em}
+}
+.gear-main{grid-template-columns:1.5fr 1fr}
+.gear-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+.gear-grid .tile{grid-column:span 3}
+.gear-grid .tile:nth-child(-n+6){grid-column:span 4}
+#s-dialog .gear-grid .tile:nth-child(-n+6):not(.on){border-color:#9bb5e4;background:linear-gradient(#4a497f,#31315b)}
+#s-dialog .gear-grid .tile{min-height:5.65em}
+#s-dialog .item-panel .move b{display:block;font:1.02em pixel,sans-serif;margin-bottom:.19em}
+#s-dialog .item-panel .move{margin:.8em 0}
+#s-dialog .item-panel h3{margin:.1em 0 .7em}
+@media(max-width:620px){
+ #s-dialog .gear-grid .tile{min-height:5.25em}
+ #s-dialog .item-panel>i{width:2.8em;float:left}
+ #s-dialog .item-panel h3{line-height:2.5em;margin:0 2.5em}
+ #s-dialog .item-panel .move b{display:inline}
+}
+@media(max-width:420px){
+ #s-dialog .gear-grid .tile{font-size:.8em}
+ #s-dialog .gear-grid .tile strong{word-break:keep-all;font-size:.93em}
+}
+.route-top>span{margin-right:auto}
+.route-top [data-cmd=trial]{color:#ffdf85}
+.route-top [data-cmd=night]{color:#a9ebff}
+.night-banner{width:100%;display:block;border-radius:.5em;box-shadow:0 0 0 .12em #8c78bc,0 .25em #181331}
+.night-gifts{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.5em;font-size:.79em;color:#dbd0f7;margin-top:.7em}
+.night-gifts span{display:inline-flex;align-items:center;background:#251e45;gap:.26em;border-radius:.38em;padding:.2em .48em}
+#s-dialog .night-choice .tile{padding:.85em .55em;justify-content:flex-start;background:linear-gradient(#534177,#32254d);border-color:#c2abef}
+#s-dialog .night-choice .tile:hover,#s-dialog .night-choice .tile:focus-visible{border-color:var(--gold)}
+.night-choice .tile em{font-size:.76em;color:#b8efff;margin:.34em 0}
+.night-choice small{line-height:1.46}
+@media(min-width:621px) and (max-width:800px){
+ #s-dialog .gear-grid .tile{font-size:min(.8em,2.04vw)}
+}
+@media(max-width:620px){
+ .expanded .route-top>span{display:none}
+ .expanded .route-top>.leave-full{margin-right:auto}
+ #s-dialog .night-choice .tile{padding:.5em .24em}
+ .night-choice strong{font-size:.94em}
+ .night-choice small{font-size:.86em}
+}
+.meal-ready{position:absolute;top:12.5%;left:1.1em;font-size:.91em;color:#412243;background:#ffdfa0;border-radius:.4em;padding:.18em .55em;box-shadow:0 .12em #512943}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.dish,.battle-log,.boss-line{border:2px solid #77639c;background:#251e45;border-radius:.6em;padding:.76em}
+.dish{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.2em}
+.dish strong,.battle-log strong,.boss-line{color:#ffe09b}
+.dish.packed{border-color:#ffcd6d;background:#543253}
+.dish .short{color:#ff90a5}
+.dish>div>span{display:inline-block;white-space:nowrap}
+#s-dialog .dish p{margin:.1em 0 .48em;line-height:1.43}
+#s-dialog .dish button{margin-top:auto}
+.boss-line{display:flex;align-items:flex-end;justify-content:space-around;background:linear-gradient(#211936,#503364);font-size:.92em}
+.boss-line div{width:32%;text-align:center}
+.boss-line canvas{display:block;width:100%;max-width:122px;margin:0 auto .44em}
+#s-dialog .bless .tile{padding:.7em}
+.bless small{line-height:1.4}
+.battle-log{padding:.55em 1em;font-size:.9em}
+.battle-log>div{display:grid;grid-template-columns:1.2fr 1fr .8fr 1fr;align-items:center;text-align:center;row-gap:.24em}
+.battle-log>div>:nth-child(4n+1){text-align:left}
+.battle-log>div>span:not(.player-0,.player-1){font-size:.86em;color:#d6c5f8}
+.player-0{color:#ffaac8}
+.player-1{color:#93d6ff}
+#s-dialog .battle-log p{border-top:1px solid #685589;text-align:center;color:#ffe2a1;padding-top:.36em;margin:.44em 0 0}
+.sunrise{display:block;width:100%;border-radius:.4em}
+#s-dialog textarea{font:14px/1.4 Consolas,monospace;display:block;width:100%;min-height:5.5em;padding:.7em;resize:vertical;background:#1d1836;color:#ffecbe;border:2px solid #9780b9;border-radius:.55em;user-select:text;-webkit-user-select:text}
+.code-label{display:block;color:#facd88;margin:.9em 0 .4em}
+@media(max-width:620px){
+ .route-top{gap:.3em}
+ .route-top>*{padding:0 .55em}
+ .route-top b{margin-left:0}
+ .meal-ready{top:16.5%;font-size:1.24em}
+ .dishes{gap:.45em}
+ .dish{padding:.55em .25em}
+ .dish>div{font-size:.83em}
+ .dish i[data-star]{width:1.18em}
+ #s-dialog .dish button{padding:0 .5em}
+ #s-dialog .bless .tile{padding:.55em .25em}
+ .battle-log{padding:.5em .6em}
+ .battle-log>div{grid-template-columns:1.15fr .85fr .75fr 1.1fr}
+ .boss-line{padding:.55em .2em}
+}

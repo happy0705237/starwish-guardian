@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 仅用于本地 127.0.0.1 与局域网面对面联机明文 HTTP/WebSocket -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
