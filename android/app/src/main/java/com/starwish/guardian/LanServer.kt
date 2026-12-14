@@ -402,6 +402,7 @@ class LanServer(private val assets: AssetManager) {
                     )
                 }
             }
+            Unit
         }
     }
 
