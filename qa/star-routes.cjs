@@ -14,6 +14,9 @@ const idle=()=>({dir:0,jump:false,skill:false,attack:false,attackHold:false,dash
 function loadout(index,hard=false){
   const cleared=hard?stages.length:index;
   const kit=[cleared>=2?'fan':'wand',cleared>=3?'pendant':'feather','meteor'];
+  // 首领持久战由搭档追踪补伤并治疗，最终关用双弓应对高空目标。
+  if(index===11)return [['bow','scarf','freeze'],['bow','scarf','bloom']];
+  if(index%2)return [kit,['wand','scarf','bloom']];
   return [kit,kit.slice()];
 }
 function steer(p,x){
@@ -46,12 +49,32 @@ function dodge(b,p,leader){
   }
   if(b.seals.length)return collect(b,p,b.seals[p.id]||b.seals[0]);
   if(b.barrier==='eclipse')return {dir:steer(p,320),jump:false};
+  if(b.lamp)return {dir:steer(p,b.lamp.x+(p.id?24:-24)),jump:false};
   if(!b.enemies.length){
+    if(!b.endless)return {dir:steer(p,320),jump:false};
     const next=b.platforms[b.level.route?.[b.waveNo]];
     return {dir:next?steer(p,center(next)):0,jump:false};
   }
   // 冰柱/落焰：挑脚下附近未被覆盖的地面。月蚀：奔向金色光柱中心。
   const act=b.enemies.map(e=>e.action).filter(Boolean);
+  // 潜海预警锁定位置后离开落点，在落水前跳过海啸。
+  const breach=act.find(a=>a.type==='breach')||b.risks.find(r=>r.type==='breach');
+  if(breach){
+    const x=breach.a?.x??breach.x;
+    const surf=b.risks.find(r=>r.type==='surf');
+    return {dir:steer(p,x>320?240:427),jump:p.ground&&!!surf&&surf.age>-.24&&surf.age<0};
+  }
+  if(b.level.boss==='stag'&&(act.some(a=>a.type==='thorns'&&a.left<.26)||b.risks.some(r=>r.type==='thorn'))){
+    return {dir:steer(p,320),jump:p.ground&&p.y>240};
+  }
+  if(b.level.boss==='phoenix'&&(act.some(a=>a.type==='dive'&&a.left<.4)||b.risks.some(r=>r.type==='fire'||r.type==='dive'))){
+    return {dir:steer(p,320),jump:p.ground&&p.y>245};
+  }
+  // 光羽按起手位置瞄准。双扇队先离开瞄准线，再绕到安全侧接扇。
+  if(b.level.boss==='phoenix'&&p.kit[0]==='fan'){
+    const feather=act.find(a=>a.type==='feathers')||b.risks.find(r=>r.type==='feather');
+    if(feather)return {dir:steer(p,(feather.x??feather.b.x)<320?490:150),jump:false};
+  }
   const moon=act.find(a=>a.type==='moon');
   const avoid=act.filter(a=>a.type==='pillar').flatMap(a=>a.xs);
   let target=b.level.boss?320:b.time%3<1.5?456:260;
@@ -81,6 +104,13 @@ function dodge(b,p,leader){
       if(eta>0&&eta<.27&&Math.abs(dx-eta*a.vx)<26&&Math.abs(dy-eta*a.vy)<30)jump=true;
     }
   }
+  if(b.level.boss==='phoenix'&&!b.freeze&&!p.shield&&!p.inv&&!p.dashCD){
+    const wheel=b.risks.find(r=>r.type==='wheel');
+    if(wheel){
+      const a=(wheel.age+.05)*1.25,x=p.x-wheel.a.x,y=p.y-21-wheel.a.y;
+      if(Math.abs(x*Math.sin(a)-y*Math.cos(a))<25&&(!p.airDash||p.ground))return {dir:x<0?1:-1,dash:true};
+    }
+  }
   return {dir:steer(p,target),jump:p.ground&&jump&&!b.freeze};
 }
 const lastFrame=new WeakMap();
@@ -88,8 +118,8 @@ function controls(b){
   const keys=[idle(),idle()];
   if(b.shift){lastFrame.delete(b);return [keys,false]}
   const living=b.living;
-  const bond=b.charge>=100&&(!b.barrier||b.barrier==='eclipse'||b.barrier==='phoenix'&&!b.seals.length)&&b.near&&b.enemies.length>0&&!b.hug;
-  const fallen=b.team.find(h=>!h.hp);
+  const bond=b.charge>=b.chargeNeed&&(!b.barrier||b.barrier==='eclipse'||b.barrier==='phoenix'&&!b.seals.length)&&b.near&&b.enemies.length>0&&!b.hug;
+  const fallen=b.revivesLeft>0&&b.team.find(h=>!h.hp);
   for(const p of living){
     const key=keys[b.solo?0:p.id];
     if(!b.hug&&!bond){
@@ -99,17 +129,16 @@ function controls(b){
       }else Object.assign(key,dodge(b,p,living[0]));
     }
     if(!bond&&!b.hug&&!b.barrier&&b.enemies.length){
-      const bow=p.kit[0]==='bow';
+      const bow=p.kit[0]==='bow',charged=bow||p.kit[0]==='wand'||p.kit[0]==='fan';
       key.dash=key.dash||!p.dashCD&&p.ground&&!!key.dir&&!!b.pickup&&Math.abs(b.pickup.x-p.x)>180&&b.pickup.y>160&&!key.jump;
       if(p.used){key.attackHold=false}
-      else if(bow&&!key.dash&&!p.follow){
-        key.attackHold=p.wind<.58;
-        key.attack=!p.wind;
-        if(!key.attackHold&&!b.pickup){
+      else if(charged&&!key.dash&&!p.follow){
+        key.attackHold=p.wind<items[p.kit[0]].hold*b.holdRate-1e-8;
+        if(bow&&!key.attackHold&&!b.pickup){
           const target=b.nearest(p);
           if(target)key.dir=Math.sign(target.x-p.x);
         }
-      }else key.attackHold=key.attack=key.dash||!p.wind&&p.reload<=1/120&&!p.pending&&!(p.kit[0]==='fan'&&b.bullets.some(v=>v.id===p.id&&v.catchable));
+      }else key.attackHold=key.dash||!p.wind&&p.reload<=1/120&&!p.pending&&!(p.kit[0]==='fan'&&b.bullets.some(v=>v.id===p.id&&v.catchable));
     }
     if(!p.cd&&b.enemies.length&&!(b.barrier&&p.kit[2]==='meteor')){
       keys[p.id].skill=p.kit[2]==='bloom'?living.some(h=>h.max-h.hp>=2):
@@ -118,8 +147,10 @@ function controls(b){
     if(b.solo)break;
   }
   const prior=lastFrame.get(b);
-  if(prior)for(const [i,key] of keys.entries())for(const field of ['jump','dash','skill','attack'])if(prior[0][i][field]){
-    key[field]=false;
+  for(const [i,key] of keys.entries()){
+    // KeyE / Slash 的按下事件仅出现在上升沿，蓄力中冲刺不会再次触发按下。
+    key.attack=key.attackHold&&!prior?.[0][i].attackHold;
+    for(const field of ['jump','dash','skill'])if(prior?.[0][i][field])key[field]=false;
   }
   const frame=[keys,bond&&!prior?.[1]];lastFrame.set(b,frame);return frame;
 }
@@ -130,7 +161,7 @@ function simulate(index,options={}){
     events.push(type);
     if(trace)console.log(b.time.toFixed(2),type,obj?.action?.type??'',n??'',b.team.map(p=>[Math.round(p.x),Math.round(p.y),p.hp]).join(' | '),b.enemies.map(e=>e.hp));
   });
-  while(!b.result&&frames.length<120*hz){
+  while(!b.result&&frames.length<Math.max(120,b.level.par+15)*hz){
     const [keys,bond]=controls(b);
     b.step(1/hz,keys,bond);
     frames.push([keys,bond]);
@@ -142,7 +173,10 @@ function simulate(index,options={}){
     assert.equal(events.filter(t=>t==='phase').length,1);
     assert.equal(b.barrier,'');
   }
-  assert.ok(!b.pickup&&!b.enemies.length);
+  assert.ok(!b.pickup&&(!b.enemies.length||b.lamp?.hp>0&&b.lamp.left===0));
+  if(b.lamp)assert.ok(b.time>=(b.hard?28:24)&&b.actWave===3);
+  if(!b.level.boss)assert.equal(b.waveNo,b.lamp?7:6);
+  assert.equal(b.level.par,b.hard?Math.round(stages[index].par*1.12):stages[index].par);
   return {b,events,frames};
 }
 function route(index,options={}){return simulate(index,options).frames}
@@ -157,6 +191,7 @@ function verifyReplay(b,options,frames){
     assert.ok(!bond||!prior[1]);
     for(const [i,k] of keys.entries()){
       assert.ok([-1,0,1].includes(k.dir));
+      assert.equal(k.attack,k.attackHold&&!prior[0][i].attackHold,'attack edge');
       for(const action of ['jump','skill','dash','attack']){
         assert.equal(typeof k[action],'boolean');
         assert.ok(!k[action]||!prior[0][i][action],action+' was held');
@@ -168,7 +203,7 @@ function verifyReplay(b,options,frames){
     prior=frame;
   }
   assert.equal(replay.result,'win');
-  assert.equal(replay.starsWon,3);
+  assert.equal(replay.starsWon,3,'downs='+b.downs+' time='+b.time+' par='+b.level.par);
   assert.equal(replay.time,b.time);
   assert.equal(replay.hits,b.hits);
 }
@@ -176,21 +211,27 @@ module.exports={route,loadout,controls,simulate};
 if(require.main===module){
   const nums=process.argv.slice(2).filter(x=>!x.startsWith("--")).map(n=>Number(n)-1);
   const indices=nums.length?nums:stages.map((_,i)=>i);
+  const times=[[],[]];
   for(const hard of [false,true])for(const solo of [true,false])for(const starter of hard?[false]:[true,false]){
     for(const index of indices){
       const name=[hard?'hard':'normal',solo?'solo':'duo',starter?'starter':'custom',index+1,stages[index].title].join(' ');
       try{
         const gear=starter?defaults:loadout(index,hard);
         const enhanced=hard||index>=items.bond.unlock;
-        const options={solo,hard,enhanced,gear};
+        const options={solo,hard,enhanced,gear,level:hard?11:Math.min(9,1+index),pet:{id:'cat',lv:hard?5:1},
+          ranks:hard?{fan:4,bow:3,scarf:2,pendant:3,meteor:2}:index>=6?{wand:2,fan:2,bow:2,scarf:1,feather:1}:{}};
+
         for(const kit of gear)kit.forEach((id,slot)=>{
           assert.equal(items[id].slot,slot);assert.ok(items[id].unlock<=(hard?stages.length:index));
         });
         const {b,events,frames}=simulate(index,options);
         verifyReplay(b,options,frames);
+        const [min,max]=b.level.boss?[40,115]:[index===0?18:25,80];
+        assert.ok(b.time>=min&&b.time<=max,`M-02: ${b.time.toFixed(2)}s outside ${min}–${max}s`);
+        times[Number(!!b.level.boss)].push(b.time);
         console.log('PASS',name,b.time.toFixed(2)+'s',b.starsWon+'★','hits='+b.hits,'downs='+b.downs,'stars='+events.filter(x=>x==='pickup').length,'bond='+events.filter(x=>x==='bond').length);
       }catch(e){console.error('FAIL',name,e.message);process.exitCode=1}
     }
   }
+  if(!process.exitCode)console.log('TIMES',...times.map((a,i)=>(i?'boss':'mob')+' '+Math.min(...a).toFixed(2)+'–'+Math.max(...a).toFixed(2)+'s'));
 }
-

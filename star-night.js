@@ -58,7 +58,8 @@
       this.level={...chart.base,waves:chart.waves,route:chart.route,boss:null};
       const r=this.talents={...run.talents};
       for(const h of this.team){
-        h.max+=2*(r.ember||0);
+        h.max+=2*(r.ember||0)+run.upgrades.vitality;
+        h.shield=2.5*run.upgrades.aegis;
         h.hp=run.hp?Math.min(h.max,run.hp[h.id]):h.max;
         if(run.guard)h.shield=8;
         h.nightWard=true;
@@ -67,6 +68,7 @@
       }
       this.extraHeal+=r.tide||0;this.starGain+=10*(r.comet||0);
       this.staggerRate*=1+.35*(r.break||0);
+      this.teamCdRate=this.cdRate;
       this.petWait*=.78**(r.paw||0);this.cdRate*=.78**(r.paw||0);
       this.bento=!!r.ward;
       this.charge=Math.min(100,Math.max(this.charge,run.charge));
@@ -86,11 +88,11 @@
       const mult=boss?.82+.028*this.baseRound:.95+.061*this.baseRound;
       for(const e of this.enemies){
         if(e.k===3)Object.assign(e,{x:181,bx:181,y:121,by:121,wait:2.32});
-        e.max=e.hp=Math.max(1,Math.round(e.max*mult));e.limit=Math.round(e.max*.31);
+        e.max=e.hp=Math.max(1,Math.round(e.max*mult));e.limit=Math.round(e.max*(boss?.34:.31));
         // 起手错开，便于判断每一发预警属于哪个敌人。
         if(!boss)e.wait=.94+e.k*.67;
       }
-      this.freeze=1.5*(this.talents.frost||0);
+      this.freeze=0;if(this.talents.frost)this.freezeFor(1.5*this.talents.frost);
       if(climate==='frost'){
         const p=this.platforms[this.pickup.x>320?0:2];
         this.lantern={x:p.x+p.w/2,y:p.y-23};
@@ -114,7 +116,7 @@
       const n=this.report.dodges[h.id];
       super.dodge(h,attack);
       if(n!==this.report.dodges[h.id]&&this.talents.heart){
-        this.charge=Math.min(100,this.charge+14*this.talents.heart);
+        this.gain(14*this.talents.heart);
         for(const p of this.team)p.cd=Math.max(0,p.cd-this.talents.heart);
       }
     }
@@ -133,7 +135,7 @@
       }
       if(!this.started||this.result||this.shift||!this.enemies.length)return;
       if(this.lantern&&this.living.some(h=>Math.hypot(h.x-this.lantern.x,h.y-21-this.lantern.y)<32)){
-        this.freeze+=2;this.emit('freeze',this.lantern);this.lantern=null;
+        this.freezeFor(2);this.emit('freeze',this.lantern);this.lantern=null;
       }
       if(this.barrier||this.enemies[0]?.action?.type==='moon'){
         this.shower=null;this.stormClock=3.7;return;
@@ -156,9 +158,24 @@
       }
     }
   }
+  function award(save,g,r,win){
+    const d=save.d,rate=1+.15*d.nightUpgrades.fortune,boss=!!g.level.boss;
+    g.dustEarned=win?Math.round((6+r.segment*3+(boss?12:0))*(g.hard?1.4:1)*rate):0;
+    g.gold=win?Math.round((12+(g.hard?6:0)+(boss?20:0))*rate):0;
+    g.coresEarned=0;g.milestones=[];
+    for(const [wave,dust,cores] of [[5,20,1],[10,40,2],[15,70,3],[20,120,5]]){
+      if(r.cleared<wave||d.nightMilestones.includes(wave))continue;
+      d.nightMilestones.push(wave);g.milestones.push(wave);
+      g.dustEarned+=dust;g.coresEarned+=cores;
+    }
+    d.dust+=g.dustEarned;d.cores+=g.coresEarned;d.gold+=g.gold;
+    r.coins+=g.gold;
+  }
   class Run{
     constructor(save,seed=1000+Math.floor(Math.random()*9000)){
       if(save.done<6)throw Error('通过普通第 6 关开启无尽星夜');
+      this.upgrades={reroll:0,vitality:0,aegis:0,fortune:0,...save.d.nightUpgrades};
+      this.refreshes=0;
       this.seed=seed;this.options={...save.options(),meal:null};
       this.key=keyFor(this.options);this.segment=0;this.hp=null;this.charge=0;
       this.total=0;this.talents={};this.choices=[];this.coins=0;this.hugs=0;this.cleared=0;
@@ -168,8 +185,15 @@
       if(this.finished||this.choices.length||this.active)throw Error('不能重复出发');
       return this.active=new NightBattle(this,emit,retry);
     }
+    reroll(){
+      if(!this.choices.length||this.refreshes>=this.upgrades.reroll)return false;
+      const last=this.choices.join();this.refreshes++;
+      this.choices=this.draw();
+      if(last===this.choices.join())this.choices.push(this.choices.shift());
+      return true;
+    }
     draw(){
-      const rand=generator(this.seed*137+this.segment*9749);
+      const rand=generator(this.seed*137+this.segment*9749+this.refreshes*3877);
       const keys=Object.keys(relics).filter(k=>(this.talents[k]||0)<relics[k].cap);
       const deal=[];
       if(this.hp.some(v=>v<=3))deal.push('mint');
@@ -200,12 +224,12 @@
       const old=save.d.nightBest[this.key];
       g.newRecord=this.cleared>0&&(!old||old.waves<this.cleared||old.waves===this.cleared&&old.ms>ms);
       if(g.newRecord)save.d.nightBest[this.key]={waves:this.cleared,ms,seed:this.seed};
+      award(save,g,this,win);
       if(win){
         this.hp=g.team.map(h=>h.hp);this.charge=g.charge;
         this.guard=false;
         if(!g.bento)delete this.talents.ward;
-        g.gold=12+(g.hard?6:0)+(g.level.boss?20:0);
-        this.coins+=g.gold;save.d.gold+=g.gold;
+        this.refreshes=0;
         this.choices=this.draw();
       }else this.finished=true;
       save.recordKills(g);save.write();
@@ -215,5 +239,5 @@
     flare:{name:'满天花火',icon:'meteor',text:'下一段以满同心能量出发。'},
     shield:{name:'金色晨雾',icon:'lamp',text:'下一段开场时两人获得 8 秒护盾。'}
   };
-  window.StarNight={Run,NightBattle,sector,relics:{...relics,...supplies},weather};
+  window.StarNight={Run,award,NightBattle,sector,relics:{...relics,...supplies},weather};
 })();

@@ -1,7 +1,8 @@
 'use strict';
 // 实际浏览器的 120 Hz 按键复放。只读渲染回调保存各幕截图，主线进度另由 game-e2e 全流程验证。
 const {openBrowser,url,portable}=require('./browser.cjs');
-const {create,sequence,attach}=require('./expansion.cjs');
+const {create,sequence,attach,equipTeam}=require('./expansion.cjs');
+const {loadout}=require('./star-routes.cjs');
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'v3'),source=process.argv.includes('--source');
 fs.mkdirSync(root,{recursive:true});
@@ -79,13 +80,15 @@ fs.mkdirSync(root,{recursive:true});
   });
   for(let i=0;i<12;i++){
     if(i===0)await click('chart');
+    if(i===11)await equipTeam(p,click,loadout(i));
     await click('node:'+i);const options=await p.evaluate(()=>new StarSave.Save().options());
     const g=new StarBattle.Battle(i,options);
     await click('start');await p.evaluate(seq=>play(seq),sequence(g));
     const shots=await p.evaluate(()=>{const saved=shots;window.shots={};return saved});
     assert.equal(Object.keys(shots).length,3,'act frames '+(i+1));
     for(const [name,png] of Object.entries(shots))fs.writeFileSync(path.join(root,name+'.png'),Buffer.from(png.split(',')[1],'base64'));
-    assert.ok(await p.locator('#s-title').count());await click('map');
+    assert.match(await p.locator('#s-title').innerText(),/胜利|心愿归来|云海晨钟/,'stage '+(i+1));
+    await click('map');
     console.log('PASS stage',i+1,Object.keys(shots));
   }
   assert.deepEqual(errors,[]);console.log('PASS chart gating, both encounters, six layouts, 36 actual Canvas frames, offline with zero errors');

@@ -15,12 +15,13 @@
     return {title:'无尽星夜',ico:'spark',body:banner+
       row(mode(d),record?'最佳 '+record.waves+' 波 · '+(record.ms/1000).toFixed(1)+' 秒':'尚未出发')+
       hint('一起乘船追赶落下的星星。每两波选一份祝福，每六波迎战一位首领。生命与同心会带到下一段，战败时航程结束。')+
-      light('不消耗便当。每段完成即发金币，刷新只保留纪录和已结算奖励。')+
+      light('不消耗便当。每段完成即发金币与星尘，刷新只保留纪录和已结算奖励。')+
+      row('夜航星尘 '+icon('dust')+d.dust,btn('workshop','星图工坊','',locked))+
       row(record?btn('sail:best','再走 #'+record.seed):btn('close','返回'),btn('sail',locked?'普通第 6 关后开启':'随机启航','primary',locked))};
   }
   function summary(g){
     const r=g.endless;
-    return row('星图 #'+r.seed,'通过 '+r.cleared+' 波',icon('coin')+'+'+r.coins,(g.newRecord?'★ 新纪录':''));
+    return row('星图 #'+r.seed,'通过 '+r.cleared+' 波',icon('coin')+'+'+r.coins,icon('dust')+'+'+g.dustEarned,g.coresEarned?icon('core')+'+'+g.coresEarned:'',(g.newRecord?'★ 新纪录':''));
   }
   function pause(g,sound){
     const r=g.endless;
@@ -42,8 +43,8 @@
     });
     return {title:'星海补给',ico:'spark',wide:true,body:summary(g)+
       StarExtras.report(g)+'<h3>下一段 · '+preview+'</h3>'+
-      light(g.team.map(h=>people[h.id]+' '+h.hp+'/'+h.max).join('　')+'　同心 '+Math.floor(g.charge)+'%　选择一项继续')+
-      '<div class="cards night-choice">'+choices.join('')+'</div>'+collection(r)+row(btn('map','结束航程'))};
+      light(g.team.map(h=>people[h.id]+' '+h.hp+'/'+h.max).join('　')+'　同心 '+Math.floor(g.charge/g.chargeNeed*100)+'%　选择一项继续')+
+      '<div class="cards night-choice">'+choices.join('')+'</div>'+collection(r)+row(r.refreshes<r.upgrades?.reroll&&!g.isMirror?btn('reroll','刷新祝福 · 余 '+(r.upgrades.reroll-r.refreshes)):'',btn('map','结束航程'))};
   }
   function paint(c,d,t){
     const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)};

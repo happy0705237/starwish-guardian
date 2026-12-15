@@ -29,7 +29,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   <meta name="theme-color" content="#191933">
   <title>心动双人行Ⅱ · 星愿守护战 V3.0 · 晨光群岛</title>
   <script>{const styleTag=document.createElement("style");styleTag.textContent="@font-face{font-family:pixel;src:url(assets/pixel.woff2) format('woff2');font-display:swap}\n:root{--ink:#15132d;--cream:#fff6d7;--edge:#9083c3;--gold:#ffda70;--panel:#342e58;--wide:min(94vw,1280px,139dvh);--f:calc(var(--wide) / 58);font:normal 18px/1.35 pixel,'Microsoft YaHei',sans-serif;color:var(--cream)}\n*{box-sizing:border-box}\nbody,h1,h2,h3,p,button{margin:0}\nb,strong,em,h1,h2,h3{font-weight:normal;font-style:normal}\n[hidden]{display:none!important}\nbody{\n min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;\n background:radial-gradient(ellipse at 5% 10%,#59327769,transparent 49%),radial-gradient(ellipse at 92% 87%,#353d8377,transparent 48%),#151531;\n user-select:none;-webkit-user-select:none;overscroll-behavior:none;overflow-x:hidden;\n}\nbody:before{content:'';position:fixed;inset:0;pointer-events:none;background:\n radial-gradient(circle,#f8ddff 1px,transparent 1.6px) 12px 22px/107px 127px,\n radial-gradient(circle,#afe8ff 1px,transparent 1.7px) 70px 62px/167px 163px,\n radial-gradient(circle,#fff69e 1.7px,transparent 2px) 0 0/231px 207px;opacity:.43}\nbutton{cursor:pointer;background:none;border:0;font:inherit;color:inherit;display:inline-flex;gap:.36em;align-items:center;justify-content:center;\n padding:0;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:filter .12s,translate .1s}\nbutton:focus-visible{outline:3px dashed #fff47e;outline-offset:2px}\nbutton:disabled{cursor:default;opacity:.57}\n@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.17)}}\nbutton:not(:disabled):active,button.down{translate:0 .11em;filter:brightness(.89)}\ncanvas,i[data-star]{image-rendering:pixelated}\ni[data-star]{display:inline-block;flex:none;width:1.4em;aspect-ratio:1;background:center/contain no-repeat;vertical-align:middle}\n#battle{position:relative;width:var(--wide);font-size:var(--f);isolation:isolate}\nheader,nav,footer,h1,.s-modes,#s-nav,.s-keys,.s-keys>span,.world-top,.world-top>span,.world-bottom,.home-bottom,.s-hud,.s-tools,.row,#s-title,.q,.stars,.ally,#s-team,.s-stage{display:flex;align-items:center}\nheader,footer,.s-hud,.world-top,.q{justify-content:space-between}\nheader{margin:0 .25em .74em}\nh1{font-size:2.05em;letter-spacing:.06em;color:#ffdb74;gap:.18em;-webkit-text-stroke:.045em;text-shadow:0 .075em #af5662,0 .14em #130f29;line-height:1.18;white-space:nowrap}\nh1 span span{color:#fff4d8;text-shadow:0 .075em #9475af,0 .14em #170e26}\nh1 i[data-star]{width:1.42em;filter:drop-shadow(0 3px #120e29)}\nnav,.s-tools{gap:.52em}\nnav button,.s-tools button,.world-top>*,.s-stage,#enemy-info,.s-modes,#s-nav button,.s-start,#s-pads button,#s-dialog button,.world-bottom button,.home-bottom{\n border:.12em solid var(--ink);border-radius:.48em;background:var(--panel);padding:0 .7em .07em;min-height:2.2em;\n box-shadow:inset 0 0 0 .085em #8574ad,inset 0 -.21em #241b40,0 .13em #100f27;\n}\nnav button:nth-last-child(-n+2),.s-tools button{width:2.25em;padding:0}\nnav button:last-child{-webkit-text-stroke:.035em}\nnav button:first-child{color:#9de6ff}\n#s-coin{color:var(--gold)}\n.meter{display:inline-block;position:relative;overflow:hidden;height:.54em;background:#191831;border-radius:.2em;width:5.6em;box-shadow:0 1px 0 #ffffff46}\n.meter u,.boss-bars u,.boss-bars b{display:block;height:100%;background:#62d6ef;box-shadow:inset 0 .12em #ffffff66,inset 0 -.11em #1a194240}\n#arena-frame{position:relative;border:.17em solid #120e28;background:#62558a;padding:.37em;border-radius:.91em;\n box-shadow:inset 0 .14em #b8a4db,inset 0 -.16em #45376e,0 .18em #130f2d,0 .55em 1.8em #08071f82}\n#arena{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;border-radius:.46em;box-shadow:0 0 0 .12em #181332;background:#463961}\n#combat,#hub,#combat-ui{position:absolute;inset:0;width:100%;height:100%}\n#combat{pointer-events:none}\n.world-top,.s-hud{position:absolute;top:.92em;left:1em;right:1em;pointer-events:none}\n.world-top>*,.s-hud>*{pointer-events:auto}\n.world-top>*,.s-stage,#enemy-info,.s-tools button,.home-bottom{background:#211d41f5;box-shadow:inset 0 0 0 .08em #8774ab,0 .13em #17152c}\n.world-top span{gap:.42em;padding:0 .85em}\n.world-top b{color:#ffdc73;margin-left:.5em}\n.world-top [data-star=lock]{width:1.15em}\n.node,.spot{position:absolute;transform:translate(-50%,-50%);display:block}\n.node{font-size:1em;width:4.8em;height:3.35em;text-align:center}\n.node>span{display:grid;place-items:center;margin:auto;width:2.65em;height:2.65em;border:.15em solid #2a1737;border-radius:50%;\n background:#ffcf66;color:#532648;box-shadow:inset 0 0 0 .15em #fff3ae,inset 0 -.38em #e28d4a,0 .22em #3e2545,0 .36em .2em #301d4377;-webkit-text-stroke:.035em}\n.node b,.spot b{position:absolute;top:98%;left:50%;transform:translateX(-50%);font-size:.88em;line-height:1.4;\n padding:.05em .58em .12em;background:#27203af5;border:.1em solid #17132c;border-radius:.42em;color:#fff7dd;box-shadow:inset 0 0 0 1px #fff3b950,0 .13em #16112988}\n.node.locked>span{background:#564776;box-shadow:inset 0 0 0 .14em #b8a5db,inset 0 -.32em #392f54,0 .2em #241738}\n.node.focus>span{outline:.14em solid #fff6a7;outline-offset:.12em;animation:shine 1.55s ease-in-out infinite}\n.node.focus b,.spot.ripe b{background:#ffda77;color:#482137;border-color:#632d42}\n.node.chief>span{background:#9d436c;box-shadow:inset 0 0 0 .14em #ffb980,inset 0 -.36em #671e53,0 .2em #42173e}\n.node .stars{position:absolute;font-size:.92em;top:154%;left:50%;transform:translateX(-50%)}\n@keyframes shine{50%{filter:drop-shadow(0 0 .42em #ffe04f) brightness(1.1)}}\n.stars{justify-content:center;color:#ffdd62;font-size:1.86em;letter-spacing:.15em;line-height:1.24;text-shadow:0 2px #934355,-1px 0 #361b47,1px 0 #361b47,0 -1px #361b47}\n.stars .empty{color:#716586}\n.world-bottom{position:absolute;inset:auto 0 0;height:16.5%;gap:.8em;padding:0 1.1em;\n background:linear-gradient(0deg,#191633fa 35%,#241f47ec 77%,#302754db);border-top:.12em solid #b99bdd}\n.world-bottom canvas{width:4.6em;max-height:99%;object-fit:contain}\n.world-bottom strong{display:block;font-size:1.2em;color:#ffe095;letter-spacing:.05em}\n.world-bottom small{display:block;color:#e6dfff;font-size:.86em}\n.world-bottom small i{width:1.17em}\n.world-bottom button{margin-left:auto;font-size:1.24em;padding:0 1em}\n#battle button.primary,#battle .s-start,#s-dialog button.on,#s-nav button.on,.s-modes button[aria-pressed=true]{\n background:linear-gradient(#ffdf83 0 48%,#ffca65 49%);color:#492642;box-shadow:inset 0 .14em #fff1ae,inset 0 -.21em #dc8849,0 .13em #110c28;\n}\n#battle button.primary,#battle .s-start{-webkit-text-stroke:.022em}\n.spot{height:19%;width:14%}\n.spot b{top:0;transform:translate(-50%,-64%);font-size:.9em}\n.spot.deco b{top:5%}\n.spot.pet b{top:89%;transform:translateX(-50%)}\n.home-bottom{position:absolute;bottom:.52em;left:50%;transform:translateX(-50%);white-space:nowrap;gap:.39em;color:var(--gold);font-size:.89em}\n.home-bottom>span{color:var(--cream)}\nfooter{margin:1.03em .24em 0;gap:1.5em}\n#s-nav{gap:.67em;flex:1}\n#s-nav button{flex:1;min-height:2.52em;position:relative;font-size:1.04em}\n#s-nav button i{width:1.65em}\n#s-nav button.news:after{content:'';position:absolute;top:-.24em;right:-.19em;background:#fe5880;box-shadow:inset 0 0 0 .08em #ffacb0;\n border:.12em solid #211632;width:.56em;aspect-ratio:1;border-radius:50%}\n.s-modes{gap:.18em;padding:.25em;min-height:2.48em}\n.s-modes button{padding:.23em .54em .29em;border-radius:.27em;font-size:.94em}\n.s-keys,#s-pads,[data-scene=fight] #s-nav{display:none}\n[data-scene=fight] .s-keys{display:flex;gap:1.58em}\n.s-keys>span{gap:.29em;font-size:.88em;white-space:nowrap}\n.s-keys em{color:#ffa6ca;margin-right:.35em}\n.s-keys span:nth-child(2) em{color:#91d8ff}\nkbd{font:inherit;display:inline-block;min-width:1.6em;text-align:center;border-radius:.27em;background:#544978;border:.1em solid #9683b8;box-shadow:0 .14em var(--ink);padding:.06em .32em .11em}\nkbd.down{background:#e26783}\n.s-stage{gap:.5em;padding-left:.44em}\n.s-stage b{background:#ba526b;color:#fff6da;padding:.06em .28em;border-radius:.2em}\n.s-stage b.eclipse{background:#8348bb}\nbody:not(.expanded) .leave-full{display:none}\n#enemy-info{display:flex;align-items:center;justify-content:center;position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.96em}\n#enemy-info.boss{min-width:18em;flex-direction:column;font-size:.92em;height:3.08em}\n.boss-bars{width:100%;height:1.1em}\n.boss-bars u,.boss-bars b{height:.55em;background:#ff5d82;border-radius:.14em}\n.boss-bars b{margin-top:.15em;height:.34em;background:#ffda61}\n#s-call,#toast{position:absolute;top:13.3%;left:50%;transform:translateX(-50%);background:#251633ec;color:#fff4cc;white-space:nowrap;\n padding:.36em .95em .42em;border:.1em solid #ffd187;border-radius:.44em;box-shadow:0 .12em .22em #1b152053;pointer-events:none;font-size:.94em}\n#toast{position:fixed;top:5%;font-size:clamp(12px,1.4vw,19px);z-index:30;text-align:center;white-space:normal;width:max-content;max-width:94vw}\n#s-intro{position:absolute;inset:16% 0 auto;display:flex;flex-direction:column;align-items:center;gap:.6em;pointer-events:none}\n#s-intro p,#s-intro small{background:#201638e8;padding:.35em .83em .47em;border-radius:.4em;text-align:center;text-shadow:0 .1em #1b0c29}\n#s-intro small{font-size:.85em}\n.s-start{font-size:1.27em;pointer-events:auto}\n#s-team{position:absolute;inset:auto 0 0;height:13.3%;background:#201c3bf5;border-top:.13em solid #b599d6;padding:0 .68em;gap:.8em;justify-content:space-between}\n.ally{gap:.28em;flex:1}\n.ally canvas{width:2.72em}\n.ally>div{flex:1}\n.ally.a1{flex-direction:row-reverse}\n.ally b{color:#ffabbe}.ally.a1 b{color:#97d9ff}\n.ally div>span:not(.meter){float:right;font-size:.82em;line-height:1.6}\n.ally .meter,.bond .meter{display:block;width:100%;height:.69em;margin-top:.24em}\n.ally .meter u{background:#ff6d93}.ally.a1 .meter u{background:#5ebefe}\n.skill,.bond{font-size:.88em;gap:.33em;width:8.6em;height:84%;border:.12em solid #a587c3;border-radius:.47em;background:#463868;box-shadow:inset 0 -.18em #261d40}\n.skill i[data-star],.bond i[data-star]{width:2.42em}\n.skill small{display:block;color:#ffe38b}\n.skill.waiting{background:#272540;color:#cfc3e3;border-color:#695a89}\n.skill.waiting i{filter:grayscale(.6);opacity:.63}\n.bond{width:10.1em}\n.bond .meter u{background:var(--gold)}\n.bond.ready{border-color:#ffcb68;animation:shine 1s ease-in-out infinite}\n.s-mask{position:fixed;inset:0;z-index:15;background:#100b27a6;backdrop-filter:blur(4px);display:grid;place-items:center;grid-template-columns:minmax(0,1fr);padding:12px}\n#s-dialog{position:relative;max-width:100%;width:540px;max-height:calc(100dvh - 32px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;\n background:linear-gradient(#3c3564,#272240);color:var(--cream);border:3px solid #17122d;border-radius:17px;outline:none;\n box-shadow:inset 0 0 0 3px #aa8fc2,inset 0 .36em #645383,0 .23em #181029,0 1.1em 3em #0d062992;\n padding:1.1em 1.42em 1.28em;font-size:clamp(16px,2.42vh,20px);animation:pop .16s ease-out}\n#s-dialog.wide{width:790px}\n@keyframes pop{0%{transform:translateY(8px);opacity:.6}}\n#s-title{justify-content:center;gap:.4em;font-size:1.42em;color:var(--gold);text-shadow:0 .09em #8c445a;letter-spacing:.06em;margin-bottom:.55em}\n#s-dialog button{font-size:.95em;min-height:2.35em}\n#s-dialog .x{position:absolute;top:.67em;right:.7em;font:bold 1.2em Arial;width:1.5em;min-height:1.5em;padding:0}\n.row{gap:.6em;justify-content:center;flex-wrap:wrap;margin:.7em 0}\n.row:last-child{margin-bottom:.1em}\n#s-dialog h3{text-align:center;font-size:1.05em;color:#ffe499;margin:.75em 0 .4em}\n#s-dialog p{font:normal .81em/1.72 'Microsoft YaHei',sans-serif;white-space:pre-line;margin:.5em 0}\n#s-dialog p.hint{background:#211c3c99;padding:.68em .88em;border-radius:.51em;color:#fff0c5}\n#s-dialog .light{color:#cabfe5;font-size:.74em;text-align:center;margin-top:1em}\n.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.59em;margin:.86em 0}\n#s-dialog .tile{flex-direction:column;justify-content:center;gap:.16em;min-height:6.35em;white-space:normal;padding:.5em .18em .59em;line-height:1.22;font-size:.89em}\n.tile i[data-star]{width:2.62em}\n.tile small{color:#e0cef9;font-size:.83em}\n.tile.on small{color:#774041}\n.gear-main{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:1.13em}\n.gear-grid{margin:0}\n.item-panel{text-align:center;background:#201b3990;border:1px solid #7c669c;border-radius:.55em;padding:.8em .95em}\n.item-panel i[data-star],.big-icon i[data-star]{width:4.3em}\n.big-icon{text-align:center}\n.q-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.58em}\n.q{background:#231c42;border-radius:.5em;padding:.74em;font-size:.88em;color:#ffe6b2}\n.q p{margin:0!important;color:#d8d2f2}\n.q button{font-size:.87em!important}\n.q i[data-star]{width:1em}\n.expanded #battle{width:min(100vw,177.77778dvh);font-size:min(1.76vw,3.13dvh)}\n.expanded #arena-frame,.expanded #arena{border:0;border-radius:0;padding:0;box-shadow:none}\n.expanded header,.expanded [data-scene=fight] footer{display:none}\n.expanded #battle:not([data-scene=fight]){width:min(98vw,154dvh);font-size:min(1.69vw,2.65dvh)}\n@media(max-width:980px){\n :root{--wide:min(97vw,138dvh)}\n footer{gap:.65em}\n #s-nav{gap:.48em}\n}\n@media(max-width:620px){\n :root{--wide:97vw}\n header{font-size:1.36em;margin:0 .1em .95em}\n nav{gap:.35em}\n nav button{padding:0 .5em}\n nav .meter{display:none}\n .world-top,.s-hud{font-size:1.25em}\n .world-bottom{font-size:1.18em}\n .node b,.spot b{font-size:1.43em}\n .node>span{font-size:1.2em}\n .node .stars{font-size:1.14em;top:172%}\n .node{width:6em;height:3.8em}\n #s-nav{width:100%}\n #s-nav button{min-height:3.55em;gap:.2em;flex-direction:column;font-size:1.5em}\n footer{flex-wrap:wrap;margin-top:1.6em;justify-content:center;gap:1.3em}\n .s-modes{font-size:1.63em}\n .s-modes button{padding:.3em 1.42em}\n .gear-main{display:block}.gear-grid{margin-bottom:.7em}\n .item-panel{padding:.52em .7em}\n .item-panel i[data-star]{width:3em;float:left;margin:.5em}\n .item-panel h3{margin-top:.2em!important}\n #s-dialog{padding:1em}\n #s-dialog .tile{min-height:5.5em}\n .q-list{grid-template-columns:1fr}\n #s-call,#s-intro{font-size:1.25em}\n #s-intro{gap:.4em;top:18%}\n .skill,.bond{font-size:1.12em}\n #s-team{gap:.32em}\n .ally canvas{display:none}\n .ally{font-size:1.16em}\n .ally div>span:not(.meter){font-size:.8em}\n .home-bottom{font-size:1.15em}\n}\n@media(pointer:coarse),(max-width:620px){\n [data-scene=fight] .s-keys{display:none}\n [data-scene=fight] footer{justify-content:center}\n [data-scene=fight] #s-pads,#s-pads>div{display:flex;justify-content:space-between;gap:.6em;touch-action:none}\n #s-pads{margin-top:1.25em}\n #s-pads button{font-size:clamp(15px,3.7vw,24px);width:min(13vw,76px);height:min(13vw,64px);font-family:sans-serif;touch-action:none;background:#844261}\n #s-pads>div+div button{background:#345485}\n .solo #s-pads>div:first-child button:nth-child(n+3),.solo #s-pads>div:last-child button:nth-child(-n+2){display:none}\n .solo #s-pads button{width:min(20vw,88px)}\n #s-team button{touch-action:none}\n .expanded #s-pads{position:absolute;inset:auto 1% 15%;pointer-events:none}\n .expanded #s-pads button{width:min(8vw,11dvh);height:10dvh;min-height:0;opacity:.72;pointer-events:auto}\n}\n@media(orientation:landscape) and (pointer:coarse) and (max-height:550px){\n :root{--wide:min(97vw,141dvh)}\n body:not(.expanded) #battle[data-scene=fight]{width:min(81vw,137dvh);font-size:min(1.39vw,2.36dvh)}\n body:not(.expanded) #s-pads{position:absolute;inset:19% auto 13% 50%;transform:translateX(-50%);width:98vw;pointer-events:none}\n body:not(.expanded) #s-pads>div{flex-direction:column;justify-content:center;gap:1em}\n body:not(.expanded) #s-pads button{width:8vw;min-height:0;height:13dvh;pointer-events:auto}\n .s-mask{padding:6px}\n}\n@media(max-width:620px) and (orientation:portrait){\n body:not(.expanded) header{font-size:1.84em;flex-wrap:wrap;gap:.85em;margin-bottom:1.28em}\n body:not(.expanded) h1{font-size:2.55em;width:100%;justify-content:center}\n body:not(.expanded) nav{justify-content:space-between;width:100%;gap:.42em;font-size:1.14em}\n body:not(.expanded) nav .meter{display:inline-block;width:4.7em}\n body:not(.expanded) nav button:first-child,body:not(.expanded) nav button:nth-child(2){flex:1}\n body:not(.expanded) footer{flex-direction:column;gap:1.8em}\n body:not(.expanded) #s-nav button{font-size:1.92em}\n body:not(.expanded) .s-modes{font-size:2em}\n body:not(.expanded) #battle[data-scene=fight] header{flex-wrap:nowrap;font-size:1.15em}\n body:not(.expanded) #battle[data-scene=fight] h1{font-size:2.04em;width:auto}\n body:not(.expanded) #battle[data-scene=fight] nav{width:auto}\n body:not(.expanded) #battle[data-scene=fight] .meter:is(nav *){display:none}\n body:not(.expanded) [data-scene=fight] #arena{height:41em;aspect-ratio:auto}\n body:not(.expanded) [data-scene=fight] #combat{height:auto}\n body:not(.expanded) .s-hud{font-size:1.48em;left:.5em;right:.5em;top:.51em}\n body:not(.expanded) #enemy-info{font-size:.86em}\n body:not(.expanded) #enemy-info.boss{min-width:13.4em}\n body:not(.expanded) #s-call{top:12%;font-size:1.46em}\n body:not(.expanded) #s-intro{top:13%;font-size:1.37em}\n body:not(.expanded) #s-team{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:4.38em 1fr;\n   height:13.3em;gap:.25em .92em;padding:.64em 1em 1em}\n body:not(.expanded) .ally{grid-row:1;grid-column:span 3;font-size:1.72em}\n body:not(.expanded) .ally canvas{display:block;width:2.16em}\n body:not(.expanded) .skill,body:not(.expanded) .bond{grid-row:2;grid-column:span 2;font-size:1.7em;width:100%;height:100%}\n body:not(.expanded) .skill i[data-star],body:not(.expanded) .bond i[data-star]{width:2.04em}\n body:not(.expanded) #s-pads{margin-top:2em}\n .s-mask #s-dialog{font-size:15px}\n #s-title{font-size:1.33em}\n .world-top{font-size:1.46em}\n .world-bottom{font-size:1.35em}\n .world-bottom canvas{width:3.3em}\n .world-bottom button{padding:0 .55em}\n .world-bottom small{font-size:1em}\n .spot.deco b{font-size:1.6em}\n}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n\n/* 双星共鸣 */\n.solo .s-keys .pair,#battle:not(.solo) .s-keys .one{display:none}\n[data-scene=fight] .s-keys{font-size:.87em;gap:1.1em}\n#s-dialog .move{text-align:left;line-height:1.55;margin:.6em 0}\n.move b{color:#82efec}\n.assist-row{display:flex;justify-content:center;margin:.65em 0}\n#s-dialog .assist-row button{font-size:.82em}\n#s-dialog [aria-checked=true]{color:#afffe5;border-color:#68d9bb;background:#1b505b}\n#s-pads button:last-child{color:#3b1b38;background:#ffcf71;border-color:#fff1af}\n#s-pads>div+div button:last-child{background:#89e0ff;border-color:#e6ffff}\n#s-pads button:nth-child(4){color:#a9fff6;background:#2d3763}\n#s-pads button.down{filter:brightness(1.36);transform:translateY(2px)}\n@media(pointer:coarse),(max-width:620px){\n #s-pads button{width:min(8.4vw,67px);height:min(11vw,62px);min-height:0}\n #s-pads>div{gap:min(.55em,1vw)}\n .solo #s-pads button{width:min(17vw,85px)}\n}\n@media(max-width:620px) and (orientation:portrait){\n #battle:not(.solo) #s-pads>div{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw}\n #battle:not(.solo) #s-pads button{width:13.5vw;height:12.6vw}\n #battle:not(.solo) #s-pads button:last-child{grid-column:span 2;width:100%}\n .solo #s-pads button{height:14vw}\n}\n@media(orientation:landscape) and (pointer:coarse) and (max-height:550px){\n body:not(.expanded) #s-pads>div{gap:1.45dvh}\n body:not(.expanded) #s-pads button{height:11dvh}\n}\n@media(pointer:coarse) and (orientation:landscape){\n .expanded #battle[data-scene=fight]{width:min(79vw,174dvh);font-size:min(1.38vw,3dvh)}\n .expanded #s-pads{inset:0 auto 0 50%;width:98vw;transform:translateX(-50%)}\n .expanded #s-pads>div{flex-direction:column;justify-content:center;gap:2dvh}\n .expanded #s-pads button{width:8vw;height:13dvh;opacity:1}\n}\n@media(pointer:coarse) and (orientation:portrait){\n .expanded #s-pads{position:static}\n .expanded #s-pads button{opacity:1;width:8vw;height:11vw}\n .expanded .solo #s-pads button{width:17vw}\n}\n".replace(/url\((assets\/[^)]+)\)/g,(_,p)=>"url("+localAsset(p)+")");document.head.append(styleTag);}</script>
-  <script>{const styleTag=document.createElement("style");styleTag.textContent="/* 星夜试炼、厨房与战报沿用小院的紫色像素面板。 */\n.route-top{gap:.45em}\n.route-top [data-cmd=chart]{margin-right:auto;display:flex;align-items:center;color:#ffecd2}\n.route-top [data-cmd=chart] b{font-size:.86em}\n.encounter{position:absolute;left:29%;top:63%;transform:translate(-50%,-50%);background:#352554;color:#fff6a7;font-size:.96em;border:solid .12em #ffdd78;border-radius:1em;padding:.28em .52em}\n.encounter.bay{left:28%;top:64%}\n@media(pointer:coarse) and (orientation:landscape) and (min-height:551px){\n body:not(.expanded) #battle[data-scene=fight]{width:min(93vw,125dvh);font-size:min(1.60vw,2.15dvh)}\n}\n#s-dialog .boss-line{flex-wrap:wrap}\n@media(max-width:820px){\n .route-top [data-cmd=chart]{flex-direction:column;justify-content:center;font-size:.9em}\n .route-top [data-cmd=chart] b{font-size:.82em;line-height:1.1}\n .route-top [data-star]{display:none}\n .route-top>button{white-space:nowrap}\n .encounter{font-size:1.32em}\n .s-stage span{font-size:.86em}\n}\n@media(max-width:500px){\n .route-top button{font-size:.9em}\n .route-top [data-cmd=chart]{font-size:.82em}\n .expanded .route-top [data-cmd=chart] b{display:none}\n .s-stage span{display:none}\n .encounter,.encounter.bay{left:26.3%;top:69.4%;font-size:1.24em;padding-inline:.23em}\n}\n.gear-main{grid-template-columns:1.5fr 1fr}\n.gear-grid{grid-template-columns:repeat(12,minmax(0,1fr))}\n.gear-grid .tile{grid-column:span 3}\n.gear-grid .tile:nth-child(-n+6){grid-column:span 4}\n#s-dialog .gear-grid .tile:nth-child(-n+6):not(.on){border-color:#9bb5e4;background:linear-gradient(#4a497f,#31315b)}\n#s-dialog .gear-grid .tile{min-height:5.65em}\n#s-dialog .item-panel .move b{display:block;font:1.02em pixel,sans-serif;margin-bottom:.19em}\n#s-dialog .item-panel .move{margin:.8em 0}\n#s-dialog .item-panel h3{margin:.1em 0 .7em}\n@media(max-width:620px){\n #s-dialog .gear-grid .tile{min-height:5.25em}\n #s-dialog .item-panel>i{width:2.8em;float:left}\n #s-dialog .item-panel h3{line-height:2.5em;margin:0 2.5em}\n #s-dialog .item-panel .move b{display:inline}\n}\n@media(max-width:420px){\n #s-dialog .gear-grid .tile{font-size:.8em}\n #s-dialog .gear-grid .tile strong{word-break:keep-all;font-size:.93em}\n}\n.route-top>span{margin-right:auto}\n.route-top [data-cmd=trial]{color:#ffdf85}\n.route-top [data-cmd=night]{color:#a9ebff}\n.night-banner{width:100%;display:block;border-radius:.5em;box-shadow:0 0 0 .12em #8c78bc,0 .25em #181331}\n.night-gifts{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.5em;font-size:.79em;color:#dbd0f7;margin-top:.7em}\n.night-gifts span{display:inline-flex;align-items:center;background:#251e45;gap:.26em;border-radius:.38em;padding:.2em .48em}\n#s-dialog .night-choice .tile{padding:.85em .55em;justify-content:flex-start;background:linear-gradient(#534177,#32254d);border-color:#c2abef}\n#s-dialog .night-choice .tile:hover,#s-dialog .night-choice .tile:focus-visible{border-color:var(--gold)}\n.night-choice .tile em{font-size:.76em;color:#b8efff;margin:.34em 0}\n.night-choice small{line-height:1.46}\n@media(min-width:621px) and (max-width:800px){\n #s-dialog .gear-grid .tile{font-size:min(.8em,2.04vw)}\n}\n@media(max-width:620px){\n .expanded .route-top>span{display:none}\n .expanded .route-top>.leave-full{margin-right:auto}\n #s-dialog .night-choice .tile{padding:.5em .24em}\n .night-choice strong{font-size:.94em}\n .night-choice small{font-size:.86em}\n}\n.meal-ready{position:absolute;top:12.5%;left:1.1em;font-size:.91em;color:#412243;background:#ffdfa0;border-radius:.4em;padding:.18em .55em;box-shadow:0 .12em #512943}\n.dishes{display:grid;grid-template-columns:1fr 1fr;gap:.7em}\n.dish,.battle-log,.boss-line{border:2px solid #77639c;background:#251e45;border-radius:.6em;padding:.76em}\n.dish{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.2em}\n.dish strong,.battle-log strong,.boss-line{color:#ffe09b}\n.dish.packed{border-color:#ffcd6d;background:#543253}\n.dish .short{color:#ff90a5}\n.dish>div>span{display:inline-block;white-space:nowrap}\n#s-dialog .dish p{margin:.1em 0 .48em;line-height:1.43}\n#s-dialog .dish button{margin-top:auto}\n.boss-line{display:flex;align-items:flex-end;justify-content:space-around;background:linear-gradient(#211936,#503364);font-size:.92em}\n.boss-line div{width:32%;text-align:center}\n.boss-line canvas{display:block;width:100%;max-width:122px;margin:0 auto .44em}\n#s-dialog .bless .tile{padding:.7em}\n.bless small{line-height:1.4}\n.battle-log{padding:.55em 1em;font-size:.9em}\n.battle-log>div{display:grid;grid-template-columns:1.2fr 1fr .8fr 1fr;align-items:center;text-align:center;row-gap:.24em}\n.battle-log>div>:nth-child(4n+1){text-align:left}\n.battle-log>div>span:not(.player-0,.player-1){font-size:.86em;color:#d6c5f8}\n.player-0{color:#ffaac8}\n.player-1{color:#93d6ff}\n#s-dialog .battle-log p{border-top:1px solid #685589;text-align:center;color:#ffe2a1;padding-top:.36em;margin:.44em 0 0}\n.sunrise{display:block;width:100%;border-radius:.4em}\n#s-dialog textarea{font:14px/1.4 Consolas,monospace;display:block;width:100%;min-height:5.5em;padding:.7em;resize:vertical;background:#1d1836;color:#ffecbe;border:2px solid #9780b9;border-radius:.55em;user-select:text;-webkit-user-select:text}\n.code-label{display:block;color:#facd88;margin:.9em 0 .4em}\n@media(max-width:620px){\n .route-top{gap:.3em}\n .route-top>*{padding:0 .55em}\n .route-top b{margin-left:0}\n .meal-ready{top:16.5%;font-size:1.24em}\n .dishes{gap:.45em}\n .dish{padding:.55em .25em}\n .dish>div{font-size:.83em}\n .dish i[data-star]{width:1.18em}\n #s-dialog .dish button{padding:0 .5em}\n #s-dialog .bless .tile{padding:.55em .25em}\n .battle-log{padding:.5em .6em}\n .battle-log>div{grid-template-columns:1.15fr .85fr .75fr 1.1fr}\n .boss-line{padding:.55em .2em}\n}\n".replace(/url\((assets\/[^)]+)\)/g,(_,p)=>"url("+localAsset(p)+")");document.head.append(styleTag);}</script>
+  <script>{const styleTag=document.createElement("style");styleTag.textContent="/* 星夜试炼、厨房与战报沿用小院的紫色像素面板。 */\n.route-top{gap:.45em}\n.route-top [data-cmd=chart]{margin-right:auto;display:flex;align-items:center;color:#ffecd2}\n.route-top [data-cmd=chart] b{font-size:.86em}\n.encounter{position:absolute;left:29%;top:63%;transform:translate(-50%,-50%);background:#352554;color:#fff6a7;font-size:.96em;border:solid .12em #ffdd78;border-radius:1em;padding:.28em .52em}\n.encounter.bay{left:28%;top:64%}\n@media(pointer:coarse) and (orientation:landscape) and (min-height:551px){\n body:not(.expanded) #battle[data-scene=fight]{width:min(93vw,125dvh);font-size:min(1.60vw,2.15dvh)}\n}\n#s-dialog .boss-line{flex-wrap:wrap}\n@media(max-width:820px){\n .route-top [data-cmd=chart]{flex-direction:column;justify-content:center;font-size:.9em}\n .route-top [data-cmd=chart] b{font-size:.82em;line-height:1.1}\n .route-top [data-star]{display:none}\n .route-top>button{white-space:nowrap}\n .encounter{font-size:1.32em}\n .s-stage span{font-size:.86em}\n}\n@media(max-width:500px){\n .route-top button{font-size:.9em}\n .route-top [data-cmd=chart]{font-size:.82em}\n .expanded .route-top [data-cmd=chart] b{display:none}\n .s-stage span{display:none}\n .encounter,.encounter.bay{left:26.3%;top:69.4%;font-size:1.24em;padding-inline:.23em}\n}\n.gear-main{grid-template-columns:1.5fr 1fr}\n.gear-grid{grid-template-columns:repeat(12,minmax(0,1fr))}\n.gear-grid .tile{grid-column:span 3}\n.gear-grid .tile:nth-child(-n+6){grid-column:span 4}\n#s-dialog .gear-grid .tile:nth-child(-n+6):not(.on){border-color:#9bb5e4;background:linear-gradient(#4a497f,#31315b)}\n#s-dialog .gear-grid .tile{min-height:5.65em}\n#s-dialog .item-panel .move b{display:block;font:1.02em pixel,sans-serif;margin-bottom:.19em}\n#s-dialog .item-panel .move{margin:.8em 0}\n#s-dialog .item-panel h3{margin:.1em 0 .7em}\n@media(max-width:620px){\n #s-dialog .gear-grid .tile{min-height:5.25em}\n #s-dialog .item-panel>i{width:2.8em;float:left}\n #s-dialog .item-panel h3{line-height:2.5em;margin:0 2.5em}\n #s-dialog .item-panel .move b{display:inline}\n}\n@media(max-width:420px){\n #s-dialog .gear-grid .tile{font-size:.8em}\n #s-dialog .gear-grid .tile strong{word-break:keep-all;font-size:.93em}\n}\n.route-top>span{margin-right:auto}\n.route-top [data-cmd=trial]{color:#ffdf85}\n.route-top [data-cmd=night]{color:#a9ebff}\n.night-banner{width:100%;display:block;border-radius:.5em;box-shadow:0 0 0 .12em #8c78bc,0 .25em #181331}\n.night-gifts{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.5em;font-size:.79em;color:#dbd0f7;margin-top:.7em}\n.night-gifts span{display:inline-flex;align-items:center;background:#251e45;gap:.26em;border-radius:.38em;padding:.2em .48em}\n#s-dialog .night-choice .tile{padding:.85em .55em;justify-content:flex-start;background:linear-gradient(#534177,#32254d);border-color:#c2abef}\n#s-dialog .night-choice .tile:hover,#s-dialog .night-choice .tile:focus-visible{border-color:var(--gold)}\n.night-choice .tile em{font-size:.76em;color:#b8efff;margin:.34em 0}\n.night-choice small{line-height:1.46}\n@media(min-width:621px) and (max-width:800px){\n #s-dialog .gear-grid .tile{font-size:min(.8em,2.04vw)}\n}\n@media(max-width:620px){\n .expanded .route-top>span{display:none}\n .expanded .route-top>.leave-full{margin-right:auto}\n #s-dialog .night-choice .tile{padding:.5em .24em}\n .night-choice strong{font-size:.94em}\n .night-choice small{font-size:.86em}\n}\n.meal-ready{position:absolute;top:12.5%;left:1.1em;font-size:.91em;color:#412243;background:#ffdfa0;border-radius:.4em;padding:.18em .55em;box-shadow:0 .12em #512943}\n.dishes{display:grid;grid-template-columns:1fr 1fr;gap:.7em}\n.dish,.battle-log,.boss-line{border:2px solid #77639c;background:#251e45;border-radius:.6em;padding:.76em}\n.dish{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.2em}\n.dish strong,.battle-log strong,.boss-line{color:#ffe09b}\n.dish.packed{border-color:#ffcd6d;background:#543253}\n.dish .short{color:#ff90a5}\n.dish>div>span{display:inline-block;white-space:nowrap}\n#s-dialog .dish p{margin:.1em 0 .48em;line-height:1.43}\n#s-dialog .dish button{margin-top:auto}\n.boss-line{display:flex;align-items:flex-end;justify-content:space-around;background:linear-gradient(#211936,#503364);font-size:.92em}\n.boss-line div{width:32%;text-align:center}\n.boss-line canvas{display:block;width:100%;max-width:122px;margin:0 auto .44em}\n#s-dialog .bless .tile{padding:.7em}\n.bless small{line-height:1.4}\n.battle-log{padding:.55em 1em;font-size:.9em}\n.battle-log>div{display:grid;grid-template-columns:1.2fr 1fr .8fr 1fr;align-items:center;text-align:center;row-gap:.24em}\n.battle-log>div>:nth-child(4n+1){text-align:left}\n.battle-log>div>span:not(.player-0,.player-1){font-size:.86em;color:#d6c5f8}\n.player-0{color:#ffaac8}\n.player-1{color:#93d6ff}\n#s-dialog .battle-log p{border-top:1px solid #685589;text-align:center;color:#ffe2a1;padding-top:.36em;margin:.44em 0 0}\n.sunrise{display:block;width:100%;border-radius:.4em}\n#s-dialog textarea{font:14px/1.4 Consolas,monospace;display:block;width:100%;min-height:5.5em;padding:.7em;resize:vertical;background:#1d1836;color:#ffecbe;border:2px solid #9780b9;border-radius:.55em;user-select:text;-webkit-user-select:text}\n.code-label{display:block;color:#facd88;margin:.9em 0 .4em}\n@media(max-width:620px){\n .route-top{gap:.3em}\n .route-top>*{padding:0 .55em}\n .route-top b{margin-left:0}\n .meal-ready{top:16.5%;font-size:1.24em}\n .dishes{gap:.45em}\n .dish{padding:.55em .25em}\n .dish>div{font-size:.83em}\n .dish i[data-star]{width:1.18em}\n #s-dialog .dish button{padding:0 .5em}\n #s-dialog .bless .tile{padding:.55em .25em}\n .battle-log{padding:.5em .6em}\n .battle-log>div{grid-template-columns:1.15fr .85fr .75fr 1.1fr}\n .boss-line{padding:.55em .2em}\n}\n\n#s-coin,.route-top button{white-space:nowrap}\n.route-top [data-cmd=pact]{color:#efc5ff}\n#s-dialog .phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}\n#s-dialog .phase-grid button{min-width:0;height:auto;padding:.65em;white-space:normal}\n#s-dialog .phase-grid small{display:block;line-height:1.45}\n@media(max-width:850px),(max-height:520px){\n  #battle .route-top{gap:.22em}\n  #battle .route-top button{padding:0 .42em;font-size:.86em}\n  #battle .route-top [data-star],#s-lv .meter{display:none}\n  #battle nav{gap:.3em;font-size:.92em}\n  #battle #s-coin{gap:.14em;padding:0 .32em}\n}\n@media(max-width:390px){\n  #battle .route-top button{font-size:.79em}\n  #battle nav{font-size:.86em}\n  #s-dialog .phase-grid{grid-template-columns:1fr}\n}\n".replace(/url\((assets\/[^)]+)\)/g,(_,p)=>"url("+localAsset(p)+")");document.head.append(styleTag);}</script>
   <script>{const styleTag=document.createElement("style");styleTag.textContent="/* 家园操作贴在场景上，沿用原地图的字号与全屏缩放。 */\n.garden-tools{gap:.52em;justify-content:flex-start}\n.garden-tools [data-cmd=wardrobe]{margin-left:auto}\n.garden-tools [data-cmd=sky]{color:#ffdf88}\n.garden-tools img{width:1.26em;height:1.26em;image-rendering:pixelated}\n.garden-tools .packed{color:#b9ffcf;position:relative}\n.garden-tools .packed:after,.spot.mail.unread b:after{\n content:'';position:absolute;top:-.22em;right:0;width:.63em;aspect-ratio:1;\n border:.13em solid #37243e;border-radius:50%;background:#ff5069;box-shadow:inset .08em .1em #ffc99f\n}\n.garden-tools .packed:after{background:#6cffae;box-shadow:inset .08em .1em #dbffce}\n.spot.mail{height:15%;width:14%}\n.spot.mail b{color:#fff1b5;top:9%}\n.spot.mail.unread b{background:#842b55}\n.spot.pet{width:9.7%;height:20%}\n.spot.pet b{top:83%;font-size:.84em;padding:.07em .43em .15em}\n.spot.pet.leader b{color:#ffe592;box-shadow:inset 0 0 0 1px #ffcb74c9,0 .13em #16112988}\n.spot.pet small{font-size:.95em}\n.spot.deco b{top:-16%}\n.spot:focus-visible{outline-offset:-.1em;border-radius:.6em}\n.pantry{left:65%}\n.pantry>span:first-of-type{color:var(--gold)}\n.pantry>span+span{margin-left:.56em}\n@media(max-width:740px),(max-height:520px){\n .garden-tools{top:.58em;left:.6em;right:.6em;gap:.35em;font-size:1.43em}\n .garden-tools>*{padding-inline:.48em}\n .spot.pet b,.spot.mail b{font-size:1.45em}\n .spot.pet small{display:none}\n .spot.deco b{top:-14%}\n .pantry{font-size:1.27em;left:auto;right:3%;transform:none;padding-inline:.55em}\n .pantry>span+span{margin-left:.26em}\n .pantry em{display:none}\n}\n@media(max-width:620px){\n .garden-tools{font-size:1.67em}\n .garden-tools>*{padding-inline:.42em;gap:.26em;min-height:2.4em}\n .garden-tools>span{padding-inline:.45em;gap:.26em}\n .expanded .garden-tools>span{display:none}\n .spot.pet b,.spot.mail b{font-size:1.64em}\n .spot.plot b{font-size:1.57em}\n .spot.mail b{top:7%}\n .spot.deco b{top:-20%}\n .pantry{font-size:1.36em;bottom:.47em}\n}\n".replace(/url\((assets\/[^)]+)\)/g,(_,p)=>"url("+localAsset(p)+")");document.head.append(styleTag);}</script>
   <script>{const styleTag=document.createElement("style");styleTag.textContent="/* 星愿手账与双人衣橱 */\n.wb-tabs{display:flex;align-items:center;justify-content:center;gap:.55em;margin:0 0 1em}\n.wb-tabs small{color:var(--gold);margin-left:auto}\n.wb-tabs button,.wb-indexes button{position:relative}\n.wb-news::after{content:'';position:absolute;right:-.25em;top:-.25em;width:.56em;height:.56em;border:2px solid #401935;border-radius:50%;background:#ff527d;box-shadow:inset 0 1.5px #ffc3b0}\n.wb-closet,.wb-spread{display:grid;gap:1em;grid-template-columns:35% 1fr}\n.wb-mirror{text-align:center;align-self:center}\n.wb-mirror>small{display:block;color:#f0d9f6;font-size:.78em;min-height:1.4em}\n.wb-scene{border:.16em solid #18182e;border-radius:.68em;background:linear-gradient(#2e205b,#7d4d8e 66%,#35234b 67%);box-shadow:inset 0 0 0 .13em #c29ad9,0 3px #1d112b;padding:.3em .25em .6em}\n.wb-scene canvas{display:block;width:100%}\n.wb-names{display:flex;justify-content:space-around;font-size:.86em;color:#ffdfa1}\n.wb-names span{flex:1}\n.wb-names small{display:block;color:#fff5ff}\n.wb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.54em}\n#s-dialog .wb-tile{position:relative;flex-direction:column;gap:.1em;padding:.4em .2em .55em;border-radius:.56em;font-size:.79em}\n.wb-tile canvas{width:100%;max-width:6.6em}\n.wb-tile.sealed:not(.on) canvas{opacity:.65;filter:saturate(.55)}\n.wb-tile i,.wb-tile em{position:absolute;top:.1em;right:.1em}\n.wb-tile em{color:#fff8d7;background:#3e2350;padding:.08em .4em .14em;border-radius:.35em;font-size:.86em}\n.wb-spread{grid-template-columns:26% 1fr}\n.wb-indexes{display:grid;align-self:start;gap:.5em;grid-template-columns:minmax(0,1fr)}\n#s-dialog .wb-index{justify-content:flex-start;font-size:.86em;gap:.4em;padding:0 .54em .1em;min-height:2.45em}\n.wb-index em{width:1.6em;display:inline-grid;place-items:center}\n.wb-page{border:3px solid #2d1b32;box-shadow:inset 0 0 0 .15em #e6b480,0 .15em #21172c;border-radius:.6em;padding:1em 1.15em;color:#562c46;background:#fff1c9;text-align:center;min-width:0}\n.wb-banner{display:block;width:100%;border:2px solid #75415a;border-radius:.28em;box-shadow:0 2px #eaae77}\n#s-dialog .wb-page h3{color:#8b3a46;margin:.7em 0 .36em}\n#s-dialog .wb-page p{font-size:.84em;line-height:1.56;text-align:left;margin:.6em 0}\n#s-dialog .wb-move{padding:.54em .75em;background:#f3d3a4;border-radius:.4em}\n.wb-page>small{display:block;color:#815555;font-size:.74em}\n.wb-sign{text-align:right;font-size:.91em;color:#953d57;margin-top:1em}\n.wb-locked{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:1.32em 0}\n.wb-locked>i[data-star]{width:4em}\n@media(max-width:720px){\n  .wb-tabs{gap:.43em;flex-wrap:wrap}\n  #s-dialog .wb-tabs button{padding:0 .62em .1em;font-size:.9em;min-height:2.52em}\n  .wb-tabs small{margin:0}\n  .wb-closet,.wb-spread{grid-template-columns:minmax(0,1fr);gap:.85em}\n  .wb-mirror{display:grid;grid-template-columns:46% minmax(0,1fr);column-gap:.6em;align-items:center}\n  .wb-scene{grid-row:1/4}\n  #s-dialog .wb-mirror h3{margin:.1em 0}\n  .wb-mirror .row{margin:0;gap:.45em}\n  #s-dialog .wb-mirror button{font-size:.86em;padding:0 .58em}\n  .wb-grid{gap:.38em}\n  #s-dialog .wb-tile{font-size:min(.83em,3.65vw);padding:.42em .14em .52em}\n  .wb-indexes{grid-template-columns:repeat(3,minmax(0,1fr));gap:.36em}\n  #s-dialog .wb-index{justify-content:center;padding:0 .1em .1em;gap:.14em;font-size:min(.83em,3.48vw);min-height:2.7em}\n  .wb-index em{width:1.4em}\n  .wb-page{padding:.82em .93em}\n  #s-dialog .wb-page p{font-size:.93em}\n}\n@media(max-width:360px){\n  .wb-tabs{gap:.28em}\n  #s-dialog .wb-tabs button{padding:0 .46em .1em}\n  #s-dialog .wb-mirror button{padding:0 .4em}\n  #s-dialog .wb-index{font-size:3.24vw}\n}\n".replace(/url\((assets\/[^)]+)\)/g,(_,p)=>"url("+localAsset(p)+")");document.head.append(styleTag);}</script>
   <script>{const styleTag=document.createElement("style");styleTag.textContent="/* 仅连接标准手柄时生成控制器状态。手柄导航焦点区别于选中的装备和关卡。 */\n#pad-state{\n  font-size:.39em;letter-spacing:0;-webkit-text-stroke:0;text-shadow:none;\n  color:#a9f6ef;background:#252342;border:.13em solid #14112e;border-radius:.62em;\n  gap:.52em;padding:.28em .7em .38em;margin-left:.65em;box-shadow:inset 0 0 0 .094em #8178a8,0 .14em #0d0f2a\n}\n#pad-state canvas{width:2.15em;height:auto}\n#pad-state small{font-size:1em}\n#s-intro #pad-intro{color:#b1ffef}\n#s-dialog .pad-guide{color:#c9ffed;border-left:.23em solid #83edc6;padding:.48em .9em;background:#231e4277}\n#battle button.pad-focus:focus{outline:.18em solid #84fff1;outline-offset:.18em;filter:drop-shadow(0 0 .18em #160d41);z-index:2}\n#battle .spot.pad-focus:focus{outline-offset:-.08em;border-radius:.65em;background:#87ffea23}\n@media(max-width:620px) and (orientation:portrait){\n  #pad-state{font-size:.35em;margin-left:.28em;padding-inline:.46em}\n  #battle[data-scene=fight] #pad-state{font-size:.65em;margin-left:.16em;gap:.28em;padding:.36em .38em}\n  #s-intro #pad-intro{font-size:.96em}\n}\n@media(max-width:620px) and (orientation:landscape){\n  #pad-state{font-size:.51em}\n}\n\n".replace(/url\((assets\/[^)]+)\)/g,(_,p)=>"url("+localAsset(p)+")");document.head.append(styleTag);}</script>
@@ -42,7 +42,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       <h1><i class="s-icon" data-star="spark"></i><span>星愿<span>守护战</span></span></h1>
       <nav aria-label="队伍菜单">
         <button data-cmd="profile" id="s-lv" aria-label="队伍成长"></button>
-        <button data-cmd="quests" id="s-coin" aria-label="金币与委托"></button>
+        <button data-cmd="quests" id="s-coin" aria-label="星愿币、星蚀晶核与委托"></button>
         <button data-cmd="lan" id="s-lan" aria-label="面对面联机"><i class="lan-dot" aria-hidden="true"></i><i data-star="bond"></i><span>联机</span></button>
         <button data-cmd="sound" aria-label="关闭声音"><i data-star="sound"></i></button>
         <button data-cmd="help" aria-label="玩法说明">?</button>
@@ -170,6 +170,16 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     {top:navy,legs:ink,print:'star'},
     {top:silk,legs:khaki,tee:true,print:'heart'},
   ];
+  // 12–17 两人共用主题色，头饰、披风和裙摆随角色动作绘制。
+  const gala=[
+    ['#235478','#1185bc','#4bd5e4','#d3ffff'],['#935332','#d9933e','#ffdc88','#fff7de'],
+    ['#221e62','#4035aa','#797bf4','#90eaff'],['#95253c','#e64721','#ff902b','#fff38b'],
+    ['#360f55','#7f2175','#d950ac','#ffb4ed'],['#bc7725','#ffc43e','#fff59b','#fffde8']
+  ];
+  gala.forEach((top,i)=>{
+    const trim=[silk,rose,blue,apricot,navy,sky][i],base={top,sleeve:trim,scarf:trim,emblem:i,print:i?'star':'v'};
+    girl.push({...base,dress:true});boy.push({...base,legs:i===1?silk:ink,coat:true,boots:true});
+  });
   const facePaint = {
     '#':edge, a:'#e77b77',b:'#ffb18d',c:'#ffd2ac',d:'#ffe2be',e:'#ffeacc',
     p:'#ff8a87',q:'#ffc0a1',t:'#fff4df',s:'#913959',v:'#ec6177',
@@ -513,7 +523,12 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       if(hug) stamp(2,18,['s..s','.ss.'],facePaint);
       else if (isAir || !id) stamp(3,19,['sss','.v.'],facePaint);
       else stamp(2,19,['l..l','.ss.'],facePaint);
-      if(kit.kitten) {
+      if(kit.emblem!=null){
+        const badge=[['.wwwww.','wwwwwww','bbbbbbb'],['...y...','..yyy..','.ywyyy.','yyyyyyy','...w...'],
+          ['....ww.','...ww..','..ww..w','.wwwww.','..y....'],['y..y..y','yy.y.yy','.yyyyy.','..ywy..'],
+          ['..www..','.ww....','.ww..y.','..www..'],['...y...','y.ywy.y','yyyyyyy','.ywywy.','.yyyyy.']][kit.emblem];
+        stamp(kit.emblem===5?-3:-10,-4,badge,{w:silk[3],y:'#ffc842',b:sky[1]});
+      }else if(kit.kitten) {
         // Cat ear clips follow the same tilt as the fringe, including during hugs.
         const ear=['.##......','#hw#.....','#hwh#....','#hrrh#...','#hrrrh#..','#hrrrrh#.','#hoooohh#','.#######.'];
         const colors={'#':edge,h:apricot[2],w:apricot[3],o:apricot[1],r:rose[3]};
@@ -521,6 +536,13 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         stamp(4,-5,ear.map(row=>row.split('').reverse().join('')),colors);
       } else if(!id) stamp(-16,7,bow,bowPaint);
       g.restore();
+    }
+    if(kit.emblem!=null){
+      for(let j=0;j<12+kit.emblem;j++){
+        const x=-5-Math.floor(j*(.52+kit.emblem*.055));
+        rect(x,24+j,7,1,top[1]);rect(x,24+j,2,1,kit.sleeve[2]);
+        if(j%4===2)rect(x+3,24+j,1,1,top[3]);
+      }
     }
     if(!id) hairTail();
     arm(false,farHand);
@@ -891,6 +913,16 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       ]);
     }
     switch (id) {
+      case 'core':
+        mirror(4,4,['.......Y','......YO','.....YLM','....YLMm','...YLMmm','..YLMmmj','.OLMmmjj','OMmmmjjj','.OjmMMmm','..OjmMMm','...OjmMM','....OjmM','.....Ojm','......Oj','.......O']);twinkle(9,9,'Y');break;
+      case 'dust':
+        mirror(4,4,['....Oyyy','....wEEE','.....CCu','.....Ccu','....CCcu','...Ccc..','..Cc....','.Cc....U','.Cc.UUUu','.CUUuccu','.CUucWWc','.UucUGcu','..Uubuub','...Uubbb','....bbbb']);twinkle(17,7,'c');break;
+      case 'seal':
+        mirror(4,4,['.....YYY','...YYOOy','..YOoxxr','.YOxrrRR','.YOxrRRR','.Yoxrrrr','.Ooxrrrx','..Oowxxx','...OOooo','...rrxxr','..RRrx.r','..Rrx...','.Rrrx...','.rrx....','.rx.....']);star(12,9);break;
+      case 'rune':
+        mirror(4,4,['....cCCC','...cGUUU','..cGUubb','..GUubbc','.cUubbcc','.GUubccj','.GUuccjb','.GUucjbb','.GUuccjb','.GUubccj','.GUubbcc','..Uubbcc','..uubbcc','...uubbb','....bbbb']);twinkle(12,11,'k');break;
+      case 'pact':
+        stamp(4,4,['...YYYYYYYYYY','..YWWLLLMMMyO','..YWLLMMMmmYO','..YLLMmmjjjYO','..YLMMmjjjjYO','..YMMmjjjjjYO','..YMmmjjjjjYO','..YmmMjjjjjYO','..YmmmMMjjmYO','..YMmmmMMMmyO','..YLMmmmmmmYO','..YLLLMMMmmYO','..YYYYYYYYYYO','...OOOOOOOOO']);twinkle(14,10);twinkle(16,16,'R');break;
       case 'nova':
         mirror(3,4,['.......yy','.....yYYY','....OYWyy','...OyWYOO','...oyYYOo','..OOyYYOo','..OYYYOOo','.OyYYYOOo','OyyyyyyyO','OYYYYYYYY','..eOOOOOO','.......EE']);twinkle(4,4);twinkle(20,6);break;
       case 'compass':
@@ -4332,7 +4364,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     bell: {name:'霜晶铃',slot:0,unlock:4,cd:.48,hold:.5,moves:['地面震击凝聚霜铃，空中下砸激起冰柱和霜浪。','引爆霜铃，冰环减缓附近光弹。','霜铃向外展开，冲撞敌人。']},
     bow:  {name:'星轨弓',slot:0,unlock:6,cd:.26,hold:.55,moves:['向前速射，直线穿透两个目标。','贯穿光炮。收环后 0.18 秒内松手触发满月一击。','瞬发半蓄力贯穿箭。']},
     harp: {name:'同心星弦',slot:0,unlock:6,eclipse:1,cd:.4,hold:.5,moves:['交错音符点亮光弦。拉远至金色再靠拢，引发音爆。','放置 3 秒星锚，形成三角弦阵。','向搭档冲刺引爆金弦，获得短暂护盾。']},
-    scarf:   {name:'同心围巾', slot:1, unlock:0, text:'生命上限从 7 增至 9。适合留在搭档身边救援。'},
+    scarf:   {name:'同心围巾', slot:1, unlock:0, text:'生命上限从 7 增至 8。适合留在搭档身边救援。'},
     feather: {name:'风羽徽章', slot:1, unlock:0, text:'跑速提高 20%，主动技能的冷却时间缩短 15%。'},
     pendant: {name:'月光坠', slot:1, unlock:3, text:'生命上限降至 6，普通攻击的伤害提高 25%。'},
     twin:    {name:'双生手环', slot:1, unlock:6, eclipse:2, text:'两人都站着且处于可拥抱的距离时，佩戴者的普攻伤害提高 15%。亮起的心形连线表示加成生效。'},
@@ -4342,7 +4374,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     reflect: {name:'星光弹反', slot:2, unlock:6, eclipse:4, cd:7, text:'举起镜盾 0.8 秒，挡住伤害。每颗触碰镜盾的光弹都会折返追敌，造成 44 点伤害。其他招式只挡伤。'},
     compass:{name:'晨星罗盘',slot:1,unlock:9,text:'空中可冲刺两次，冲刺后 1.5 秒内下次攻击伤害 +30%。'},
     nova:{name:'晨钟星鸣',slot:2,unlock:10,cd:10,text:'清除近身光弹，音环造成 36 点伤害与高破防，使敌人 3 秒内多受 15% 伤害。'},
-    bond:    {name:'同心拥抱', unlock:5, text:'拥抱强化，伤害从 60 提升到 100，护盾延长至 4 秒。'}
+    bond:    {name:'同心拥抱', unlock:5, text:'拥抱强化，伤害从 60 提升到 100，护盾延长至 2.6 秒。'}
   };
   const itemOpen=(id,done,eclipseCount=0)=>Object.hasOwn(items,id)&&items[id].unlock<=done&&(items[id].eclipse||0)<=eclipseCount;
   const itemHint=id=>items[id]?.eclipse?'星蚀第 '+items[id].eclipse+' 关':items[id]?.unlock?'普通第 '+items[id].unlock+' 关':'初始开放';
@@ -4361,7 +4393,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     plain:{name:'同心拥抱',text:'回复生命、获得护盾，清除飞弹并反击。'},
     freeze_meteor:{name:'碎冰星爆',text:'拥抱额外造成 40 点伤害，拥抱的破防效率翻倍。'},
     bloom_meteor:{name:'繁花星阵',text:'拥抱后留下 3 秒花阵，阵内每秒回复 1 点生命。'},
-    bloom_freeze:{name:'静谧暖冬',text:'拥抱时两人回复全部生命，护盾额外延长 2 秒。'},
+    bloom_freeze:{name:'静谧暖冬',text:'拥抱时两人回复全部生命，护盾额外延长 1.5 秒。'},
     meteor_reflect:{name:'飞星回响',text:'追击 2 道星光，每道 18 点伤害。清掉的每颗光弹再追加一道，最多再加 3 道。'},
     bloom_reflect:{name:'花镜守望',text:'两人各获得 4 秒镜盾。反弹的每颗光弹造成 44 点伤害，并让反弹者回复 1 点生命。'},
     freeze_reflect:{name:'霜镜归时',text:'冻结敌人和敌方招式 1.5 秒，两人当前的技能冷却各减少 3 秒。'}
@@ -4375,7 +4407,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       tip:'每幕拾一颗金星，消灭魔物后往右走进星门。断桥木舟会移动，在红枫亭击打火灯笼三次能引发冲击波。',
       story:'纸翼蝠松开爪子，掉下一柄小剑。剑柄上画着一只狐狸，尾巴尖还沾着我们信封上的金粉。'},
     {title:'赤霞狐王',outfit:3,par:35,plats:[[120,230,118],[389,230,118]],
-      boss:'fox',hp:1440,
+      boss:'fox',hp:5000,
       intro:'狐狸捧着一封信，尾巴尖上还沾着金粉。',
       tip:'红带是冲刺路线。跳上浮台避开地面冲刺。半血时跳到另一侧浮台夺回心愿信，破盾后当心第二次冲刺。',
       story:'它一直追着信上的光跑，原来是想照亮回家的路。它把流霞扇交给我们。我们扇起一阵风，送它回了山里。'},
@@ -4385,7 +4417,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       tip:'冲刺急停离开冰柱预警，击打三次风铃可时停。最后拦住两波敌人，守住暖灯 12 秒。',
       story:'我们在雪地里捡到一枚月光坠。把它举到路灯前，才看清里面冻着半张写了字的纸。'},
     {title:'霜铃龙',outfit:7,par:46,plats:[[80,227,100],[270,238,100],[450,227,100]],
-      boss:'dragon',hp:2190,
+      boss:'dragon',hp:6000,
       intro:'钟声响了三下，湖面上升起一双冰蓝色的翅膀。',
       tip:'跑出冰柱的预警带，跳上浮台躲冰浪。半血时触碰两侧浮台上的冰铃来破盾，双人可以分头行动。破盾后当心反向冰浪。',
       story:'铃声停下，冰里的纸慢慢展开。那是我写的前半句，「往后的每一年……」后半句落到星海里去了。'},
@@ -4395,7 +4427,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       tip:'冲进紫门穿到另一端，星云台踩上 1.6 秒就会消失。最后踩亮或击亮左右印记召唤星炮。',
       story:'两半心愿靠在一起，发出和我们第一次牵手时一样的温度。星河尽头，月亮缺了一角。'},
     {title:'蚀月魔灵',outfit:10,par:60,plats:[[125,232,105],[410,232,105]],
-      boss:'eclipse',hp:3070,
+      boss:'eclipse',hp:6400,
       intro:'天亮之前，最后一片月影挡住了回家的路。',
       tip:'月蚀时跑进金色光柱，跳跃躲不开全屏月影。半血时同心能量会充满，靠近搭档并拥抱来破盾。之后光柱会变窄。',
       story:'「往后的每一年，我都想和你一起看第一场日出。」媛媛念完后半句，在信末又添了一行小字。\n「明早也行，记得叫我起床。」'}
@@ -4406,13 +4438,40 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     3:{plats:[[61,219,95],[260,172,120],[478,219,95]]},
     5:{plats:[[83,224,88],[468,224,88]]}
   };
-  const levelAt=(i,hard)=>hard&&stages[i].boss&&eclipseStages[i]?{...stages[i],plats:eclipseStages[i].plats}:stages[i];
+  const levelAt=(i,hard)=>hard?{...stages[i],par:Math.round(stages[i].par*1.12),plats:eclipseStages[i]?.plats||stages[i].plats}:stages[i];
+  const contracts={
+    swift:['疾风魔潮','出招间隔 −20%，光弹速度 +15%'],iron:['坚甲宿敌','敌人生命 +35%，首领韧性提高'],
+    fragile:['薄翼同行','受击额外失去 1 点生命'],scarce:['孤星相守','全队只可复活一次，便当留在仓库'],
+    dim:['微光同心','同心获取减少 35%'],volatile:['星烬自爆','小怪阵亡自爆，首领战每 18 秒降下星陨']
+  };
+  const runes={
+    evade_bolt:['星闪追光','极限闪避追射两道星矢，额外 +4 同心','星图工坊 · 45 星尘'],
+    air_double:['云步双跃','可二段跳，空中普攻与技能伤害 +12%','星蚀 08'],
+    mirror_surge:['镜返共振','弹反或冲刺闪避使全队技能冷却减少 1.2 秒','星蚀 10'],
+    glass_breaker:['孤注破阵','生命 −2，首领破防 +35%，眩晕伤害 ×1.85','契约热度 6'],
+    bond_spark:['双心余烬','拥抱后全队普攻 +22%、跑速 +15%，持续 6 秒','荣耀兑换 · 30 徽印'],
+    vanguard_ward:['晨曦庇佑','每幕首次受击免伤，反震附近敌人','试炼通关或 25 徽印']
+  };
+  function heroStats(kit,{level=1,ranks={},meal,rune,boost=1,cdRate=1}){
+    const acc=kit[1],tier=ranks[acc]||0,feather=acc==='feather'?tier:0;
+    const max=Math.max(3,hpFor(kit)+Math.min(3,Math.floor(level/4))+(acc==='scarf'?tier:0)+Number(meal==='soup')-2*Number(rune==='glass_breaker'));
+    return {max,hp:max,rune,wardHit:Number(rune==='vanguard_ward'),tier,weapon4:ranks[kit[0]]===4,skill4:ranks[kit[2]]===4,
+      power:(1+(level-1)*.025+(ranks[kit[0]]||0)*.07)*boost,
+      speed:acc==='feather'?235*(1+.03*feather):196,
+      cooldown:skillCD(kit)*(1-.03*feather)*(1-(ranks[kit[2]]||0)*.05)*cdRate};
+  }
+  function gradeFor(g){
+    const par=g.level.par,t=g.time;
+    const points=60+(!g.downs?20:0)+(t<=par?15:0)+(t<=par*.8?5:0)+
+      (!g.hits?20:g.hits<=3?10:g.hits<=6?5:0)+Math.min(15,3*(g.report.dodges[0]+g.report.dodges[1]));
+    return points>=105?'SS':points>=88?'S':points>=70?'A':'B';
+  }
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   const ease=(a,b,x)=>a+clamp(b-a,-x,x);
   const decay=(v,dt)=>Math.max(0,v-dt);
   const close=(a,b)=>Math.abs(a.x-b.x)<84&&Math.abs(a.y-b.y)<59;
-  const hpFor=gear=>gear[1]==='scarf'?9:gear[1]==='pendant'?6:7;
+  const hpFor=gear=>gear[1]==='scarf'?8:gear[1]==='pendant'?6:7;
   const skillCD=gear=>items[gear[2]].cd*(gear[1]==='feather'?.85:1);
   // 预警和实际判定共用边界。光弹按掠过角色后的距离另算。
   function threatened(a,p){
@@ -4424,9 +4483,15 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   const moves={dash:'霞光突袭',fan:'散星',pillar:'落焰',wave:'冰浪',moon:'月蚀'};
   class Battle{
     constructor(i,{autoAttack=false,autoByHero=null,solo=true,gear=defaults,enhanced=false,hard=false,level=1,ranks={},pet=null,decor=[],
-      cozy=decor.filter(Boolean).length,meal=null,outfits=[null,null],retry=false,trialMode=false,night=false,blessings=[]}={},emit=()=>{}){
+      cozy=decor.filter(Boolean).length,meal=null,outfits=[null,null],retry=false,trialMode=false,night=false,blessings=[],contracts=[],runes=[],bestiaryMastery=[],heroProfiles=[]}={},emit=()=>{}){
       this.autoAttack=autoAttack;this.autoByHero=Array.isArray(autoByHero)?autoByHero.slice():null;this.index=i;this.level=levelAt(i,hard);this.solo=solo;this.hard=hard;this.enhanced=enhanced;
       this.emit=emit;this.started=false;this.result='';this.time=this.freeze=this.charge=this.hug=this.waveNo=this.hits=this.downs=0;
+      this.challenge=night||trialMode;
+      this.contracts=this.challenge?[]:[...new Set(contracts)].filter(k=>Object.hasOwn(StarBattle.contracts,k));
+      this.heat=this.contracts.length*2;this.runes=runes.slice();this.bestiaryMastery=new Set(bestiaryMastery);
+      this.chargeNeed=100;this.totalRescues=0;this.spark=0;this.fallClock=18;
+      this.revivesLeft=this.hasContract('scarce')?1:hard?3:Infinity;
+      if(this.hasContract('scarce'))meal=null;
       this.waveWait=0;this.bullets=[];this.attacks=[];this.stars=[];
       this.seals=[];this.barrier='';
       this.outfits=outfits.slice();this.retry=retry;this.meal=meal;this.bento=meal==='bento';
@@ -4440,17 +4505,15 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       this.cdRate=decor.includes('fountain')?.92:1;
       const might=blessings.filter(id=>id==='might').length,haste=blessings.filter(id=>id==='haste').length;
       const boost=(meal==='pie'?1.12:1)*(1+.18*might);
-      this.pet=pet;this.petWait=5*this.cdRate;this.petPulse=0;this.charge=cozy*5;
+      this.pet=pet;this.petWait=5*this.cdRate;this.petPulse=0;this.gain(cozy*5);
       this.talent=pet?.lv>=5?pet.id:null;
       this.dashRate=(this.talent==='otter'?.8:1)*(meal==='berrypie'?.78:1)*(decor.includes('arch')?.88:1);
       this.holdRate=(meal==='souffle'?.75:1)/(decor.includes('chime')?1.1:1);
       this.platforms=this.level.plats.map(([x,y,w])=>({x,y,w}));
       this.floor=[...this.platforms,{x:0,y:300,w:640}];
       this.team=gear.map((kit,id)=>{
-        const hp=hpFor(kit)+Math.floor(level/3)+(ranks[kit[1]]||0)+Number(meal==='soup');
-        return {x:68+id*56,y:300,id,dir:1,vx:0,vy:0,ground:true,hp,max:hp,kit:kit.slice(),cd:0,
-          power:(1+(level-1)*.03+(ranks[kit[0]]||0)*.07)*boost,
-          cooldown:skillCD(kit)*(1-(ranks[kit[2]]||0)*.05)*this.cdRate*.8**haste,
+        const stats=heroStats(kit,{level,ranks,...heroProfiles[id],meal,rune:runes[id]||null,boost,cdRate:this.cdRate*.8**haste});
+        return {x:68+id*56,y:300,id,dir:1,vx:0,vy:0,ground:true,...stats,kit:kit.slice(),cd:0,
           dash:0,dashCD:0,dashDir:1,airDash:false,grace:0,follow:0,bounces:0,wind:0,pending:null,
           combo:0,chain:0,slam:null,bells:[],spin:0,string:0,taut:0,anchor:null,pulse:0,gold:false,
           shots:0,reload:0,inv:0,shield:0,mirror:0,flowerMirror:0,attack:0,cast:0,rescue:0,coyote:.1,buffer:0};
@@ -4458,21 +4521,44 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       this.nodes=[];this.risks=[];this.elapsed=0;
       if(!night)this.loadAct(this.level.boss&&(retry||trialMode)?1:0);
     }
+    hasContract(id){return this.contracts.includes(id)}
+    get currentRescueTime(){return Math.min(3,this.rescueTime+this.totalRescues*.5)}
+    control(e,time){
+      if(!e?.boss)return time;
+      e.ccCount=(e.ccCount||0)+1;
+      return time*Math.max(.45,.78**e.ccCount);
+    }
+    freezeFor(time){this.freeze+=this.control(this.enemies.find(e=>e.boss),time)}
+    breakGuard(e){
+      e.stagger=0;e.stun=this.control(e,2.2);e.action=null;e.wait=.65;
+      this.attacks=this.attacks.filter(b=>b.type!=='orb'||!this.team.some(h=>dist(h,b)<=240));
+      this.emit('break',e);
+    }
+    resonate(p){
+      if(p.rune==='mirror_surge')for(const h of this.team)h.cd=decay(h.cd,1.2);
+    }
     spawn(append=false){
-      const l=this.level, list=l.boss?[l.boss]:l.waves[this.waveNo];
+      const l=this.level, list=l.boss?[l.boss]:[...l.waves[this.waveNo]];
+      if(!l.boss&&!this.solo)list.push(list[this.waveNo%list.length]);
+      if(this.lamp&&this.hard&&append)list.push(list[0]);
+      this.actWave=(this.actWave||0)+1;
+      if(!append)this.waveMax=0;
       const p=this.platforms[l.route?.[this.waveNo]];
       if(this.endless)this.pickup=p?{x:p.x+p.w/2,y:p.y-28}:null;
       this.waveNo++;this.waveWait=0;
       const arrivals=list.map((kind,k)=>{
         const boss=!!l.boss;
-        const hp=Math.round((l.hp||window.StarActs.hp[kind])*(this.has('elite')?1.52:1)*(this.hard?1.35:1));
-        const x=boss?498:[409,534,278][k],y=boss?159:[121,202,189][k];
+        const elite=!boss&&!this.endless&&this.act===2&&this.actWave===2&&k===0;
+        const baseHp=this.challenge?window.StarActs.challengeHp[kind]:l.hp||window.StarActs.hp[kind];
+        const hp=Math.round(baseHp*(elite?1.52:1)*(this.hard?1.5:1)*(this.solo?1:boss?1.55:1.45)*(this.hasContract('iron')?1.35:1));
+        const x=boss?498:[409,534,278,181,350][k],y=boss?159:[121,202,189,121,173][k];
         const p=this.platforms[k%this.platforms.length];
         const ground=kind==='crab'||kind==='vine';
         const gx=ground?p.x+p.w/2:x,gy=ground?p.y-19:y;
-        return {kind,boss,k,base:ground?p:null,x:gx,y:gy,bx:gx,by:gy,dir:-1,age:0,hp,max:hp,flash:0,stun:0,rage:false,
-          stagger:0,limit:Math.round(hp*.31),turn:0,action:null,wait:boss?1.25:1.15+k*.86};
+        return {kind,boss,elite,ccCount:0,k,base:ground?p:null,x:gx,y:gy,bx:gx,by:gy,dir:-1,age:0,hp,max:hp,flash:0,stun:0,rage:false,
+          stagger:0,limit:Math.round(hp*(boss?this.hasContract("iron")?.40:.34:.31)),turn:0,action:null,wait:(boss?1.25:1.15+k*.86)*(this.hasContract("swift")?.8:1)};
       });
+      this.waveMax+=arrivals.reduce((sum,e)=>sum+e.max,0);
       this.enemies=append?[...this.enemies,...arrivals]:arrivals;
       if(this.waveNo>1)this.emit('wave');
     }
@@ -4482,22 +4568,33 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     get starsWon(){return this.result==='win'?1+Number(this.downs===0)+Number(this.time<=this.level.par):0}
     hurt(h,n,moon=false){
       if(!h.hp||!moon&&h.grace||h.inv>0||h.shield>0)return;
+      if(h.wardHit){
+        h.wardHit=0;h.inv=.78;
+        for(const e of this.enemies)if(dist(h,e)<=120){
+          if(!e.boss)e.x=clamp(e.x+Math.sign(e.x-h.x||1)*35,16,624);
+          this.hit(e,30,'ward',h.id,3);
+        }
+        this.emit('rupture',h);return;
+      }
+      if(this.hasContract('fragile'))n=Math.max(2,n+1);
       if(this.bento&&h.hp<=n){
-        this.bento=false;h.hp=1;h.inv=1.65;this.hits++;
+        this.bento=false;h.hp=1;h.inv=1.4;this.hits++;
         this.emit('bento',h);return;
       }
-      h.hp=Math.max(0,h.hp-n);h.inv=1.08;this.hits++;
+      h.hp=Math.max(0,Math.round((h.hp-n)*100)/100);h.inv=.78;this.hits++;
       this.emit('hurt',h,n);
       if(!h.hp){this.downs++;this.cancel(h);h.vx=0;h.vy=Math.max(h.vy,0);h.rescue=0;this.emit('down',h)}
     }
     heal(h,n){
       if(!h.hp)return;
-      const gain=Math.min(n,h.max-h.hp);h.hp+=gain;
+      const gain=Math.round(Math.min(n,h.max-h.hp)*100)/100;h.hp=Math.round((h.hp+gain)*100)/100;
       if(gain)this.emit('heal',h,gain);
     }
     revive(h){
+      if(h.hp||this.revivesLeft<=0)return;
+      this.revivesLeft--;this.totalRescues++;
       this.report.rescues[1-h.id]++;
-      h.hp=3;h.inv=1.65;h.rescue=0;this.emit('revive',h);
+      h.hp=3;h.inv=1.4;h.rescue=0;this.emit('revive',h);
     }
     protect(e){
       this.barrier=e.kind;e.action=null;e.wait=2.5;e.stun=e.stagger=0;
@@ -4507,7 +4604,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       this.seals=ids.map(i=>{
         const p=this.platforms[i];return {x:p.x+p.w/2,y:p.y-29};
       });
-      if(e.kind==='eclipse')this.charge=100;
+      if(e.kind==='eclipse')this.charge=this.chargeNeed;
       if(e.y>300)e.y=159;
       this.risks=[];this.nodes=[];this.prison=null;
       if(['whale','stag','phoenix'].includes(e.kind))this.createSeals();
@@ -4521,25 +4618,31 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     }
     bond(){
       if(this.hug)return;
-      if(this.charge<100){this.emit('note','命中敌人积攒同心能量，满格后再拥抱');return}
-      if(!this.near){this.emit('note','再靠近一点，在同一高度拥抱');return}
+      if(this.revivesLeft===0&&this.living.length<2&&!['eclipse','phoenix'].includes(this.barrier)){
+        this.emit('note','复活次数已耗尽');return;
+      }
+      if(this.charge<this.chargeNeed){this.emit('note','命中敌人积攒同心能量，满格后再拥抱');return}
+      if(!this.near&&!(this.revivesLeft<=0&&this.living.length===1&&['eclipse','phoenix'].includes(this.barrier))){this.emit('note','再靠近一点，在同一高度拥抱');return}
       const echo=this.combo===combos.meteor_reflect;
       const flower=this.combo===combos.bloom_reflect,rewind=this.combo===combos.freeze_reflect;
       const echoes=this.combo===combos.meteor_nova?3:echo?2+Math.min(3,this.attacks.filter(b=>b.type==='orb').length):0;
       if(this.barrier==='phoenix'&&this.seals.length)return;
       if(this.barrier==='eclipse'||this.barrier==='phoenix')this.unseal();
       if(this.prison)this.rescueIce();
-      if(this.combo===combos.freeze_nova){this.freeze+=2;for(const e of this.enemies)e.weak=5}
+      if(this.combo===combos.freeze_nova){this.freezeFor(2);for(const e of this.enemies)e.weak=5}
       this.charge=0;this.hug=.54;this.report.hugs++;
+      this.chargeNeed=Math.min(180,100+25*this.report.hugs);
+      if(this.team.some(h=>h.rune==='bond_spark'))this.spark=6;
       const frost=this.combo===combos.freeze_meteor,winter=this.combo===combos.bloom_freeze;
       const mid=clamp((this.team[0].x+this.team[1].x)/2,30,610);
       const face=this.team[0].x<this.team[1].x?1:-1;
       for(const h of this.team){
         this.cancel(h);const down=!h.hp;
         if(down)this.revive(h);
+        if(!h.hp)continue;
         this.heal(h,winter?h.max:(down?0:2)+this.extraHeal);
         h.dir=h.id?-face:face;h.x=mid-h.dir*12;h.vx=h.vy=0;h.y=Math.min(...this.team.map(a=>a.y));
-        h.shield=Math.max(h.shield,(this.enhanced?4:2.6)+(winter?2:0));
+        h.shield=Math.max(h.shield,(this.enhanced?2.6:1.8)+(winter?1.5:0));
         if(flower){h.mirror=h.flowerMirror=4;h.shield=Math.max(h.shield,4)}
         if(this.combo===combos.nova_reflect){h.cd=0;h.mirror=3}
         if(this.combo===combos.bloom_nova)this.heal(h,3);
@@ -4547,7 +4650,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       }
       this.attacks=[];
       const pos={x:mid,y:this.team[0].y-25};
-      if(rewind)this.freeze+=1.5;
+      if(rewind)this.freezeFor(1.5);
       for(let i=0;i<echoes;i++)this.stars.push({...pos,echo:true,delay:i*.12,side:i%2?1:-1});
       if(this.combo===combos.bloom_meteor||this.combo===combos.bloom_nova)this.aura={...pos,r:96,left:3,pulses:3};
       this.emit('bond',{...pos,combo:this.combo.name,frost,winter,echo,flower,rewind});
@@ -4565,26 +4668,29 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       if(e.hp<=0||this.barrier)return;
       // 只计实际扣血。首领在半血处锁血，过量伤害不记入战报。
       const floor=e.boss&&!e.rage?Math.ceil(e.max/2):0;
-      const n=Math.min(e.hp-floor,Math.round(damage*this.armor(e,type,owner)*(e.stun>0?1.6:1)*(this.talent==='fox'&&this.freeze>0?1.2:1)));
+      const glass=e.boss&&this.team[owner]?.rune==='glass_breaker',mastery=this.bestiaryMastery.has(e.kind)?1.12:1;
+      const n=Math.min(e.hp-floor,Math.round(damage*this.armor(e,type,owner)*(e.stun>0?glass?1.85:1.6:1)*(this.talent==='fox'&&this.freeze>0?1.2:1)));
       e.hp-=n;e.flash=.125;
-      if(type==='bond')this.report.bond+=n;
+      if(type==='bond'||owner==='bond')this.report.bond+=n;
       else if(type==='cat')this.report.pet+=n;
       else if(owner===0||owner===1)this.report.damage[owner]+=n;
       this.emit('hit',e,n,type);
-      if(type!=='bond')this.charge=Math.min(100,this.charge+damage*.16);
-      if(!e.hp){this.report.kills[e.kind]++;this.emit('vanish',e);return}
-      if(!e.boss)return;
+      if(type!=='bond')this.gain(damage*.12);
+      if(!e.hp){
+        if(!e.boss&&this.hasContract('volatile'))this.risk('volatile',{x:e.x,y:e.y},{x:e.x,y:e.y},.85,.18,52,2);
+        this.report.kills[e.kind]++;this.emit('vanish',e);return}
+      if(!e.boss){
+        if(!e.stun&&(e.stagger+=damage*stagger*mastery)>=e.limit){e.stun=.45;e.stagger=0;e.action=null}
+        return;
+      }
       if(!e.rage&&e.hp<=floor){
         e.rage=true;this.protect(e);return;
       }
       if(e.stun<=0){
         const double=type==='bell'||type==='bond'&&this.combo===combos.freeze_meteor;
         const claw=this.talent==='cat'&&items[type]?.slot===0;
-        e.stagger+=damage*(double?2:stagger)*this.staggerRate*(claw?1.25:1);
-        if(e.stagger>=e.limit){
-          e.stagger=0;e.stun=2.2;e.action=null;e.wait=.65;
-          this.attacks=[];this.risks=[];this.emit('break',e);
-        }
+        e.stagger+=damage*(double?2:stagger)*this.staggerRate*mastery*(glass?1.35:1)*(claw?1.25:1);
+        if(e.stagger>=e.limit)this.breakGuard(e);
       }
     }
     move(h,key,dt){
@@ -4600,9 +4706,11 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         h.slam=null;h.vy=0;this.emit('dash',h);
       }
       const slow=h.wind&&h.kit[0]==='bow'?.78:1;
-      h.vx=h.dash?h.dashDir*635:ease(h.vx,axis*slow*(h.kit[1]==='feather'?235:196),dt*(this.has('iceFloor')&&h.y===300&&!axis&&!h.follow?425:2040));
+      h.vx=h.dash?h.dashDir*635:ease(h.vx,axis*slow*h.speed*(this.spark?1.15:1),dt*(this.has('iceFloor')&&h.y===300&&!axis&&!h.follow?425:2040));
       if(h.dash)h.dir=h.dashDir;else if(axis)h.dir=axis;
-      if(!h.dash&&h.coyote&&h.buffer){
+      const second=!h.coyote&&!h.ground&&!h.doubleJump&&h.rune==='air_double';
+      if(!h.dash&&(h.coyote||second)&&h.buffer){
+        if(second)h.doubleJump=true;
         h.vy=-431;h.coyote=h.buffer=0;this.emit('jump',h);
       }
       h.x=clamp(h.x+h.vx*dt,16,624);
@@ -4612,7 +4720,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       if(h.y<86){h.y=86;h.vy=Math.max(0,h.vy)}
       if(h.vy>=0)for(const p of this.floor){
         if(!p.off&&h.x>=p.x-4&&h.x<=p.x+p.w+4&&old<=p.y&&h.y>=p.y){
-          h.y=p.y;h.vy=0;h.ground=true;h.airDash=false;h.bounces=0;this.onFloor(h,p);
+          h.y=p.y;h.vy=0;h.ground=true;h.doubleJump=false;h.airDash=false;h.bounces=0;this.onFloor(h,p);
           if(h.slam)this.land(h);
           break;
         }
@@ -4627,7 +4735,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         h.kit[2]==='reflect'?!h.cd&&!h.mirror&&!this.freeze&&this.incoming(h):
         this.enemies.length>0&&!this.freeze&&this.time>1;
       const key={dir,jump,skill},weapon=h.kit[0],risk=!this.freeze&&this.incoming(h);
-      const foe=this.nearest(h),regroup=this.charge>=96||this.barrier||!foe;
+      const foe=this.nearest(h),regroup=this.charge>=this.chargeNeed-4||this.barrier||!foe;
       if(!regroup){
         if(weapon==='blade'||weapon==='bell'){
           key.dir=Math.abs(foe.x-h.x)>34?Math.sign(foe.x-h.x):0;
@@ -4671,20 +4779,22 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       const id=h.kit[2];
       if(h.cd>0||!h.hp||!this.enemies.length&&id!=='bloom'||this.barrier&&id==='meteor')return;
       h.cd=h.cooldown;h.cast=.45;
+      const scale=(h.skill4?1.15:1)*this.airBonus(h);
+      if(h.skill4)this.gain(8);
       this.emit(id,h);
       if(id==='nova'){
         const c={x:h.x,y:h.y-20};
         this.attacks=this.attacks.filter(b=>b.type!=='orb'||dist(c,b)>202);
-        for(const e of this.enemies)if(dist(c,e)<=202){this.hit(e,36,id,h.id,4);e.weak=3}
+        for(const e of this.enemies)if(dist(c,e)<=202){this.hit(e,36*scale,id,h.id,4);e.weak=3}
       }else if(id==='meteor'){
-        for(let i=0;i<3;i++)this.stars.push({delay:i*.21,side:i-1,id:h.id});
+        for(let i=0;i<3;i++)this.stars.push({delay:i*.21,side:i-1,id:h.id,scale});
       }else if(id==='bloom'){
-        for(const p of this.living){this.heal(p,2);p.shield=Math.max(p.shield,1.4)}
+        for(const p of this.living){this.heal(p,h.skill4?2.3:2);p.shield=Math.max(p.shield,1.4)}
       }else if(id==='reflect'){
-        h.mirror=Math.max(h.mirror,.8);h.shield=Math.max(h.shield,.8);
+        h.reflectScale=scale;h.mirror=Math.max(h.mirror,.8);h.shield=Math.max(h.shield,.8);
       }else{
-        this.freeze+=2.2;
-        for(const e of this.enemies)this.hit(e,34,id,h.id);
+        this.freezeFor(2.2);
+        for(const e of this.enemies)this.hit(e,34*scale,id,h.id);
       }
     }
     nearest(h){
@@ -4694,9 +4804,10 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     cancel(h){
       h.wind=h.follow=h.dash=h.grace=h.spin=0;h.used=false;h.slam=h.pending=null;
     }
-    gain(n){this.charge=Math.min(100,this.charge+n)}
+    gain(n){this.charge=Math.min(this.chargeNeed,this.charge+n*(this.hasContract('dim')?.65:1))}
+    airBonus(h){return h.rune==='air_double'&&!h.ground?1.12:1}
     power(h){
-      return h.power*(h.kit[1]==='pendant'?1.25:h.kit[1]==='twin'&&this.linked?1.15:1);
+      return h.power*this.airBonus(h)*(this.spark?1.22:1)*(h.kit[1]==='pendant'?1.25+h.tier*.05:h.kit[1]==='twin'&&this.linked?1.15+h.tier*.04:1);
     }
     action(h,key,dt){
       const type=h.kit[0],limit=items[type].hold*this.holdRate;
@@ -4786,7 +4897,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     }
     shoot(h,mode='tap'){
       const from={x:h.x,y:h.y-19},type=h.kit[0],target=this.nearest(h);
-      const dash=mode==='dash',full=mode==='charge'||mode==='perfect',power=this.power(h)*(h.boost?1.3:1);
+      const dash=mode==='dash',full=mode==='charge'||mode==='perfect',power=this.power(h)*(h.boost?1.3+.08*h.tier:1)*((dash||full)&&h.weapon4?1.15:1);
       h.boost=0;this.strike(from,type==='blade'||type==='bell'?105:72,h);
       h.shots++;h.reload=items[type].cd;h.attack=.2;h.last=mode;
       const aim=target?Math.atan2(target.y-from.y,target.x-from.x):h.dir<0?Math.PI:0;
@@ -4813,7 +4924,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         }
       }else if(type==='bell'){
         if(dash){
-          h.spin=.55;h.spinHit=new Set();this.emit('frost',from);
+          h.spinPower=power;h.spin=.55;h.spinHit=new Set();this.emit('frost',from);
         }else if(full){
           this.area(h,from,212,(44+19*h.bells.length)*power);
           h.bells=[];
@@ -4831,9 +4942,9 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       }else{
         const mate=this.team[1-h.id];
         if(dash&&h.dashDir*(mate.x-h.x)>=0){
-          this.boom(h,true);
+          this.boom(h,true,power);
         }else if(full){
-          h.anchor={...from,left:3};h.string=3;this.emit('anchor',from);
+          h.anchor={...from,left:3,power};h.string=3;this.emit('anchor',from);
         }else{
           h.string=2.2;
           for(const note of [-1,1])this.launch(h,from,aim,525,(dash?22:10)*power,{note,radius:11});
@@ -4898,9 +5009,9 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
           this.hit(e,(dash?32:48)*(perfect?1.45:1)*power,'bow',h.id,2);
       }
     }
-    boom(h,shield){
+    boom(h,shield,power=this.power(h)){
       const mate=this.team[1-h.id],c={x:(h.x+mate.x)/2,y:(h.y+mate.y)/2-19};
-      this.area(h,c,190,48*this.power(h),2);
+      this.area(h,c,190,48*power,2);
       h.string=h.taut=0;h.anchor=null;
       if(shield)for(const p of this.living)p.shield=Math.max(p.shield,.85);
       this.emit('boom',c);
@@ -4910,10 +5021,10 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       return h.anchor?[[a,b],[a,h.anchor],[b,h.anchor]]:[[a,b]];
     }
     sustain(h,dt){
-      const power=this.power(h),c={x:h.x,y:h.y-19};
+      const power=h.anchor?.power||this.power(h),c={x:h.x,y:h.y-19};
       if(h.kit[0]==='bell'){
         if(h.spin)for(const e of this.enemies)if(dist(e,c)<102&&!h.spinHit.has(e)){
-          this.hit(e,34*power,'bell',h.id);h.spinHit.add(e);
+          this.hit(e,34*(h.spinPower||power),'bell',h.id);h.spinHit.add(e);
         }
         h.bells=h.bells.filter((b,i)=>{
           const a=this.time*(h.spin?14:4)+i*2*Math.PI/h.bells.length;
@@ -4927,7 +5038,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       if(!mate.hp||!h.string&&!h.anchor){h.taut=0;return}
       const d=dist(h,mate),side=Math.sign(h.x-mate.x);
       if(d>240&&!h.taut)h.taut=side;
-      if(h.taut&&(d<100||side!==h.taut)){this.boom(h,false);return}
+      if(h.taut&&(d<100||side!==h.taut)){this.boom(h,false,power);return}
       if(h.pulse||this.barrier)return;
       h.pulse=.16;
       const segments=this.strings(h);
@@ -4948,7 +5059,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         const target=this.enemies.find(e=>e.hp>0);
         if(!target)continue;
         if(s.echo)this.bullets.push({type:'echo',x:s.x,y:s.y,target,damage:18,bend:s.side*1.1,age:0});
-        else this.bullets.push({type:'meteor',id:s.id,x:target.x-68+s.side*52,y:-20,target,damage:24,bend:0,age:0});
+        else this.bullets.push({type:'meteor',id:s.id,x:target.x-68+s.side*52,y:-20,target,damage:24*(s.scale||1),bend:0,age:0});
       }
       this.stars=this.stars.filter(s=>s.delay>0);
       // 碰撞可在遍历中追加反弹弹体，留到下一模拟步。
@@ -4963,7 +5074,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         const speed=b.type==='meteor'||b.comet?615:b.type==='echo'||b.type==='reflect'?560:437;
         b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;
         b.x+=b.vx*dt;b.y+=b.vy*dt;
-        this.pop(b,20,b.id);
+        // 合体追弹没有个人编号，引爆泡泡计入合体伤害，仍按泡泡规则充能。
+        this.pop(b,20,b.type==='echo'?'bond':b.id);
         if(dist(e,b)>(e.boss?27:13))return true;
         this.hit(e,b.damage,b.type==='echo'?'bond':b.type,b.id);
         if(b.comet)for(const m of this.enemies)if(m!==e&&dist(e,m)<112)this.hit(m,b.damage,b.type,b.id);
@@ -5008,7 +5120,12 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       if(!p.hp||!p.grace&&(p.inv||p.shield))return;
       if(p.grace)p.dashCD=decay(p.dashCD,.4);
       this.report.dodges[p.id]++;
-      this.charge=Math.min(100,this.charge+6+(p.grace&&this.talent==='otter'?4:0));
+      this.gain(6+(p.grace&&this.talent==='otter'?4:0));
+      if(p.grace)this.resonate(p);
+      if(p.rune==='evade_bolt'){
+        this.gain(4);const target=this.nearest(p);
+        if(target)for(const bend of [-1,1])this.bullets.push({type:'wand',id:p.id,x:p.x,y:p.y-20,target,damage:18*p.power,bend,age:0});
+      }
       this.emit('dodge',p,p.grace&&this.talent==='otter'?10:6);
     }
     release(e,a){
@@ -5018,7 +5135,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       // 冲刺和冰浪还要等到真正越过角色才给奖励，避免跳早落地挨打也计闪避。
       for(const p of this.living)if(threatened(a,p))a.risk&=~(1<<p.id);
       if(type==='fan'){
-        const speed=(e.boss?193:142)*(e.rage?1.19:1)*(this.hard?1.17:1);
+        const speed=(e.boss?193:142)*(e.rage?1.19:1)*(this.hard?1.17:1)*(this.hasContract("swift")?1.15:1);
         const angle=Math.atan2(y-e.y,x-e.x);
         for(let i=0;i<a.n;i++){
           const r=angle+(i-(a.n-1)/2)*a.spread;
@@ -5044,7 +5161,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     }
     recover(e){
       e.action=null;
-      e.wait=(e.boss?(e.rage?.57:1.08):1.73+e.k*.29)*(this.hard?.75:1);
+      e.wait=(e.boss?(e.rage?.57:1.08):1.73+e.k*.29)*(this.hard?.68:1)*(this.hasContract("swift")?.8:1);
     }
     enemy(e,dt){
       if(this.barrier)return;
@@ -5089,9 +5206,9 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       const target=this.enemies.find(e=>e.hp&&e.k===b.sender)||this.enemies.find(e=>e.hp);
       if(!target)return;
       (b.source||b).resolved|=1<<p.id;
-      this.bullets.push({type:'reflect',x:b.x,y:b.y,vx:-b.vx,vy:-b.vy,id:p.id,target,damage:44,bend:0,age:0});
+      this.bullets.push({type:'reflect',x:b.x,y:b.y,vx:-b.vx,vy:-b.vy,id:p.id,target,damage:44*(p.reflectScale||1),bend:0,age:0});
       if(p.flowerMirror)this.heal(p,1);
-      this.emit('rebound',p);
+      this.resonate(p);this.emit('rebound',p);
     }
     contact(p,a,damage){
       if(p.grace){this.dodge(p,a);a.evaded=(a.evaded||0)|(1<<p.id)}
@@ -5147,7 +5264,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
           this.emit('fluff',p,overflow);
         }
       }else if(id==='fox'){
-        this.freeze+=.6+lv*.15;this.petWait=15-lv;
+        this.freezeFor(.6+lv*.15);this.petWait=15-lv;
       }else{
         this.hit(this.enemies.find(e=>e.hp),15+5*lv,'cat');this.petWait=7;
       }
@@ -5169,6 +5286,12 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         }
         return;
       }
+      this.spark=decay(this.spark,dt);
+      if(this.level.boss&&this.enemies.length&&this.hasContract('volatile')&&(this.fallClock-=dt)<=0){
+        this.fallClock+=18;
+        const h=this.living[0];
+        if(h){const p={x:h.x,y:h.y-20};this.risk('starfall',p,p,1.1,.2,38,2)}
+      }
       this.terrain(dt);
       this.hug=decay(this.hug,dt);
       this.healAura(dt);
@@ -5176,7 +5299,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       const lead=this.living[0];
       for(const h of this.team){
         for(const s of ['cd','reload','shield','inv','cast','attack','mirror','flowerMirror','dashCD','dash','grace','follow','chain','spin','pulse','string'])h[s]=decay(h[s],dt);
-        if(!h.dash&&Math.abs(h.vx)>235)h.vx=0;
+        if(!h.dash&&Math.abs(h.vx)>h.speed*(this.spark?1.15:1))h.vx=0;
         let key=keys[h.id]||{};
         if(this.solo){
           if(h===lead)key={...keys[0],skill:keys[0].skill||key.skill};
@@ -5191,11 +5314,11 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         if(h.hp&&!this.hug)this.action(h,key,dt);
         this.interact(h);
         if(h.hp&&this.pickup&&Math.abs(h.x-this.pickup.x)<25&&Math.abs(h.y-21-this.pickup.y)<31){
-          this.emit('pickup',this.pickup,this.starGain);this.pickup=null;this.charge=Math.min(100,this.charge+this.starGain);
+          this.emit('pickup',this.pickup,this.starGain);this.pickup=null;this.gain(this.starGain);
         }
         if(!h.hp){
-          h.rescue=this.near?h.rescue+dt:0;
-          if(h.rescue>=this.rescueTime-1e-8)this.revive(h);
+          h.rescue=this.revivesLeft>0&&this.near?h.rescue+dt:0;
+          if(h.rescue>=this.currentRescueTime-1e-8)this.revive(h);
         }
       }
       for(const h of this.living)this.sustain(h,dt);
@@ -5229,10 +5352,11 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     }
     finish(result){
       this.result=result;
+      if(result==='win'&&!this.trial&&!this.endless)this.grade=gradeFor(this);
       this.emit(result);
     }
   }
-  window.StarBattle={Battle,items,names,stages,defaults,hpFor,skillCD,levelAt,comboFor,itemOpen,itemHint,petTalents};
+  window.StarBattle={Battle,heroStats,contracts,runes,gradeFor,items,names,stages,defaults,hpFor,skillCD,levelAt,comboFor,itemOpen,itemHint,petTalents};
   if(typeof module==='object'&&module.exports){require('./star-acts.js');require('./star-dawn.js')}
 })();
 
@@ -5245,11 +5369,11 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   Object.assign(names,{jelly:'泡影水母',crab:'礁壳蟹',bee:'花灯蜂',vine:'藤蔓花精',cloudling:'云翼偶',sentinel:'星环卫',whale:'潮音鲸灵',stag:'晨露鹿王',phoenix:'破晓炽凤'});
   const sequel=[
     ['贝壳栈道','第 502 天，海风把一张会唱歌的海图吹到了窗前。','踩上潮汐木板拾星。戳破泡泡反击，绕到蟹壳背后，最后守住船灯。','小船停在灯塔下。海獭把一枚空壳贴到媛媛耳边，里面有一头鲸在哼歌。'],
-    ['潮音鲸灵','深海送来一段低音，浪尖升起一座会游泳的小岛。','借喷泉躲浪。半血踩响三枚海螺，流霞扇也能串响。','第一枚晨曦音符从海螺中滚出来。海獭跟着跳上了船，我们给它取名叫浪花。','whale',2580],
+    ['潮音鲸灵','深海送来一段低音，浪尖升起一座会游泳的小岛。','借喷泉躲浪。半血踩响三枚海螺，流霞扇也能串响。','第一枚晨曦音符从海螺中滚出来。海獭跟着跳上了船，我们给它取名叫浪花。','whale',6600],
     ['风车花坡','风车转得飞快，竟然把我们的船吹到了山上。','踩气流高跳，迎风冲刺。最后点亮两侧风铃，清除蜂群。','我们把船系在风车脚下。花丛里有一行湿漉漉的蹄印，旁边是两朵并排的花苞。'],
-    ['晨露鹿王','樱枝抖落一场小雨，水珠里映出四头一模一样的鹿。','找金角真身。四秒内碰亮左右花苞，或用星弦穿过两朵。','第二枚音符挂在鹿角上。dandan 踮起脚去摘，连人带音符被吹上了云端。','stag',3000],
+    ['晨露鹿王','樱枝抖落一场小雨，水珠里映出四头一模一样的鹿。','找金角真身。四秒内碰亮左右花苞，或用星弦穿过两朵。','第二枚音符挂在鹿角上。dandan 踮起脚去摘，连人带音符被吹上了云端。','stag',6900],
     ['云端星梯','晴光照着一半台阶，另一半还睡在星影里。','浮台闪烁时换色。最后一幕跳起冲刺穿过三道星环。','天门外的钟架空空的。媛媛拉住我的手，我们听见云海下传来巨大的心跳声。'],
-    ['破晓炽凤','晨钟藏在一对金色翅膀里，只差最后一个音。','各接一股星流，再靠近拥抱。涅槃后冲刺穿过旋转光束。','第三枚音符落进我们紧握的手。云海升起一口金钟，两个人一起推，钟声一路追上了太阳。','phoenix',3600]
+    ['破晓炽凤','晨钟藏在一对金色翅膀里，只差最后一个音。','各接一股星流，再靠近拥抱。涅槃后冲刺穿过旋转光束。','第三枚音符落进我们紧握的手。云海升起一口金钟，两个人一起推，钟声一路追上了太阳。','phoenix',8600]
   ];
   for(const [title,intro,tip,story,boss,hp] of sequel)stages.push({title,intro,tip,story,boss,hp,outfit:[2,4,11][Math.floor((stages.length-6)/2)]});
   const act=(name,geom,traits='',mobs='',star=null)=>({name,plats:geom.map(([x,y,w=108])=>[x,y,w]),traits:traits.split(' ').filter(Boolean),mobs:mobs?mobs.split(' '):[],star});
@@ -5271,11 +5395,21 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     [hall('晨钟光阶','movingPlat tide',2),boss('炽金云殿',low),boss('万丈日出云海',path,'movingPlat tide')]
   ];
   stages.forEach((s,i)=>{
-    s.par=[48,54,65,68,70,80,72,76,75,85,86,96][i];
+    s.par=[65,72,85,88,88,102,92,96,95,108,105,120][i];
     s.acts=chapters[i];s.plats=s.acts[s.boss?1:0].plats;
-    if(!s.boss){s.waves=s.acts.flatMap(a=>a.traits.includes('defendLamp')?[a.mobs.slice(0,2),a.mobs.slice(2)]:[a.mobs]);s.route=s.acts.filter(a=>a.star!==null).map(a=>a.star)}
+    if(!s.boss){
+      for(const a of s.acts){
+        a.waves=a.traits.includes('defendLamp')?[a.mobs.slice(0,2),a.mobs.slice(2),[a.mobs[0],a.mobs[1]]]:
+          [a.mobs,[...a.mobs].reverse().slice(0,2)];
+      }
+      s.waves=s.acts.flatMap(a=>a.waves);
+      s.route=s.acts.filter(a=>a.star!==null).map(a=>a.star);
+    }
   });
-  const hp={bat:90,snow:146,wisp:211,jelly:155,crab:192,bee:150,vine:180,cloudling:195,sentinel:220};
+  const hp={bat:250,snow:265,wisp:435,jelly:270,crab:310,bee:400,vine:445,cloudling:525,sentinel:565};
+  // 试炼连续作战、无尽逐段加压，保留原曲线，不叠加主线时长调整。
+  const challengeHp={bat:90,snow:146,wisp:211,jelly:155,crab:192,bee:150,vine:180,cloudling:195,sentinel:220,
+    fox:1800,dragon:2750,eclipse:3850,whale:3300,stag:3900,phoenix:4700};
   const center=p=>p.x+p.w/2;
   const near=(p,q,r)=>Math.hypot(p.x-q.x,p.y-q.y)<r;
   const body=h=>({x:h.x,y:h.y-20});
@@ -5284,7 +5418,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   Object.assign(Battle.prototype,{
     has(key){return this.scene?.traits.includes(key)},
     buildAct(i){
-      this.act=i;this.scene=this.level.acts[i];this.elapsed=0;
+      this.act=i;this.actWave=0;this.waveWait=0;this.scene=this.level.acts[i];this.elapsed=0;
       this.attacks=[];this.bullets=[];this.stars=[];this.risks=[];this.nodes=[];this.prison=null;
       this.lamp=null;this.gate=false;this.pickup=null;this.gust=0;this.fountain=0;this.padTime=0;
       const geom=this.hard&&this.level.boss&&i===1?this.level.plats:this.scene.plats;
@@ -5294,7 +5428,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       });
       this.floor=[...this.platforms,{x:0,y:300,w:640}];
       for(const h of this.team){
-        h.ride=null;h.portal=0;h.root=0;
+        h.wardHit=Number(h.rune==='vanguard_ward');h.doubleJump=false;h.ride=null;h.portal=0;h.root=0;
         if(i!==2||!this.level.boss)Object.assign(h,{x:68+h.id*56,y:300,vx:0,vy:0,ground:true,airDash:false,extraDash:false,dash:0});
       }
       const node=(kind,x,y,n=1)=>this.nodes.push({kind,x,y,n});
@@ -5302,7 +5436,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       if(this.has('switchPads'))for(const x of [112,528])node('pad',x,285);
       if(this.has('rings'))for(const x of [144,320,496])node('ring',x,202);
       if(this.has('spring'))for(const x of [154,414])node('spring',x,295);
-      if(this.has('defendLamp'))this.lamp={x:this.index===6?467:320,y:270,hp:10,left:12,second:false};
+      if(this.has('defendLamp'))this.lamp={x:this.index===6?467:320,y:270,hp:12,left:this.hard?28:24,second:false};
       if(this.scene.star!==null){
         const p=this.platforms[this.scene.star];
         this.pickup={x:center(p),y:p.y-28,platform:p};
@@ -5310,6 +5444,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     },
     loadAct(i){
       this.buildAct(i);
+      if(!this.level.boss)this.waveNo=this.level.acts.slice(0,i).reduce((n,a)=>n+a.waves.length,0);
       if(this.has('hall'))this.enemies=[];
       else if(i!==2||!this.level.boss)this.spawn();
       if(i===2&&this.level.boss){
@@ -5326,25 +5461,31 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     objective(){
       if(this.gate)return this.solo?'向右进入星门':'一起进入星门';
       if(this.has('hall'))return this.pickup?'拾星 · 避开伏击':'星门充能 '+Math.ceil(10-this.elapsed)+' 秒';
-      if(this.lamp)return '守灯 '+Math.ceil(this.lamp.left)+' 秒 · '+this.lamp.hp+'/10';
+      if(this.lamp)return '守灯 '+Math.ceil(this.lamp.left)+' 秒 · '+this.lamp.hp+'/12';
+      if(!this.level.boss&&this.actWave===1&&!this.enemies.length)return '下一波即将抵达';
       if(this.has('rings'))return this.nodes.every(o=>o.on)?'星环已亮 · 清敌':'冲过星环 '+this.nodes.filter(o=>o.kind==='ring'&&o.on).length+'/3';
       if(this.has('switchPads'))return this.nodes.every(o=>o.on)?'双印已亮 · 清敌':'点亮双印 '+this.nodes.filter(o=>o.kind==='pad'&&o.on).length+'/2';
-      return this.pickup?'清敌 · 拾金星':'★ 已拾取 · 清敌';
+      return this.actWave+'/2 波 · '+(this.pickup?'清敌拾星':'清敌');
     },
     progress(dt){
       if(this.lamp){
         if(!this.lamp.hp){this.finish('loss');return}
-        if(!this.lamp.second&&this.lamp.left<=6){this.lamp.second=true;this.spawn(true)}
+        if(this.actWave===1&&this.lamp.left<=(this.hard?19:16)){this.lamp.second=true;this.spawn(true)}
+        if(this.actWave===2&&this.lamp.left<=(this.hard?10:8))this.spawn(true);
         if(!this.lamp.left){this.finish('win');return}
       }
       if(this.level.boss&&!this.has('hall')){
         if(!this.enemies.length)this.finish('win');
         return;
       }
+      if(!this.level.boss&&!this.lamp&&!this.enemies.length&&this.actWave<this.scene.waves.length){
+        if((this.waveWait+=dt)>=.75-1e-8)this.spawn();
+        return;
+      }
       if(this.lamp||this.enemies.length||this.pickup||this.nodes.some(o=>['pad','ring'].includes(o.kind)&&!o.on)||this.has('hall')&&this.elapsed<10)return;
       if(this.act===2){this.finish('win');return}
       if(!this.gate){this.gate=true;this.emit('gate')}
-      if(this.solo?this.living[0]?.x>=584:this.team.every(h=>h.hp&&h.x>=584))this.passage();
+      if(this.solo?this.living[0]?.x>=584:this.team.every(h=>h.hp?h.x>=584:this.revivesLeft<=0))this.passage();
     },
     terrain(dt){
       this.elapsed+=dt;
@@ -5426,7 +5567,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       if(--o.n>0){this.emit('note','再击打 '+o.n+' 次');return}
       o.on=true;this.emit('chime',o);
       if(o.kind==='shell'){o.kind='spring';o.y=295}
-      if(o.kind==='bellProp')this.freeze+=2;
+      if(o.kind==='bellProp')this.freezeFor(2);
       if(o.kind==='bellProp'||o.kind==='lanternProp'||o.kind==='pad'&&this.nodes.filter(v=>v.kind==='pad').every(v=>v.on)){
         this.emit('shock',o);
         for(const e of this.enemies)this.hit(e,o.kind==='pad'?235:o.kind==='lanternProp'?93:15,'prop',id);
@@ -5458,7 +5599,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       this.seals.splice(this.seals.indexOf(s),1);this.emit('seal',s);
       if(this.barrier==='stag')this.padTime=4;
       if(this.seals.length)return;
-      if(this.barrier==='phoenix')this.charge=100;
+      if(this.barrier==='phoenix')this.charge=this.chargeNeed;
       else this.unseal();
     },
     guide(h,key,leader=this.team[1-h.id]){
@@ -5470,7 +5611,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       }
       if(!this.barrier&&!this.gate){
         const pad=this.nodes.find(o=>o.kind==='pad'&&!o.on&&o.x>320);
-        if(pad&&leader.x<292&&this.charge<90&&leader.hp>0)key.dir=Math.sign(pad.x-h.x);
+        if(pad&&leader.x<292&&this.charge<this.chargeNeed-10&&leader.hp>0)key.dir=Math.sign(pad.x-h.x);
         if(this.has('portalPair')&&Math.abs(leader.x-h.x)>420)key.dir=Math.sign(h.x-leader.x);
         if(this.has('iceFloor')&&Math.abs(h.x-leader.x)<45&&!key.dir)key.dir=Math.abs(h.vx)>50?-Math.sign(h.vx):0;
         if(this.has('breeze')&&!key.dir&&Math.abs(leader.x-h.x)>35)key.dir=Math.sign(leader.x-h.x);
@@ -5482,7 +5623,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       return key;
     }
   });
-  window.StarActs={hp};
+  window.StarActs={hp,challengeHp};
 })();
 
 </script>
@@ -5513,7 +5654,9 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       this.risks.push(r);return r;
     },
     orb(e,angle,speed,extra={}){
-      this.attacks.push({type:'orb',x:e.x,y:e.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:5,damage:1,kind:e.kind,sender:e.k,graze:0,...extra});
+      const b={type:'orb',x:e.x,y:e.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:5,damage:1,kind:e.kind,sender:e.k,graze:0,...extra};
+      if(this.hasContract('swift')){b.vx*=1.15;b.vy*=1.15}
+      this.attacks.push(b);
     },
     hallAttack(t,dt){
       if(Math.floor(t/2.6)===Math.floor((t-dt)/2.6)&&t>dt)return;
@@ -5567,7 +5710,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     },
     launchSpecial(e,a){
       const {type,lines,end,x,y}=a,aim=Math.atan2(y-e.y,x-e.x);
-      const ray=(k,u,v,delay=0,life=.32,w=14,n=1,extra)=>this.risk(k,u,v,delay,life,w,n,extra);
+      const ray=(k,u,v,delay=0,life=.32,w=14,n=1,extra)=>this.risk(k,u,v,delay,life,w,e.rage&&['cross','wheel','surf','dive','breach','ice','fire'].includes(k)?3:n,extra);
       switch(type){
         case 'phantom':case 'petals':case 'zig':case 'dive':case 'sting':
           lines.forEach(([u,v],i)=>ray(type,u,v,type==='zig'?i*.34:0,type==='zig'?.34:.6,e.boss?30:16,e.boss?2:1,{travel:true,mover:u.real||!a.illusion?e:null,ghost:e.kind}));
@@ -5576,6 +5719,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
           break;
         case 'thorns':lines.forEach(([u,v],i)=>ray('thorn',u,v,.14*i,.36,23));break;
         case 'prison':
+          if(e.rage)for(const dx of [-70,70])ray('ice',pt(x+dx,65),pt(x+dx,300),.65,.26,16);
           if(a.target.hp&&!a.target.grace&&!a.target.shield&&Math.abs(a.target.x-x)<44){
             this.prison={h:a.target,left:3};this.cancel(a.target);this.emit('iceLock',a.target);
           }
@@ -5607,8 +5751,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     },
     weaken(e,fraction){
       if(!e?.hp||this.barrier)return;
-      e.stagger+=e.limit*fraction;
-      if(e.stagger>=e.limit){e.stagger=0;e.stun=2.2;e.action=null;e.wait=.7;this.attacks=[];this.risks=[];this.emit('break',e)}
+      e.stagger+=e.limit*fraction*(this.bestiaryMastery.has(e.kind)?1.12:1);
+      if(e.stagger>=e.limit)this.breakGuard(e);
     },
     dispel(e){
       e.action=null;e.wait=1.1;this.weaken(e,e.kind==='fox'?.4:.72);this.emit('chime',e);
@@ -5659,7 +5803,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         for(const h of this.living)if(dist(body(h),o)<26)this.hurt(h,1);
         return o.life>0;
       });
-      this.risks=this.risks.filter(r=>{
+      const pending=this.risks;this.risks=[];
+      const active=pending.filter(r=>{
         r.age+=dt;
         if(r.age<0)return true;
         const {a,b,age,life,type}=r;
@@ -5676,12 +5821,15 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         for(const h of this.living){
           if(type==='wind'||type==='vortex'){
             if(!h.dash)h.x=Math.max(16,Math.min(624,h.x+dt*(type==='wind'?-85:(320-h.x)*.65)));
+           }else if(type==='volatile'||type==='starfall'){
+            if(dist(body(h),a)<=r.width&&!(r.resolved&(1<<h.id)))this.contact(h,r,r.damage);
           }else if((r.travel?dist(body(h),r.head):this.lineDist(body(h),a,b))<r.width+10){
             this.contact(h,r,r.damage);
           }
         }
         return age<life;
       });
+      if(!this.barrier&&!this.shift)this.risks=active.concat(this.risks);
       if(this.lamp){
         for(const e of this.enemies){
           const l=this.lamp;
@@ -6225,7 +6373,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     if(g.lamp){
       const {x,y,hp,left}=g.lamp;
       box(x-5,y,10,31,'#6f3143');light(x,y,48,'#ffcf51');icon('nova',x,y,40);
-      box(x-32,y-36,64,12,'#361a46');box(x-30,y-34,hp*6,4,'#ff7280');box(x-30,y-29,60-left*5,3,'#ffe08d');
+      box(x-32,y-36,64,12,'#361a46');box(x-30,y-34,hp*5,4,'#ff7280');box(x-30,y-29,60-left*60/(g.hard?28:24),3,'#ffe08d');
     }
     const beam=(a,b,k,w)=>{
       c.save();c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.lineWidth=w;c.strokeStyle=k;c.stroke();c.restore();
@@ -6248,6 +6396,12 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     for(const r of g.risks){
       const {a,b,type,age}=r;
       if(type==='wind')continue;
+      if(type==='volatile'||type==='starfall'){
+        const w=r.width;ring(a.x,a.y,w,w,'#ff315d',3);
+        if(age<0){const k=w*(1+age/(type==='volatile'?.85:1.1));ring(a.x,a.y,k,k,'#ffac71',2)}
+        else light(a.x,a.y,w*1.5,'#ff6023');
+        star(a.x,a.y,age<0?6:16);continue;
+      }
       if(type==='vortex'){
         light(a.x,a.y,112,'#6f24a9');
         for(let j=0;j<150;j++)box(a.x+cos(t*4+j*.12)*j*.6,a.y+sin(t*4+j*.12)*j*.41,3,3,'#f0acff');
@@ -7048,8 +7202,9 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         if(d)star(x+dir*27,y-24,3);
       }
       c.restore();
+      if(h.wardHit&&h.hp)text('盾',x,y-57,'#83ffff',11);
       if(!h.hp){
-        bar(x-17,y-55,34,h.rescue/g.rescueTime,'#62f1ab');text('救援',x,y-61,'#e6ffcb',11);
+        bar(x-17,y-55,34,h.rescue/g.currentRescueTime,'#62f1ab');text(g.revivesLeft?'救援':'次数耗尽',x,y-61,'#e6ffcb',11);
       }else if(!g.hug){
         if(g.started)actionBars(g,h,x,y,t);
         if(!g.started){
@@ -7332,7 +7487,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     ['comet','星夜远航','在无尽模式中完成第 10 波',10,120,(d,b)=>b.depth],
     ['coral','潮音入梦','击败潮音鲸灵',1,65,d=>d.kills.whale||0],
     ['petals','花雨同行','击败晨露鹿王',1,75,d=>d.kills.stag||0],
-    ['chord','晨钟初响','普通通关两卷',12,100,d=>d.normal.length],
+    ['chord','晨钟初响','普通通关两卷',12,100,d=>d.normal.filter(Boolean).length],
     ['friend','水上伙伴','浪花达到 Lv.5',28,80,d=>d.petXP.otter||0],
     ['voyage','星海拾遗','收齐第二卷普通星星',18,120,d=>total(d.normal.slice(6))],
     ['summit','六星连珠','完成双卷大试炼',1,180,d=>+Object.keys(d.trialBest).some(k=>k.endsWith('both'))]
@@ -7586,11 +7741,11 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
 (() => {
   const {items,stages,defaults}=StarBattle;
   const crops={
-    berry:{name:'星海莓',sec:60,value:20,food:2,unlock:7},
-    melon:{name:'晨光瓜',sec:150,value:41,food:4,unlock:9},
-    carrot:{name:'胡萝卜',sec:35,value:12,food:1},
-    tomato:{name:'番茄',sec:90,value:26,food:2},
-    pumpkin:{name:'南瓜',sec:180,value:48,food:4}
+    berry:{name:'星海莓',sec:60,value:14,food:2,unlock:7},
+    melon:{name:'晨光瓜',sec:150,value:28,food:4,unlock:9},
+    carrot:{name:'胡萝卜',sec:35,value:8,food:1},
+    tomato:{name:'番茄',sec:90,value:18,food:2},
+    pumpkin:{name:'南瓜',sec:180,value:34,food:4}
   };
   const furniture={
     chime:['珊瑚贝壳铃',240,'全队蓄力速度 +10%'],arch:['樱花观星拱门',280,'全队冲刺冷却 −12%'],
@@ -7614,30 +7769,99 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   const milestones=[0,3,8,16,28];
   const key='starwish.rpg.2';
   const fresh=()=>({
-    gear:defaults.map(v=>v.slice()),ranks:{},xp:0,gold:160,solo:true,autoAttack:false,legacyFan:false,sound:true,selected:0,hard:false,
+    gear:defaults.map(v=>v.slice()),ranks:{},xp:0,gold:100,solo:true,autoAttack:false,legacyFan:false,sound:true,selected:0,hard:false,
     normal:[],eclipse:[],pet:'cat',petXP:{cat:0,bunny:0,fox:0,otter:0},bag:{carrot:1,tomato:0,pumpkin:0,berry:0,melon:0},
     plots:[{crop:'carrot',until:0},null,null],decor:[null,null,null],owned:[],
     claimed:[],harvests:0,feeds:0,upgrades:0,
     outfits:[null,null],readMail:[],kills:{},sky:'day',pats:{},meal:null,trialBest:{},
-    visits:0,encounter:null,bottles:[],voucher:false,quickSeed:false,nightBest:{},badges:window.StarBadges?.fresh()??{}
+    visits:0,encounter:null,bottles:[],voucher:false,quickSeed:false,nightBest:{},badges:window.StarBadges?.fresh()??{},
+    cores:0,dust:0,seals:0,starClaimed:{},contracts:[],maxHeat:0,heatClaimed:[],runes:[],runeEquip:[null,null],
+    nightUpgrades:{reroll:0,vitality:0,fortune:0,aegis:0},nightMilestones:[],trialTiers:{},trialShop:[],bestiaryClaimed:{}
   });
   function merge(saved){
     const base=fresh(),out={...base,...saved};
-    for(const k of ['petXP','bag','kills','trialBest','nightBest','badges','pats','ranks']){
+    for(const k of ['petXP','bag','kills','trialBest','nightBest','badges','pats','ranks','starClaimed','nightUpgrades','trialTiers','bestiaryClaimed']){
       const v=saved[k];
       if(v&&typeof v==='object'&&!Array.isArray(v))out[k]={...base[k],...v};
     }
+    // 旧联机档可能把游标移到了跨图战绩的下一关。只修复这种游标，所有战绩原样保留。
+    const {selected:i,normal,eclipse,hard}=out;
+    if(Number.isInteger(i)&&i>0&&i<12&&Array.isArray(normal)&&Array.isArray(eclipse)){
+      const records=hard?eclipse:normal;
+      if(records[i-1]&&records.slice(0,i).includes(null)){
+        const view=Object.create(Save.prototype);view.d=out;
+        if(!view.unlocked(i))out.selected=view.nextStage(i>=6&&view.unlocked(6)?6:0);
+      }
+    }
     return out;
   }
-  const xpMin=level=>(level-1)*(70+level*10);
+  const xpMin=level=>(level-1)*(85+level*15);
+  const rates={B:1,A:1.15,S:1.3,SS:1.5};
+  const heatRewards={2:[3,80],4:[5,120],6:[5,0,'孤注破阵'],8:[8,0,'星蚀誓约'],10:[10,200],12:[15,0,'破晓星冠']};
+  const shop={vanguard_ward:[25,'晨曦庇佑'],bond_spark:[30,'双心余烬'],cores:[15,'星蚀晶核 ×2'],crown:[60,'破晓星冠']};
+  const talents={reroll:['星象重演','每次靠岸可刷新祝福 1 次'],vitality:['远航暖茶','生命上限 +1'],fortune:['丰盈星潮','航段星尘与金币 +15%'],aegis:['启航护幕','每段开场护盾 +2.5 秒']};
   class Save {
+    get heat(){return this.done>=6?this.d.contracts.length*2:0}
+    toggleContract(id){
+      if(this.done<6||!Object.hasOwn(StarBattle.contracts,id))return;
+      const a=this.d.contracts;
+      if(a.includes(id))a.splice(a.indexOf(id),1);else a.push(id);
+      this.write();
+    }
+    unlockRune(id){
+      if(!Object.hasOwn(StarBattle.runes,id)||this.d.runes.includes(id))return false;
+      this.d.runes.push(id);return true;
+    }
+    claimHeat(n){
+      const d=this.d,prize=heatRewards[n];
+      if(!prize||!Number.isInteger(n)||d.maxHeat<n||d.heatClaimed.includes(n))return;
+      d.heatClaimed.push(n);d.cores+=prize[0];d.gold+=prize[1];
+      if(n===6)this.unlockRune('glass_breaker');
+      this.write();return '热度 '+n+' 奖励已领取';
+    }
+    redeemed(id){
+      return this.d.trialShop.includes(id)||this.d.runes.includes(id)||id==='crown'&&this.d.heatClaimed.includes(12);
+    }
+    exchange(id){
+      const d=this.d;
+      if(this.done<6||!Object.hasOwn(shop,id)||this.redeemed(id)||d.seals<shop[id][0])return;
+      d.seals-=shop[id][0];
+      if(id==='cores')d.cores+=2;
+      else {d.trialShop.push(id);this.unlockRune(id)}
+      this.write();return '已兑换 '+shop[id][1];
+    }
+    workshop(id){
+      const d=this.d,rune=id==='evade_bolt';
+      if(this.done<6||(rune?d.runes.includes(id):!Object.hasOwn(talents,id)))return;
+      const cost=rune?45:[25,55,100][d.nightUpgrades[id]];
+      if(!cost||d.dust<cost)return;
+      d.dust-=cost;
+      if(rune)this.unlockRune(id);else d.nightUpgrades[id]++;
+      this.write();return rune?'星闪追光已解锁':'星图天赋升级成功';
+    }
+    mastery(id){
+      const boss=stages.some(s=>s.boss===id),lv=this.d.bestiaryClaimed[id]||0;
+      const target=(boss?[2,5,10]:[10,30,60])[lv],ready=!!target&&this.d.kills[id]>=target;
+      const [gold,cores,seals]=[[boss?50:30,0,0],[0,boss?2:1,0],[0,boss?3:2,boss?10:0]][lv]||[0,0,0];
+      return {lv,target,ready,gold,cores,seals};
+    }
+    claimMastery(id){
+      const {lv,ready,gold,cores,seals}=this.mastery(id);
+      if(!Object.hasOwn(StarBattle.names,id)||!ready)return;
+      const d=this.d;d.bestiaryClaimed[id]=lv+1;d.gold+=gold;d.cores+=cores;d.seals+=seals;this.write();
+      return StarBattle.names[id]+' 熟练度 Lv.'+(lv+1);
+    }
+    price(id){
+      const rank=this.d.ranks[id]||0;
+      return {gold:([70,140,160,240][rank]||0)*(this.d.voucher?.5:1),cores:[0,0,3,6][rank]||0};
+    }
     constructor(){
       this.d=fresh();this.canSave=true;
       try{
         const saved=JSON.parse(localStorage.getItem(key));
         if(saved&&saved.gear&&saved.normal&&saved.plots){
           this.d=merge(saved);
-          if(!Object.hasOwn(saved,'autoAttack')&&saved.normal.length===1)this.d.legacyFan=true;
+          if(!Object.hasOwn(saved,'autoAttack')&&this.done===1)this.d.legacyFan=true;
           this.d.autoAttack=saved.autoAttack===true;
         }
       }catch{this.canSave=false}
@@ -7647,8 +7871,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       try{localStorage.setItem(key,JSON.stringify(this.d));this.canSave=true}catch{this.canSave=false}
     }
     get rank(){
-      let level=1;while(level<12&&this.d.xp>=xpMin(level+1))level++;
-      return {level,progress:this.d.xp-xpMin(level),goal:level===12?0:xpMin(level+1)-xpMin(level)};
+      let level=1;while(level<15&&this.d.xp>=xpMin(level+1))level++;
+      return {level,progress:this.d.xp-xpMin(level),goal:level===15?0:xpMin(level+1)-xpMin(level)};
     }
     get done(){return this.d.normal.filter(Boolean).length}
     get eclipseDone(){return this.d.eclipse.filter(Boolean).length}
@@ -7660,13 +7884,24 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     get records(){return this.d.hard?this.d.eclipse:this.d.normal}
     get stars(){return this.records.reduce((v,r)=>v+(r?.stars||0),0)}
     get cozy(){return this.d.decor.filter(Boolean).length}
-    unlocked(i){
-      if(!stages[i]||this.d.hard&&this.done<(i>=6?12:6))return false;
-      return i===0||this.d.hard&&i===6||!!this.records[i-1];
+    // 联机可提前留下战绩。解锁卷章看对应普通关卡是否齐全，不以数组长度代替进度。
+    hardOpen(i){
+      const need=i>=6?12:6;
+      return this.d.normal.slice(0,need).filter(Boolean).length===need;
+    }
+    unlocked(i,hard=this.d.hard){
+      if(!stages[i]||hard&&!this.hardOpen(i)||i>=6&&!this.hardOpen(0))return false;
+      const page=i>=6?6:0,records=hard?this.d.eclipse:this.d.normal;
+      return records.slice(page,i).filter(Boolean).length===i-page;
+    }
+    nextStage(page,hard=this.d.hard){
+      let i=page;
+      while(i<page+5&&(hard?this.d.eclipse:this.d.normal)[i])i++;
+      return i;
     }
     get page(){return this.d.selected>=6?6:0}
     pageStars(offset=this.page){return this.records.slice(offset,offset+6).reduce((a,r)=>a+(r?.stars||0),0)}
-    focus(page){this.d.selected=page+Math.min(5,this.records.slice(page,page+6).filter(Boolean).length);this.write()}
+    focus(page){this.d.selected=this.nextStage(page);this.write()}
     trade(id){
       const d=this.d;
       if(d.encounter==='bottle'&&id==='read'){
@@ -7685,12 +7920,24 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     options(){
       const {solo,gear,hard,ranks,pet,decor,outfits,meal}=this.d;
       return {solo,autoAttack:this.d.autoAttack,gear,hard,ranks:{...ranks},enhanced:this.done>=5,level:this.rank.level,cozy:this.cozy,
+        contracts:this.done>=6?this.d.contracts.slice():[],runes:this.d.runeEquip.slice(),
+        bestiaryMastery:Object.keys(this.d.bestiaryClaimed).filter(k=>this.d.bestiaryClaimed[k]>=2),
         pet:{id:pet,lv:this.petLevel(pet)},decor:decor.slice(),outfits:outfits.slice(),meal};
     }
-    bonus(i,first=!this.records[i],meal=this.d.meal){
+    bonus(i,first=!this.records[i],meal=this.d.contracts.includes('scarce')?null:this.d.meal){
       const boss=!!stages[i].boss,hard=this.d.hard;
       const factor=meal==='pudding'?1.25:1;
       return {gold:Math.round(factor*((boss?54:32)+(hard?18:0)+(first?60:0))),xp:Math.round(factor*((boss?45:25)+(hard?15:0)+(first?70:0)))};
+    }
+    consolation(g){
+      if(g.paid||g.result!=='loss'||g.time<3||g.endless||g.trial)return;
+      g.paid=true;
+      const e=g.enemies?.[0],remaining=g.enemies||[],hp=remaining.reduce((n,m)=>n+m.hp,0),max=g.waveMax||remaining.reduce((n,m)=>n+m.max,0);
+      const ratio=Math.min(.5,Math.max(.2,g.lossRatio??(g.level.boss?(e?1-e.hp/e.max:0):((g.act||0)+1-(max?hp/max:0))/3)));
+      g.lossRatio=ratio;
+      const base=this.bonus(g.index,false,g.meal||null);
+      const gold=Math.round(base.gold*ratio),xp=Math.round(base.xp*ratio);
+      this.d.gold+=gold;this.d.xp+=xp;this.write();return g.consolation={gold,xp};
     }
     recordKills(g){
       if(g.counted)return;
@@ -7705,9 +7952,36 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       g.paid=true;
       const i=g.index,old=this.records[i];
       const prize=this.bonus(i,!old,g.meal??null),level=this.rank.level;
-      this.d.gold+=prize.gold;this.d.xp+=prize.xp;
+      const d=this.d,heat=g.heat||0,rate=rates[g.grade]||1,hard=d.hard,boss=!!stages[i].boss;
+      const key=(hard?'e':'n')+i;
+      let mask=d.starClaimed[key]||0,cores=Math.floor(heat/2),extra=0;
+      const boxes=[],unlocks=[];
+      for(let n=1;n<=g.starsWon;n++){
+        const bit=1<<(n-1);if(mask&bit)continue;
+        mask|=bit;boxes.push(n);
+        if(hard)cores+=n===3?(boss?3:2):1;
+        else if(n===3)cores+=boss?2:1;
+        else if(n===1)extra+=20;
+        else {extra+=30;d.bag[i>=6?'berry':'tomato']++}
+      }
+      if(mask)d.starClaimed[key]=mask;
+      d.maxHeat=Math.max(d.maxHeat,heat);
+      if(hard){
+        const rune={7:'air_double',9:'mirror_surge'}[i];
+        if(rune&&this.unlockRune(rune))unlocks.push(StarBattle.runes[rune][0]);
+        if(i===11&&!old)cores+=5;
+      }
+      const outfit=(hard?{6:'深海星纱',11:'炽凤羽衣'}:{7:'汐湾水手',11:'晨钟礼服'})[i];
+      if(!old&&outfit)unlocks.push(outfit);
+      prize.gold=Math.round(prize.gold*rate*(1+heat*.10))+extra;
+      prize.xp=Math.round(prize.xp*rate*(1+heat*.10));
+      Object.assign(prize,{cores,boxes,unlocks,rate,heat});
+      g.coresEarned=cores;d.cores+=cores;
+      d.gold+=prize.gold;d.xp+=prize.xp;
+      // 显式 null 可保证内存、本地 JSON 和 SW2 往返一致，跨图成绩不跳过本地前置关。
+      while(this.records.length<i)this.records.push(null);
       this.records[i]={stars:Math.max(g.starsWon,old?.stars||0),best:Math.min(g.time,old?.best||Infinity)};
-      this.d.selected=i<11&&this.unlocked(i+1)?i+1:i;
+      if(this.unlocked(i))this.d.selected=i<11&&this.unlocked(i+1)?i+1:i;
       this.d.visits++;
       this.d.encounter=[null,'ship',null,'bottle'][this.d.visits%4];
       this.recordKills(g);
@@ -7716,10 +7990,11 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     }
     upgrade(id){
       const item=items[id],rank=this.d.ranks[id]||0;
-      if(!item||item.slot==null||!this.itemOpen(id)||rank>=3)return;
-      const cost=(rank+1)*(this.d.voucher?35:70);
+      if(!item||item.slot==null||!this.itemOpen(id)||rank>=4)return;
+      const {gold:cost,cores}=this.price(id);
       if(this.d.gold<cost)return '金币不足，收菜卖出或完成委托可以赚金币';
-      this.d.voucher=false;this.d.gold-=cost;this.d.ranks[id]=rank+1;this.d.upgrades++;
+      if(this.d.cores<cores)return '星蚀晶核不足，挑战三星或星辉契约';
+      this.d.cores-=cores;this.d.voucher=false;this.d.gold-=cost;this.d.ranks[id]=rank+1;this.d.upgrades++;
       return item.name+' 已强化到 +'+(rank+1)+this.action('upgrade',id);
     }
     plant(i,crop){
@@ -7776,6 +8051,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       this.d.meal=null;this.write();return '食材已放回仓库';
     }
     useMeal(){
+      if(this.heat&&this.d.contracts.includes('scarce'))return null;
       const meal=this.d.meal;
       if(meal){this.d.meal=null;this.write()}
       return meal;
@@ -7809,7 +8085,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       this.d.claimed.push(i);this.d.gold+=q.gold;this.write();return '委托完成，金币 +'+q.gold;
     }
   }
-  window.StarSave={Save,crops,furniture,pets,milestones,key,meals,fresh,merge};
+  window.StarSave={Save,shop,talents,heatRewards,crops,furniture,pets,milestones,key,meals,fresh,merge};
 })();
 
 </script>
@@ -7825,6 +8101,18 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   };
   const keyFor=({hard,solo})=>(hard?'eclipse':'normal')+(solo?'Solo':'Duo');
   const mode=({hard,solo})=>(hard?'星蚀':'普通')+' · '+(solo?'单人':'双人');
+  const tiers=['未定级','铜','银','金','星耀'];
+  function award(save,g,t){
+    const d=save.d,key=t.key,old=d.trialTiers[key]||0;
+    const limit=t.bosses.reduce((sum,i)=>sum+StarBattle.levelAt(i,t.options.hard).par,0);
+    const ratio=t.total/limit;
+    const tier=ratio<=.7&&!t.downs&&t.hits<=t.bosses.length?4:
+      ratio<=.9&&!t.downs?3:ratio<=1.1?2:1;
+    g.trialTier=tier;
+    g.sealsEarned=({classic:6,dawn:8,both:18}[t.set])*(t.options.hard?1.5:1)+(tier>old?[0,8,12,18,28][tier]:0);
+    d.seals+=g.sealsEarned;d.trialTiers[key]=Math.max(tier,old);
+    g.wardUnlocked=save.unlockRune('vanguard_ward');
+  }
   class Trial {
     constructor(save,set='classic'){
       if(!Object.hasOwn(sets,set)||set!=='classic'&&save.done<12)throw Error('请先通过普通第 12 关');
@@ -7856,14 +8144,18 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       this.total+=g.time;this.downs+=g.downs;this.hits+=g.hits;
       if(g.result==='win'){
         this.times.push(g.time);this.hp=g.team.map(h=>h.hp);
-        if(this.complete&&(!this.best||this.total<this.best)){
-          this.record=true;this.best=this.total;save.d.trialBest[this.key]=this.total;
+        if(this.complete){
+          award(save,g,this);
+          this.best=save.d.trialBest[this.key]||0;
+          if(!this.best||this.total<this.best){
+            this.record=true;this.best=this.total;save.d.trialBest[this.key]=this.total;
+          }
         }
       }
       save.recordKills(g);save.write();
     }
   }
-  window.StarTrial={Trial,bosses,sets,gifts,keyFor,mode};
+  window.StarTrial={Trial,tiers,award,bosses,sets,gifts,keyFor,mode};
 })();
 
 </script>
@@ -7928,7 +8220,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       this.level={...chart.base,waves:chart.waves,route:chart.route,boss:null};
       const r=this.talents={...run.talents};
       for(const h of this.team){
-        h.max+=2*(r.ember||0);
+        h.max+=2*(r.ember||0)+run.upgrades.vitality;
+        h.shield=2.5*run.upgrades.aegis;
         h.hp=run.hp?Math.min(h.max,run.hp[h.id]):h.max;
         if(run.guard)h.shield=8;
         h.nightWard=true;
@@ -7937,6 +8230,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       }
       this.extraHeal+=r.tide||0;this.starGain+=10*(r.comet||0);
       this.staggerRate*=1+.35*(r.break||0);
+      this.teamCdRate=this.cdRate;
       this.petWait*=.78**(r.paw||0);this.cdRate*=.78**(r.paw||0);
       this.bento=!!r.ward;
       this.charge=Math.min(100,Math.max(this.charge,run.charge));
@@ -7956,11 +8250,11 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       const mult=boss?.82+.028*this.baseRound:.95+.061*this.baseRound;
       for(const e of this.enemies){
         if(e.k===3)Object.assign(e,{x:181,bx:181,y:121,by:121,wait:2.32});
-        e.max=e.hp=Math.max(1,Math.round(e.max*mult));e.limit=Math.round(e.max*.31);
+        e.max=e.hp=Math.max(1,Math.round(e.max*mult));e.limit=Math.round(e.max*(boss?.34:.31));
         // 起手错开，便于判断每一发预警属于哪个敌人。
         if(!boss)e.wait=.94+e.k*.67;
       }
-      this.freeze=1.5*(this.talents.frost||0);
+      this.freeze=0;if(this.talents.frost)this.freezeFor(1.5*this.talents.frost);
       if(climate==='frost'){
         const p=this.platforms[this.pickup.x>320?0:2];
         this.lantern={x:p.x+p.w/2,y:p.y-23};
@@ -7984,7 +8278,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       const n=this.report.dodges[h.id];
       super.dodge(h,attack);
       if(n!==this.report.dodges[h.id]&&this.talents.heart){
-        this.charge=Math.min(100,this.charge+14*this.talents.heart);
+        this.gain(14*this.talents.heart);
         for(const p of this.team)p.cd=Math.max(0,p.cd-this.talents.heart);
       }
     }
@@ -8003,7 +8297,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       }
       if(!this.started||this.result||this.shift||!this.enemies.length)return;
       if(this.lantern&&this.living.some(h=>Math.hypot(h.x-this.lantern.x,h.y-21-this.lantern.y)<32)){
-        this.freeze+=2;this.emit('freeze',this.lantern);this.lantern=null;
+        this.freezeFor(2);this.emit('freeze',this.lantern);this.lantern=null;
       }
       if(this.barrier||this.enemies[0]?.action?.type==='moon'){
         this.shower=null;this.stormClock=3.7;return;
@@ -8026,9 +8320,24 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       }
     }
   }
+  function award(save,g,r,win){
+    const d=save.d,rate=1+.15*d.nightUpgrades.fortune,boss=!!g.level.boss;
+    g.dustEarned=win?Math.round((6+r.segment*3+(boss?12:0))*(g.hard?1.4:1)*rate):0;
+    g.gold=win?Math.round((12+(g.hard?6:0)+(boss?20:0))*rate):0;
+    g.coresEarned=0;g.milestones=[];
+    for(const [wave,dust,cores] of [[5,20,1],[10,40,2],[15,70,3],[20,120,5]]){
+      if(r.cleared<wave||d.nightMilestones.includes(wave))continue;
+      d.nightMilestones.push(wave);g.milestones.push(wave);
+      g.dustEarned+=dust;g.coresEarned+=cores;
+    }
+    d.dust+=g.dustEarned;d.cores+=g.coresEarned;d.gold+=g.gold;
+    r.coins+=g.gold;
+  }
   class Run{
     constructor(save,seed=1000+Math.floor(Math.random()*9000)){
       if(save.done<6)throw Error('通过普通第 6 关开启无尽星夜');
+      this.upgrades={reroll:0,vitality:0,aegis:0,fortune:0,...save.d.nightUpgrades};
+      this.refreshes=0;
       this.seed=seed;this.options={...save.options(),meal:null};
       this.key=keyFor(this.options);this.segment=0;this.hp=null;this.charge=0;
       this.total=0;this.talents={};this.choices=[];this.coins=0;this.hugs=0;this.cleared=0;
@@ -8038,8 +8347,15 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       if(this.finished||this.choices.length||this.active)throw Error('不能重复出发');
       return this.active=new NightBattle(this,emit,retry);
     }
+    reroll(){
+      if(!this.choices.length||this.refreshes>=this.upgrades.reroll)return false;
+      const last=this.choices.join();this.refreshes++;
+      this.choices=this.draw();
+      if(last===this.choices.join())this.choices.push(this.choices.shift());
+      return true;
+    }
     draw(){
-      const rand=generator(this.seed*137+this.segment*9749);
+      const rand=generator(this.seed*137+this.segment*9749+this.refreshes*3877);
       const keys=Object.keys(relics).filter(k=>(this.talents[k]||0)<relics[k].cap);
       const deal=[];
       if(this.hp.some(v=>v<=3))deal.push('mint');
@@ -8070,12 +8386,12 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       const old=save.d.nightBest[this.key];
       g.newRecord=this.cleared>0&&(!old||old.waves<this.cleared||old.waves===this.cleared&&old.ms>ms);
       if(g.newRecord)save.d.nightBest[this.key]={waves:this.cleared,ms,seed:this.seed};
+      award(save,g,this,win);
       if(win){
         this.hp=g.team.map(h=>h.hp);this.charge=g.charge;
         this.guard=false;
         if(!g.bento)delete this.talents.ward;
-        g.gold=12+(g.hard?6:0)+(g.level.boss?20:0);
-        this.coins+=g.gold;save.d.gold+=g.gold;
+        this.refreshes=0;
         this.choices=this.draw();
       }else this.finished=true;
       save.recordKills(g);save.write();
@@ -8085,7 +8401,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     flare:{name:'满天花火',icon:'meteor',text:'下一段以满同心能量出发。'},
     shield:{name:'金色晨雾',icon:'lamp',text:'下一段开场时两人获得 8 秒护盾。'}
   };
-  window.StarNight={Run,NightBattle,sector,relics:{...relics,...supplies},weather};
+  window.StarNight={Run,award,NightBattle,sector,relics:{...relics,...supplies},weather};
 })();
 
 </script>
@@ -8097,7 +8413,9 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   const {items,names}=StarBattle;
   const fields=['gear','ranks','xp','gold','solo','sound','selected','hard','normal','eclipse',
     'pet','petXP','bag','plots','decor','owned','claimed','harvests','feeds','upgrades',
-    'outfits','readMail','kills','sky','pats','meal','trialBest','nightBest','badges','autoAttack','legacyFan','visits','encounter','bottles','voucher','quickSeed'];
+    'outfits','readMail','kills','sky','pats','meal','trialBest','nightBest','badges','autoAttack','legacyFan','visits','encounter','bottles','voucher','quickSeed',
+    'cores','dust','seals','starClaimed','contracts','maxHeat','heatClaimed','runes','runeEquip',
+    'nightUpgrades','nightMilestones','trialTiers','trialShop','bestiaryClaimed'];
   const check=value=>{if(!value)throw Error('存档内容不完整或不符合游戏规则')};
   const natural=(v,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
   const list=(v,n)=>Array.isArray(v)&&v.length===n;
@@ -8108,30 +8426,26 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     check(Object.entries(d).every(([k,v])=>fn(k,v)));
   };
   function validate(d){
-    for(const field of ['xp','gold','harvests','feeds','upgrades'])check(natural(d[field]));
+    for(const field of ['xp','gold','harvests','feeds','upgrades','cores','dust','seals'])check(natural(d[field]));
     for(const field of ['solo','hard','sound','autoAttack','legacyFan'])check(typeof d[field]==='boolean');
     for(const records of [d.normal,d.eclipse]){
       check(Array.isArray(records)&&records.length<=12);
-      for(const [i,r] of records.entries()){
-        if(records===d.eclipse&&i<6&&r===null&&records.length>6)continue;
+      check(!records.length||records.at(-1)!==null);
+      for(const r of records){
+        if(r===null)continue;
         check(r&&natural(r.stars,3)&&r.stars>=1&&Number.isFinite(r.best)&&r.best>0);
         dictionary(r,k=>k==='stars'||k==='best');
       }
     }
-    const done=d.normal.length;
-    check((!d.hard&&!d.eclipse.length)||done>=6);
-    check(d.eclipse.length<=6||done===12);
-    for(const page of [0,6]){
-      const part=d.eclipse.slice(page,page+6);
-      check(part.every((r,i)=>!!r||!part.slice(i+1).some(Boolean)));
-    }
-    check(natural(d.selected,11)&&(!d.hard?d.selected<=done:
-      (d.selected<6||done===12)&&(d.selected%6===0||!!d.eclipse[d.selected-1])));
+    // 客机可以随房主跨图。成绩独立保存，本地选关仍按地图的前置条件校验。
+    const preview=Object.create(Save.prototype);preview.d=d;
+    const done=preview.done;
+    check(natural(d.selected,11)&&preview.unlocked(d.selected));
     check(natural(d.visits)&&[null,'ship','bottle'].includes(d.encounter)&&unique(d.bottles,n=>natural(n,2)));
     check(typeof d.voucher==='boolean'&&typeof d.quickSeed==='boolean');
     const item=k=>known(items,k)&&items[k].slot!=null&&(k==='fan'&&d.legacyFan&&done===1||StarBattle.itemOpen(k,done,d.eclipse.slice(0,6).filter(Boolean).length));
     check(list(d.gear,2)&&d.gear.every(kit=>list(kit,3)&&kit.every((id,i)=>item(id)&&items[id].slot===i)));
-    dictionary(d.ranks,(k,v)=>item(k)&&natural(v,3));
+    dictionary(d.ranks,(k,v)=>item(k)&&natural(v,4));
     check(known(pets,d.pet)&&pets[d.pet].unlock<=done);
     dictionary(d.petXP,(k,v)=>known(pets,k)&&natural(v,28));
     dictionary(d.bag,(k,v)=>known(crops,k)&&natural(v));
@@ -8150,14 +8464,24 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     check(d.meal===null||known(meals,d.meal));
     check(unique(d.readMail,id=>typeof id==='string'&&/^(?:d(?:[0-9]|1[01])|wish|dawn|(?:cat|bunny|fox|otter)[35]|e(?:[13579]|11))$/.test(id)));
     dictionary(d.kills,(k,v)=>known(names,k)&&natural(v));
-    dictionary(d.trialBest,(k,v)=>/^(normal|eclipse)(Solo|Duo)(dawn|both)?$/.test(k)&&Number.isFinite(v)&&v>0&&done>=(/dawn|both/.test(k)?12:6));
+    dictionary(d.trialBest,(k,v)=>/^(normal|eclipse)(Solo|Duo)(dawn|both)?$/.test(k)&&Number.isFinite(v)&&v>0&&
+      (k.includes('Duo')||done>=(/dawn|both/.test(k)?12:6)));
     dictionary(d.nightBest,(k,v)=>{
       dictionary(v,id=>['waves','ms','seed'].includes(id));
-      return /^(normal|eclipse)(Solo|Duo)$/.test(k)&&done>=6&&natural(v.waves)&&v.waves>0&&natural(v.ms)&&v.ms>0&&natural(v.seed,9999)&&v.seed>=1000;
+      return /^(normal|eclipse)(Solo|Duo)$/.test(k)&&(k.endsWith('Duo')||done>=6)&&natural(v.waves)&&v.waves>0&&natural(v.ms)&&v.ms>0&&natural(v.seed,9999)&&v.seed>=1000;
     });
+    dictionary(d.starClaimed,(k,v)=>/^[ne](?:[0-9]|1[01])$/.test(k)&&natural(v,7)&&v>0);
+    check(unique(d.contracts,id=>known(StarBattle.contracts,id))&&natural(d.maxHeat,12));
+    check(unique(d.heatClaimed,n=>[2,4,6,8,10,12].includes(n)&&n<=d.maxHeat));
+    check(unique(d.runes,id=>known(StarBattle.runes,id)));
+    check(list(d.runeEquip,2)&&d.runeEquip.every(id=>id===null||d.runes.includes(id)));
+    dictionary(d.nightUpgrades,(k,v)=>known(StarSave.talents,k)&&natural(v,3));
+    check(unique(d.nightMilestones,n=>[5,10,15,20].includes(n)));
+    dictionary(d.trialTiers,(k,v)=>/^(normal|eclipse)(Solo|Duo)(dawn|both)?$/.test(k)&&natural(v,4)&&v>0);
+    check(unique(d.trialShop,id=>known(StarSave.shop,id)&&id!=='cores'));
+    dictionary(d.bestiaryClaimed,(k,v)=>known(names,k)&&natural(v,3));
     check(StarBadges.valid(d.badges));
-    const preview=Object.create(Save.prototype);preview.d=d;
-    check(list(d.outfits,2)&&d.outfits.every(n=>n===null||natural(n,11)&&StarBook.unlocked(preview,n)));
+    check(list(d.outfits,2)&&d.outfits.every(n=>n===null||natural(n,17)&&StarBook.unlocked(preview,n)));
     return d;
   }
   function checksum(text){
@@ -8168,7 +8492,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   function encode(d){
     const base=fresh(),entries=[];
     fields.forEach((k,i)=>{
-      if(k==='autoAttack'||JSON.stringify(d[k])!==JSON.stringify(base[k]))entries.push([i,d[k]]);
+      if(k==='gold'||k==='autoAttack'||JSON.stringify(d[k])!==JSON.stringify(base[k]))entries.push([i,d[k]]);
     });
     // 所有合法字段只包含 ASCII，中文界面由游戏原地生成。
     const data=btoa(JSON.stringify(entries));
@@ -8186,8 +8510,10 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       check(list(pair,2)&&natural(pair[0],fields.length-1)&&!seen.has(pair[0]));
       seen.add(pair[0]);d[fields[pair[0]]]=pair[1];
     }
+    // 旧码省略的是当时的 160，V3.1 始终显式记录金币。
+    if(!seen.has(3))d.gold=160;
     // V2.1 之前的导出码尚无辅助开关，过第一关即开放折扇。
-    if(!seen.has(fields.indexOf('autoAttack'))&&d.normal?.length===1)d.legacyFan=true;
+    if(!seen.has(fields.indexOf('autoAttack'))&&Array.isArray(d.normal)&&d.normal.filter(Boolean).length===1)d.legacyFan=true;
     // 缺旧版必填键仍按损坏处理，允许缺失后续追加的键。
     check(['carrot','tomato','pumpkin'].every(k=>d.bag&&Object.hasOwn(d.bag,k)));
     check(['cat','bunny','fox'].every(k=>d.petXP&&Object.hasOwn(d.petXP,k)));
@@ -8235,26 +8561,54 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     const i=Number(params[0])||0;
     const rest=btn('close','返回');
     switch(menu){
+      case 'pact':{
+        const heat=save.heat;
+        const opts=Object.entries(StarBattle.contracts).map(([id,[name,desc]])=>
+          btn('pactToggle:'+id,'<strong>'+(d.contracts.includes(id)?'✓ ':'')+name+' +2</strong><small>'+desc+'</small>','tile'+(d.contracts.includes(id)?' on':'')));
+        const awards=Object.entries(StarSave.heatRewards).map(([key,[cores,gold,gift]])=>{
+          const n=+key,got=d.heatClaimed.includes(n);
+          return row('热度 '+n,icon('core')+cores,gold?money(gold):gift,btn('heatPay:'+n,got?'已领取':'领取','',got||d.maxHeat<n));
+        });
+        return out('星辉契约',hint('仅限主线 · 热度 '+heat+'/12　币与经验 ×'+(1+heat*.1).toFixed(1)+'　晶核 +'+heat/2)+
+          cards(opts,'phase-grid')+'<h3>最高通关热度 '+d.maxHeat+'</h3>'+awards.join('')+row(rest),'pact',true);
+      }
+      case 'runes':{
+        const equipped=d.runeEquip[i];
+        return out(people[i]+' · 星辉符文',cards(Object.entries(StarBattle.runes).map(([id,[name,desc,source]])=>
+          btn('runeEquip:'+i+':'+id,'<strong>'+name+'</strong><small>'+desc+'</small><small>'+(d.runes.includes(id)?equipped===id?'已装备':'点击装备':source)+'</small>',
+            'tile'+(equipped===id?' on':''),!d.runes.includes(id))),'phase-grid')+
+          row(btn('gear:'+i,'返回装备'),btn('runeEquip:'+i+':none','卸下符文','',!equipped)),'rune',true);
+      }
+      case 'glory':return out('荣耀兑换',row('试炼徽印 '+icon('seal')+d.seals)+Object.entries(StarSave.shop).map(([id,[cost,name]])=>
+        row(name,icon('seal')+cost,btn('exchange:'+id,save.redeemed(id)?'已拥有':'兑换','',save.redeemed(id)||d.seals<cost))).join('')+row(btn('trial','返回试炼')),'seal');
+      case 'workshop':return out('星图工坊',row('夜航星尘 '+icon('dust')+d.dust)+
+        row('星闪追光 · 45',btn('craft:evade_bolt',d.runes.includes('evade_bolt')?'已拥有':'兑换符文','',d.runes.includes('evade_bolt')||d.dust<45))+
+        hint('永久天赋只在无尽星夜生效。首次通过 5、10、15、20 波自动获得星尘和晶核。')+
+        Object.entries(StarSave.talents).map(([id,[name,desc]])=>{
+          const n=d.nightUpgrades[id],cost=[25,55,100][n];
+          return row(name+' Lv.'+n,desc,btn('craft:'+id,cost?'升级 '+icon('dust')+cost:'已满级','',!cost||d.dust<cost));
+        }).join('')+row(btn('night','返回星夜')),'dust');
       case 'gear':{
         const kit=d.gear[i],id=params[1]||kit[0],it=items[id];
         const open=k=>save.itemOpen(k);
-        const lock=!open(id),rank=d.ranks[id]||0,price=(d.voucher?35:70)*(rank+1);
+        const lock=!open(id),rank=d.ranks[id]||0,price=save.price(id);
         const equipped=kit[it.slot]===id;
         const choices=people.map((name,j)=>btn('gear:'+j,name,i===j?'on':''));
-        const head=row(...choices,btn('wardrobe:'+i,'衣橱'),money(d.gold));
+        const head=row(...choices,btn('wardrobe:'+i,'衣橱'),money(d.gold),icon('core')+d.cores,btn('runes:'+i,icon('rune')+'符文 · '+(StarBattle.runes[d.runeEquip[i]]?.[0]||'空')));
         const select=cards(Object.entries(items).filter(([,v])=>v.slot!=null).map(([k,v])=>{
           const use=kit[v.slot]===k;
           const tip=open(k)?use?'已装备':['主手','饰品','技能'][v.slot]:StarBattle.itemHint(k);
           return tile(k,v.name,tip+(d.ranks[k]?' +'+d.ranks[k]:''),'gear:'+i+':'+k,k===id,false);
         }),'gear-grid');
-        const effect=['普攻伤害 +7%','生命上限 +1','冷却缩短 5%'][it.slot];
-        const cd=it.cd&&it.slot===2?' 当前冷却 '+(it.cd*(kit[1]==='feather'?.85:1)*(1-rank*.05)*(d.decor.includes('fountain')?.92:1)).toFixed(1)+' 秒。':'';
+        const acc={scarf:'生命上限 +1',feather:'技能冷却 −3%，跑速 +3%',pendant:'普攻 +5%',twin:'连线增伤 +4%',compass:'冲刺增伤 +8%'};
+        const effect=['普攻伤害 +7%，+4 蓄力或冲刺派生再 +15%',acc[id],'冷却缩短 5%，+4 施法回 8 同心，伤害与治疗 +15%'][it.slot];
+        const cd=it.cd&&it.slot===2?' 当前冷却 '+(it.cd*(kit[1]==='feather'?.85*(1-.03*(d.ranks.feather||0)):1)*(1-rank*.05)*(d.decor.includes('fountain')?.92:1)).toFixed(1)+' 秒。':'';
         const moves=it.moves?.map((s,n)=>line('<b>'+['点按','蓄力 '+it.hold+' 秒','冲刺后攻击'][n]+'</b> '+s,'move')).join('');
         const info=`<div class="item-panel">${icon(id)}<h3>${it.name}${rank?' +'+rank:''}</h3>${moves||line(it.text+cd)}${line(lock?'通过'+StarBattle.itemHint(id)+'解锁。':'每次强化 · '+effect+'，全队共享。','light')}</div>`;
-        const buttons=lock?row(rest):row(btn('equip:'+i+':'+id,equipped?'已装备':'装备','primary',equipped),btn('up:'+i+':'+id,rank===3?'已满级':'强化 '+money(price),'',rank===3));
+        const buttons=lock?row(rest):row(btn('equip:'+i+':'+id,equipped?'已装备':'装备','primary',equipped),btn('up:'+i+':'+id,rank===4?'已满级':(rank===3?'突破 ':'强化 ')+money(price.gold)+(price.cores?icon('core')+price.cores:''),'',rank===4));
         const preview=it.slot===2&&!equipped;
         const combo=StarBattle.comboFor(preview?d.gear.map((kit,j)=>i===j?[kit[0],kit[1],id]:kit):d.gear);
-        return out('装备与技能',head+'<div class="gear-main">'+select+'<div>'+info+buttons+'</div></div>'+hint(icon('bond')+(preview?'合体技预览':'当前合体技')+' · '+combo.name+'　'+combo.text)+line('每人各选一件主手、饰品和技能。两人的主动技能决定拥抱效果。','light'),'bag',true);
+        return out('装备与技能',head+'<div class="gear-main">'+select+'<div>'+info+buttons+'</div></div>'+hint(icon('bond')+(preview?'合体技预览':'当前合体技')+' · '+combo.name+'　'+combo.text)+line('每人各选一件主手、饰品、技能和符文。两人的主动技能决定拥抱效果。','light'),'bag',true);
       }
       case 'pets':{
         const id=params[0]||d.pet,v=pets[id],locked=save.done<v.unlock,lv=save.petLevel(id);
@@ -8291,16 +8645,16 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       }
       case 'quests':return StarBadges.build(save,game,menu,params);
       case 'profile':return out('队伍成长',`<h3>媛媛 & dandan　Lv.${level}</h3>`+row('经验',meter(goal?progress:1,goal),goal?progress+' / '+goal:'已满级')+
-        hint('普攻伤害 +'+3*(level-1)+'%　生命 +'+Math.floor(level/3)+'　初始同心 +'+save.cozy*5)+
-        line('通关获取经验和金币。每升一级普攻伤害增加 3%，每三级增加 1 点生命。队伍最高 12 级。')+
+        hint('普攻伤害 +'+2.5*(level-1)+'%　生命 +'+Math.floor(level/4)+'　初始同心 +'+save.cozy*5)+
+        line('通关获取经验和金币。每升一级普攻伤害增加 2.5%，每四级增加 1 点生命。队伍最高 15 级。')+
         line('普通关卡已过 '+save.done+' / 12　星蚀关卡已过 '+d.eclipse.filter(Boolean).length+' / 12')+
         (d.bottles.length?'<h3>漂流瓶里的短笺</h3>'+d.bottles.map(i=>hint(StarMap2.notes[i])).join(''):'')+
         line(save.done>=5?items.bond.text:'通过第 5 关能强化同心拥抱。')+row(game?rest:btn('transfer','存档搬家'),btn('quests','冒险委托','primary')),'spark');
-      case 'help':return out('冒险指南',hint('跳上发光的浮台拿金星，每关三幕，完成目标后一起进入右侧星门。守灯时拦住来敌，星环要跳起冲刺穿过。首领战要躲开红色预警，打满金色破防条，敌人会眩晕 2.2 秒，受到 1.6 倍伤害。')+
+      case 'help':return out('冒险指南',hint('跳上发光的浮台拿金星，每关三幕，完成目标后一起进入右侧星门。守灯时拦住来敌，星环要跳起冲刺穿过。首领战要躲开红色预警，打满金色破防条，首领眩晕时间逐次缩短，受到 1.6 倍伤害。')+
         line('媛媛用 A / D 移动，W 跳，E 攻击，S 技能，Q 或左 Shift 冲刺。dandan 用 ← / → 移动，↑ 跳，/ 或小键盘 1 攻击，↓ 技能，右 Shift 或小键盘 0 冲刺。')+
         line('点按连击，按住等光环收拢再松手。冲刺时或结束后 0.18 秒内按攻击可出特殊招式。脚下青条表示冲刺冷却，空中默认可冲一次。触屏按「攻」「冲」，底部图标施放技能。')+
-        line('单人也能用方向键和 J / K / L 攻击、施法、冲刺。dandan 自动战斗，按 ↓ 可提前叫他施法。搭档倒下后，靠近停留 '+(d.decor.includes('swing')?'0.8':'1.2')+' 秒就能救起。两人都倒下或守护的灯火熄灭，战斗失败。')+
-        line('命中和拾星积攒同心能量。满格时靠拢按空格或点拥抱，可回血、清除飞弹、获得护盾并反击。')+
+        line('单人也能用方向键和 J / K / L 攻击、施法、冲刺。dandan 自动战斗，按 ↓ 可提前叫他施法。搭档倒下后，靠近停留 '+(d.decor.includes('swing')?'0.8':'1.2')+' 秒首次救起，之后每次多 0.5 秒，上限 3 秒。星蚀限复活 3 次。两人都倒下或守护的灯火熄灭，战斗失败。')+
+        line('命中和拾星积攒同心能量。拥抱消耗从 100 逐次增加 25，最高 180。满格时靠拢按空格或点拥抱，可回血、清除飞弹、获得护盾并反击。')+
         line('两人的主动技能决定合体技。预警结束前 0.25 秒脱险或擦过光弹，同心额外 +6。')+
         line('通关、无人倒下、目标时间内过关各得一星。小院可看信、换装、摸宠、做便当。普通通关后可挑战星夜试炼和无尽星夜。')+
         line('标准手柄用左摇杆或十字键移动，A 跳跃，X 攻击，B 冲刺，Y 技能，RB 拥抱，单人 LB 唤搭档，Start 暂停。双人只接一只手柄时，手柄控制 dandan。')+
@@ -8315,13 +8669,15 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         if(game.endless)return NightView.result(game);
         if(game.trial)return StarExtras.trialResult(game);
         const report=StarExtras.report(game);
-        if(game.result==='loss')return out('再试一次',hint(game.level.tip)+report+line((game.lamp&&!game.lamp.hp?'灯火熄灭了。':'队伍倒下了。')+'可以回去强化装备、喂养宠物，再来挑战。')+
+        if(game.result==='loss')return out('再试一次',hint(game.level.tip)+(game.consolation?line('探索保底：星愿币 +'+game.consolation.gold+' · 经验 +'+game.consolation.xp):'')+report+line((game.lamp&&!game.lamp.hp?'灯火熄灭了。':'队伍倒下了。')+'可以回去强化装备、喂养宠物，再来挑战。')+
           row(btn('map','返回地图'),btn('reset','重新挑战','primary')),'cross');
         const p=game.prize,last=game.index===11,volume=last||game.index===5;
         const gifts=Object.keys(items).filter(k=>(game.hard?items[k].eclipse:!items[k].eclipse&&items[k].unlock)===game.index+1);
         let bonus=p.first?gifts.map(k=>icon(k)+'解锁 '+items[k].name).join('　'):'';
         if(p.first&&!game.hard)bonus+=game.index===1?'　糯米加入':game.index===3?'　冰糖加入':last?'　晨光星蚀与双卷试炼开启':game.index===5?'　开启群岛、星蚀、试炼和无尽':game.index===7?'　浪花加入':game.index===6?'　新作物 · 星海莓':game.index===8?'　新作物 · 晨光瓜':'';
         return out(last?'云海晨钟 · 下一个 500 天':volume?game.hard?'长夜破晓':'心愿归来':game.level.title+' · 胜利',starRow(game.starsWon)+
+          row('评价 '+game.grade+' ×'+p.rate,'契约热度 '+p.heat,icon('core')+'+'+p.cores)+
+          (p.boxes.length?line('首次达成 '+p.boxes.join('★、')+'★'+(!game.hard&&p.boxes.includes(2)?game.index>=6?' · 星海莓 +1':' · 番茄 +1':'')+'　'+p.unlocks.join('、')):'')+
           row('用时 '+game.time.toFixed(1)+' / '+game.level.par+' 秒','倒下 '+game.downs+' 次')+
           (volume&&p.first?'<canvas class="sunrise" width="360" height="96" aria-label="两人相拥放飞心愿灯"></canvas>':'')+
           hint(game.level.story)+report+row(money('+'+p.gold),'经验 +'+p.xp,p.levelUp?'升到 Lv.'+level:'')+
@@ -8416,12 +8772,16 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
 (() => {
   const {icon,btn,people,pad}=StarMenus;
   const {stages,names}=StarBattle;
-  const suits=['初次见面','心跳假日','夜跑搭档','海风球场','山间露营','晴空汽水','橘猫耳朵','初雪围巾','心形手势','小院午后','星河舞会','桃花约定'];
-  const requirements=['','','普通第 6 关','普通第 1 关','普通累计 9 星','普通第 5 关','任一宠物 Lv.3','普通第 2 关','星蚀累计 3 星','','普通第 3 关','普通第 4 关'];
+  const suits=['初次见面','心跳假日','夜跑搭档','海风球场','山间露营','晴空汽水','橘猫耳朵','初雪围巾','心形手势','小院午后','星河舞会','桃花约定','汐湾水手','晨钟礼服','深海星纱','炽凤羽衣','星蚀誓约','破晓星冠'];
+  const requirements=['','','普通第 6 关','普通第 1 关','普通累计 9 星','普通第 5 关','任一宠物 Lv.3','普通第 2 关','星蚀累计 3 星','','普通第 3 关','普通第 4 关','普通第 8 关','普通第 12 关','星蚀第 7 关','星蚀第 12 关','领取热度 8 奖励','领取热度 12 奖励或荣耀兑换'];
   const total=records=>records.reduce((sum,r)=>sum+(r?.stars||0),0);
   function unlocked(save,id){
     if(id===null)return true;
     if(!Number.isInteger(id)||id<0||id>=suits.length)return false;
+    if(id>=12){
+      const d=save.d;
+      return !![d.normal[7],d.normal[11],d.eclipse[6],d.eclipse[11],d.heatClaimed.includes(8),d.heatClaimed.includes(12)||d.trialShop.includes('crown')][id-12];
+    }
     if(id===4)return total(save.d.normal)>=9;
     if(id===6)return Object.keys(StarSave.pets).some(p=>save.petLevel(p)>=3);
     if(id===8)return total(save.d.eclipse)>=3;
@@ -8450,7 +8810,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     const count=suits.filter((_,i)=>unlocked(save,i)).length;
     const action=btn('wear:'+who+':auto','随场景','',auto)+btn('wear:'+who+':'+selected,locked?'未解锁':preview&&equal?'已穿上':'穿上','primary',locked||!preview||equal);
     return {title:'双人衣橱',ico:'bag',wide:true,body:
-      '<div class="wb-tabs">'+tabs+'<small>已收集 '+count+' / 12</small></div>'+
+      '<div class="wb-tabs">'+tabs+'<small>已收集 '+count+' / 18</small></div>'+
       '<div class="wb-closet"><div class="wb-mirror"><div class="wb-scene"><canvas width="154" height="88" data-try="'+worn.map(v=>v??'-').join(',')+'"></canvas>'+
       '<div class="wb-names">'+names+'</div></div><h3>'+title+'</h3><small>'+label+'</small><div class="row">'+action+'</div></div>'+
       '<div class="wb-grid">'+grid+'</div></div>'};
@@ -8522,7 +8882,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   const unseen=(save,page)=>page.open&&!save.d.readMail.includes(page.id);
   function hasNews(save){
     const {journal,mail}=contents(save);
-    return journal.some(page=>unseen(save,page))||mail.some(page=>unseen(save,page));
+    return Object.keys(names).some(id=>save.mastery(id).ready)||journal.some(page=>unseen(save,page))||mail.some(page=>unseen(save,page));
   }
   function pick(save,sections,[group,id]){
     const next=pages=>pages.find(p=>unseen(save,p));
@@ -8534,9 +8894,9 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   function book(save,args){
     const sections=contents(save);
     const {group,pages,page}=pick(save,sections,args);
-    const red=p=>group!=='monsters'&&unseen(save,p);
+    const red=p=>group==='monsters'?save.mastery(p.id).ready:unseen(save,p);
     const tabs=Object.entries({journal:'旅行日记',mail:'远方来信',monsters:'魔物图鉴'}).map(([key,title])=>{
-      const news=key!=='monsters'&&sections[key].some(p=>unseen(save,p));
+      const news=sections[key].some(p=>key==='monsters'?save.mastery(p.id).ready:unseen(save,p));
       return btn('book:'+key,title,(key===group?'on ':'')+(news?'wb-news':''));
     }).join('');
     const index=pages.map(p=>btn('book:'+group+':'+p.id,'<em>'+(p.open?p.tag:icon('lock'))+'</em>'+(p.short||p.title),
@@ -8546,8 +8906,11 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     if(!page.open){
       article='<div class="wb-locked">'+icon('letter')+'<h3>'+(page.short||page.title)+'</h3><p>'+page.need+'</p></div>';
     }else if(group==='monsters'){
+      const m=save.mastery(page.id);
+      const reward=[m.gold?'星愿币 +'+m.gold:'',m.cores?'晶核 +'+m.cores:'',m.seals?'徽印 +'+m.seals:'',m.lv===1?'破防 +12%':''].filter(Boolean).join(' · ');
       article=hero+'<h3>'+page.title+'　<small>击败 '+page.kills+' 次</small></h3><p>'+page.bio+'</p><p class="wb-move">'+page.move+'</p>'+
-        '<small>从本版起记录击败次数</small>';
+        '<p>熟练度 Lv.'+m.lv+(m.lv>=2?' · 破防 +12%':'')+(m.target?' · '+m.target+' 次奖励 '+reward:' · 已满级')+'</p>'+
+        (m.target?btn('mastery:'+page.id,'领取熟练奖励','primary',!m.ready):'');
     }else{
       const next=page.id==='d5'?btn('book:journal:wish',icon('letter')+'拼好两半心愿信','primary'):'';
       article=hero+'<h3>'+page.title+'</h3><p>'+page.text+'</p>'+(page.from?'<div class="wb-sign">—— '+page.from+'</div>':next);
@@ -8600,6 +8963,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   }
   function command(code,{save,show,toast,refresh}){
     const [cmd,arg,choice]=code.split(':');
+    if(cmd==='mastery'){const note=save.claimMastery(arg);if(note)toast(note);refresh();show('book:monsters:'+arg,true);return true}
     if(cmd==='wardrobe'){show(code,choice!==undefined);return true}
     if(cmd==='wear'){
       const id=choice==='auto'?null:Number(choice);
@@ -8628,7 +8992,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   const {icon,btn,row,people}=StarMenus,{meals}=StarSave;
   const {bosses,gifts,keyFor,mode}=StarTrial;
   const info=s=>'<p class="hint">'+s+'</p>';
-  const summary=d=>'普通 '+d.normal.length+'/12　星蚀 '+d.eclipse.filter(Boolean).length+'/12　'+icon('coin')+d.gold;
+  const summary=d=>'普通 '+d.normal.filter(Boolean).length+'/12　星蚀 '+d.eclipse.filter(Boolean).length+'/12　'+icon('coin')+d.gold;
   function kitchen(save){
     const d=save.d;
     const bag=row(...Object.entries(d.bag).map(([id,n])=>icon(id)+StarSave.crops[id].name+' ×'+n));
@@ -8656,7 +9020,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     return {title:'星夜试炼',ico:'crown',body:
       row(...['classic','dawn','both'].map((id,i)=>btn('trial:'+id,['星愿三首领','晨光三首领','双卷六首领'][i],id===set?'on':'')))+
       '<div class="boss-line">'+bosses.map(i=>'<div><canvas width="122" height="100" data-chief="'+i+'"></canvas>'+StarBattle.stages[i].title+'</div>').join('')+'</div>'+
-      row(mode(d),best?'最快 '+secs(best):'暂无纪录')+
+      row(mode(d),best?'最快 '+secs(best):'暂无纪录',StarTrial.tiers[d.trialTiers[keyFor(d)+(set==='classic'?'':set)]||0])+
+      row('试炼徽印 '+icon('seal')+d.seals,btn('glory','荣耀兑换','',save.done<6))+
       info('跳过殿前幕，依次击败首领。每场保留剩余生命，选一项祝福再出发。仅累计战斗用时，重来从第一场开始。')+
       '<p class="light">试炼不消耗便当，不影响主线成绩。单人和双人分别计时。</p>'+
       row(btn('close','返回'),btn(set==='classic'?'challenge':'challenge:'+set,locked?'普通第 '+(set==='classic'?6:12)+' 关后开启':'开始连战','primary',locked))};
@@ -8667,6 +9032,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     const again=row(btn('map','返回地图'),btn('reset','重新连战','primary'));
     if(lost)return {title:'试炼止步 · '+g.level.title,ico:'cross',body:head+info(g.level.tip)+report(g)+again};
     if(t.complete)return {title:'星夜试炼 · 完成',ico:'crown',body:head+
+      row('段位 · '+StarTrial.tiers[g.trialTier],icon('seal')+'徽印 +'+g.sealsEarned,g.wardUnlocked?'获得晨曦庇佑':'')+
       info(t.times.map((n,i)=>StarBattle.stages[bosses[i]].title+' '+secs(n)).join('　')+'\n全程受击 '+t.hits+' 次　倒下 '+t.downs+' 次')+
       '<h3>最后一战 · '+g.level.title+'</h3>'+report(g)+again};
     const choices=Object.entries(gifts).map(([id,v])=>btn('bless:'+id,icon(v.icon)+'<strong>'+v.name+'</strong><small>'+v.text+'</small>','tile')).join('');
@@ -8760,12 +9126,13 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     return {title:'无尽星夜',ico:'spark',body:banner+
       row(mode(d),record?'最佳 '+record.waves+' 波 · '+(record.ms/1000).toFixed(1)+' 秒':'尚未出发')+
       hint('一起乘船追赶落下的星星。每两波选一份祝福，每六波迎战一位首领。生命与同心会带到下一段，战败时航程结束。')+
-      light('不消耗便当。每段完成即发金币，刷新只保留纪录和已结算奖励。')+
+      light('不消耗便当。每段完成即发金币与星尘，刷新只保留纪录和已结算奖励。')+
+      row('夜航星尘 '+icon('dust')+d.dust,btn('workshop','星图工坊','',locked))+
       row(record?btn('sail:best','再走 #'+record.seed):btn('close','返回'),btn('sail',locked?'普通第 6 关后开启':'随机启航','primary',locked))};
   }
   function summary(g){
     const r=g.endless;
-    return row('星图 #'+r.seed,'通过 '+r.cleared+' 波',icon('coin')+'+'+r.coins,(g.newRecord?'★ 新纪录':''));
+    return row('星图 #'+r.seed,'通过 '+r.cleared+' 波',icon('coin')+'+'+r.coins,icon('dust')+'+'+g.dustEarned,g.coresEarned?icon('core')+'+'+g.coresEarned:'',(g.newRecord?'★ 新纪录':''));
   }
   function pause(g,sound){
     const r=g.endless;
@@ -8787,8 +9154,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     });
     return {title:'星海补给',ico:'spark',wide:true,body:summary(g)+
       StarExtras.report(g)+'<h3>下一段 · '+preview+'</h3>'+
-      light(g.team.map(h=>people[h.id]+' '+h.hp+'/'+h.max).join('　')+'　同心 '+Math.floor(g.charge)+'%　选择一项继续')+
-      '<div class="cards night-choice">'+choices.join('')+'</div>'+collection(r)+row(btn('map','结束航程'))};
+      light(g.team.map(h=>people[h.id]+' '+h.hp+'/'+h.max).join('　')+'　同心 '+Math.floor(g.charge/g.chargeNeed*100)+'%　选择一项继续')+
+      '<div class="cards night-choice">'+choices.join('')+'</div>'+collection(r)+row(r.refreshes<r.upgrades?.reroll&&!g.isMirror?btn('reroll','刷新祝福 · 余 '+(r.upgrades.reroll-r.refreshes)):'',btn('map','结束航程'))};
   }
   function paint(c,d,t){
     const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)};
@@ -9649,6 +10016,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     return {
       kit,
       ranks,
+      rune: d.runeEquip[role],
+      bestiaryMastery: save.options().bestiaryMastery,
       outfit: d.outfits[role] ?? null,
       autoAttack: !!d.autoAttack,
       level: save.rank.level,
@@ -9675,6 +10044,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       profile: myProfile(),
     };
     if (isHost()) {
+      payload.contracts = ui.save.options().contracts;
       payload.hostRole = state.hostRole;
       payload.selectedStage = state.selectedStage;
       payload.selectedHard = state.selectedHard;
@@ -10082,6 +10452,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       case 'hello': {
         state.peerProfile = data.profile || null;
         if (isGuest()) {
+          state.contracts = Array.isArray(data.contracts) ? data.contracts.filter(id => Object.hasOwn(StarBattle.contracts,id)) : [];
           if (typeof data.hostRole === 'number') state.hostRole = data.hostRole;
           if (typeof data.selectedStage === 'number') state.selectedStage = data.selectedStage;
           if (typeof data.selectedHard === 'boolean') state.selectedHard = data.selectedHard;
@@ -10206,10 +10577,14 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     gear[gr] = guestP.kit.slice();
     outfits[hr] = hostP.outfit;
     outfits[gr] = guestP.outfit;
+    const profiles = hr ? [guestP, hostP] : [hostP, guestP];
     autoByHero[hr] = !!hostP.autoAttack;
     autoByHero[gr] = !!guestP.autoAttack;
     return {
       ...baseOpts,
+      heroProfiles: profiles.map(p => ({level:p.level,ranks:p.ranks})),
+      runes: profiles.map(p => Object.hasOwn(StarBattle.runes,p.rune) ? p.rune : null),
+      bestiaryMastery: hostP.bestiaryMastery,
       solo: false,
       gear,
       outfits,
@@ -10227,24 +10602,16 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     if (!gp || !game.team?.[gr]) return;
     const h = game.team[gr];
     const kit = h.kit;
-    const hpBase = kit[1] === 'scarf' ? 9 : kit[1] === 'pendant' ? 6 : 7;
-    const hpRank = gp.ranks?.[kit[1]] || 0;
-    const wRank = gp.ranks?.[kit[0]] || 0;
-    const sRank = gp.ranks?.[kit[2]] || 0;
-    const lv = Math.max(1, gp.level || 1);
-    const mealSoup = Number(game.meal === 'soup');
-    const extraEmber = 2 * (game.talents?.ember || 0);
-    const maxHp = hpBase + Math.floor(lv / 3) + hpRank + mealSoup + extraEmber;
-    const hpRatio = h.max ? h.hp / h.max : 1;
-    h.max = maxHp;
-    h.hp = Math.min(maxHp, Math.max(1, Math.round(maxHp * hpRatio)));
-    const blessings = game.trial?.blessings || [];
-    const might = blessings.filter(id => id === 'might').length;
-    const haste = blessings.filter(id => id === 'haste').length;
-    const boost = (game.meal === 'pie' ? 1.12 : 1) * (1 + 0.18 * might) * (1 + 0.16 * (game.talents?.fire || 0));
-    h.power = (1 + (lv - 1) * 0.03 + wRank * 0.07) * boost;
-    const baseCd = items[kit[2]].cd * (kit[1] === 'feather' ? 0.85 : 1);
-    h.cooldown = baseCd * (1 - sRank * 0.05) * game.cdRate * (0.8 ** haste) * (0.82 ** (game.talents?.wing || 0));
+    // 与本地共用配装公式，保留上一航段的剩余生命和祝福。
+    const gifts=game.trial?.blessings||[], r=game.talents||{};
+    const stats=StarBattle.heroStats(kit,{
+      level:gp.level,ranks:gp.ranks,meal:game.meal,rune:h.rune,
+      boost:(game.meal==='pie'?1.12:1)*(1+.18*gifts.filter(k=>k==='might').length)*(1+.16*(r.fire||0)),
+      cdRate:(game.teamCdRate||game.cdRate)*.8**gifts.filter(k=>k==='haste').length*.82**(r.wing||0)
+    });
+    stats.max+=2*(r.ember||0)+(game.endless?.upgrades.vitality||0);
+    stats.hp=Math.min(stats.max,h.hp);
+    Object.assign(h,stats);
   }
 
   function buildBattleContext(game) {
@@ -10253,6 +10620,9 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       index: game.index,
       hard: !!game.hard,
       hostRole: state.hostRole,
+      battleId: game.lanId,
+      contracts: game.contracts, runes: game.runes, par: game.level.par,
+      chargeNeed: game.chargeNeed, revivesLeft: Number.isFinite(game.revivesLeft)?game.revivesLeft:null,
       gear: game.team.map(h => h.kit.slice()),
       outfits: game.outfits.slice(),
       meal: game.meal || null,
@@ -10284,6 +10654,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
 
   function onHostBattlePrepared(game) {
     if (!isHost()) return;
+    game.lanId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
     applyPeerHeroStats(game);
     snapAcc = 0;
     snapSeq = 0;
@@ -10382,7 +10753,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       started: !!g.started,
       result: g.result || '',
       freeze: R(g.freeze),
-      charge: R(g.charge),
+      charge: g.charge, chargeNeed: g.chargeNeed, revivesLeft: Number.isFinite(g.revivesLeft)?g.revivesLeft:null,
+      currentRescueTime: g.currentRescueTime,
       hug: R(g.hug),
       gate: !!g.gate,
       fog: !!g.fog,
@@ -10414,7 +10786,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         type: r.type,
         a: { x: R(r.a.x), y: R(r.a.y) },
         b: { x: R(r.b.x), y: R(r.b.y) },
-        age: R(r.age), life: R(r.life), width: r.width,
+        age: R(r.age), life: R(r.life), width: r.width, damage:r.damage,
         travel: !!r.travel,
         head: r.head ? { x: R(r.head.x), y: R(r.head.y) } : null,
         mover: !!r.mover,
@@ -10423,7 +10795,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       team: g.team.map(h => ({
         id: h.id, x: R(h.x), y: R(h.y), vx: R(h.vx), vy: R(h.vy),
         dir: h.dir, ground: !!h.ground, hp: h.hp, max: h.max,
-        kit: h.kit.slice(), cd: R(h.cd), dash: R(h.dash), dashCD: R(h.dashCD),
+        wardHit: h.wardHit, rune: h.rune, kit: h.kit.slice(), cd: R(h.cd), dash: R(h.dash), dashCD: R(h.dashCD),
         dashDir: h.dashDir, airDash: !!h.airDash, follow: R(h.follow),
         wind: R(h.wind), spin: R(h.spin), string: R(h.string), taut: h.taut || 0,
         anchor: h.anchor ? { x: R(h.anchor.x), y: R(h.anchor.y) } : null,
@@ -10508,7 +10880,10 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       teamHp: game.team.map(h => h.hp),
       teamMax: game.team.map(h => h.max),
       charge: game.charge,
-      lampHp: game.lamp ? game.lamp.hp : 10,
+      lampHp: game.lamp ? game.lamp.hp : 12, battleId: game.lanId,
+      grade:game.grade||null, heat:game.heat, coresEarned:game.coresEarned||0,
+      dustEarned:game.dustEarned||0, sealsEarned:game.sealsEarned||0, trialTier:game.trialTier||0,
+      consolation:game.consolation||null, lossRatio:game.lossRatio, boss:game.level.boss||null,
       trial: game.trial ? {
         set: game.trial.set,
         bosses: game.trial.bosses.slice(),
@@ -10546,11 +10921,12 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       ? { ...base, boss: null, tip: StarNight.weather[ctx.nightMeta.climate][1] }
       : base;
     const m = {
-      isMirror: true,
+      isMirror: true, lanId:ctx.battleId, contracts:ctx.contracts||[], runes:ctx.runes||[],
+      chargeNeed:ctx.chargeNeed||100, revivesLeft:ctx.revivesLeft??Infinity, currentRescueTime:ctx.rescueTime,
       index: ctx.index,
       hard: ctx.hard,
       solo: false,
-      level,
+      level:{...level,par:ctx.par||level.par},
       act: 0,
       scene: { name: level.acts?.[0]?.name || level.title, traits: level.acts?.[0]?.traits || [] },
       elapsed: 0,
@@ -10618,12 +10994,25 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   }
 
   function onGuestStart(ctx) {
+    // Carry this guest's own awards across segments, including a mid-segment reconnect.
+    let coins = 0;
+    if (ctx.nightMeta?.segment > 0) {
+      let previous = mirror?.endless;
+      if (!previous) {
+        try { previous = JSON.parse(sessionStorage.getItem('starwish.lan.paid'))?.result?.endless; } catch {}
+      }
+      if (previous?.seed === ctx.nightMeta.seed &&
+          (previous.segment + 1 === ctx.nightMeta.segment || mirror?.lanId === ctx.battleId)) {
+        coins = previous.coins;
+      }
+    }
     mirrorCtx = ctx;
     state.hostRole = ctx.hostRole;
     state.waitingPeer = false;
     prevSnap = currSnap = null;
     lastSnapSeq = 0;
     mirror = createMirror(ctx);
+    if (mirror.endless) mirror.endless.coins = coins;
     ui.enterGuestBattle(mirror, ctx);
     sendGuestInput(true);
     updateHeaderBadge();
@@ -10655,6 +11044,9 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     mirror.result = snap.result;
     mirror.freeze = snap.freeze;
     mirror.charge = snap.charge;
+    mirror.chargeNeed = snap.chargeNeed||100;
+    mirror.revivesLeft = snap.revivesLeft??Infinity;
+    mirror.currentRescueTime = snap.currentRescueTime||mirror.rescueTime;
     mirror.hug = snap.hug;
     mirror.gate = snap.gate;
     mirror.fog = snap.fog;
@@ -10726,8 +11118,15 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   }
 
   function onGuestResult(payload) {
-    if (!mirror || mirror._guestResultApplied) return;
+    if (!mirror || mirror._guestResultApplied || payload.battleId!==mirror.lanId) return;
+    // Replaying a final snapshot after reconnect must never pay twice.
+    let replay=null;
+    try {
+      const last=JSON.parse(sessionStorage.getItem('starwish.lan.paid'));
+      if(payload.battleId && last?.id===payload.battleId) replay=last.result;
+    } catch {}
     mirror._guestResultApplied = true;
+    mirror.grade=payload.grade;mirror.heat=payload.heat||0;mirror.lossRatio=payload.lossRatio;
     mirror.result = payload.result;
     mirror.time = payload.time;
     mirror.downs = payload.downs;
@@ -10746,13 +11145,17 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
 
     // Independent local save for guest
     const save = ui.save;
-    const savedHard = save.d.hard;
+    if(replay){
+      Object.assign(mirror,replay);ui.onGuestBattleFinished(mirror);return;
+    }
+    const savedHard = save.d.hard, savedSelection=save.d.selected;
     try {
       if (payload.mode === 'stage') {
         save.d.hard = !!payload.hard;
         if (payload.result === 'win') {
           mirror.prize = save.reward(mirror);
         } else {
+          save.consolation(mirror);
           save.recordKills(mirror);
           save.write();
         }
@@ -10766,7 +11169,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
           best = t.total;
           save.d.trialBest[key] = t.total;
         }
-        mirror.trial = { ...t, best, record, options: { hard: payload.hard, solo: false } };
+        mirror.trial = { ...t, key, best, record, options: { hard: payload.hard, solo: false } };
+        if(t.complete && payload.result==='win')StarTrial.award(save,mirror,mirror.trial);
         save.recordKills(mirror);
         save.write();
       } else if (payload.mode === 'night' && payload.night) {
@@ -10776,18 +11180,24 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         const old = save.d.nightBest[key];
         const newRecord = n.cleared > 0 && (!old || old.waves < n.cleared || (old.waves === n.cleared && old.ms > ms));
         if (newRecord) save.d.nightBest[key] = { waves: n.cleared, ms, seed: n.seed };
-        if (payload.result === 'win' && n.gold) save.d.gold += n.gold;
         mirror.newRecord = newRecord;
-        mirror.gold = n.gold;
-        mirror.endless = { ...n };
+        mirror.level.boss=payload.boss;
+        mirror.endless = { ...n, coins: mirror.endless.coins };
+        StarNight.award(save,mirror,mirror.endless,payload.result==='win');
         save.recordKills(mirror);
         save.write();
       }
     } finally {
       save.d.hard = savedHard;
+      if(savedHard!==!!payload.hard||!save.unlocked(save.d.selected))save.d.selected=savedSelection;
       save.write();
     }
 
+    try {
+      const result={};
+      for(const k of ['trial','endless','prize','consolation','gold','coresEarned','dustEarned','sealsEarned','trialTier','wardUnlocked','newRecord'])result[k]=mirror[k];
+      sessionStorage.setItem('starwish.lan.paid',JSON.stringify({id:payload.battleId,result}));
+    } catch {}
     ui.playMirrorEffect(payload.result, null, null, null);
     ui.onGuestBattleFinished(mirror);
   }
@@ -11050,12 +11460,13 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
 
     // 4. Bond energy & pulse (diff-only)
     if (bondBtn) {
-      const ready = game.charge >= 100;
+      const ready = game.charge >= game.chargeNeed;
+      const exhausted = game.revivesLeft===0 && game.living.length<2;
       if (handsPrev.bReady !== ready) {
         handsPrev.bReady = ready;
         bondBtn.classList.toggle('ready', ready);
       }
-      const txt = ready ? (game.near ? '拥抱!' : '靠近') : Math.floor(game.charge) + '%';
+      const txt = exhausted && !['phoenix','eclipse'].includes(game.barrier) ? '耗尽' : ready ? (game.near||exhausted ? '拥抱!' : '靠近') : Math.floor(game.charge/game.chargeNeed*100) + '%';
       if (bondSmall && handsPrev.bText !== txt) {
         handsPrev.bText = txt;
         bondSmall.textContent = txt;
@@ -11069,7 +11480,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     const [w, c, s] = profile.kit || ['wand', 'scarf', 'meteor'];
     const suitName = profile.outfit != null ? '自定义穿搭' : '随场景穿搭';
     return (items[w]?.name || w) + ' · ' + (items[c]?.name || c) + ' · ' + (items[s]?.name || s) +
-      ' ｜ Lv.' + (profile.level || 1) + ' · ' + suitName + (profile.autoAttack ? ' · 自动普攻' : '');
+      ' ｜ Lv.' + (profile.level || 1) + ' · ' + suitName + ' · ' + (StarBattle.runes[profile.rune]?.[0]||'无符文') + (profile.autoAttack ? ' · 自动普攻' : '');
   }
 
   function buildDialog(save) {
@@ -11122,6 +11533,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     }
 
     // 4. Active Room (QR Invite + Lobby)
+    const pactIds=isHost()?save.options().contracts:state.contracts||[];
+    const pactInfo='契约 '+pactIds.length*2+' · '+(pactIds.map(id=>StarBattle.contracts[id][0]).join('、')||'未启用')+' · 图鉴克制以房主为准';
     const mine = myProfile();
     const peer = state.peerProfile;
     const hr = state.hostRole;
@@ -11188,9 +11601,9 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         btn('lan:tab:night', '无尽星夜', state.lobbyTab === 'night' ? 'on' : '')
       );
       if (state.lobbyTab === 'stage') {
-        const hardOpen = save.done >= (state.selectedStage >= 6 ? 12 : 6);
+        const hardOpen = save.hardOpen(state.selectedStage);
         const grid = stages.map((st, idx) => {
-          const unlocked = idx === 0 || (state.selectedHard ? (save.done >= (idx >= 6 ? 12 : 6) && (idx === 6 || !!save.d.eclipse[idx - 1])) : !!save.d.normal[idx - 1]);
+          const unlocked = save.unlocked(idx, state.selectedHard);
           return btn('lan:stage:' + idx, pad(idx) + (st.boss ? '👑' : ''), state.selectedStage === idx ? 'on' : '', !unlocked);
         }).join('');
         const st = stages[state.selectedStage];
@@ -11199,6 +11612,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
           '<div class="lan-stage-grid">' + grid + '</div>' +
           '<div class="lan-stage-meta"><span>' + pad(state.selectedStage) + ' · ' + st.title + (state.selectedHard ? '（星蚀）' : '（普通）') + '</span>' +
           btn('lan:toggleHard', (state.selectedHard ? '星蚀' : '普通') + ' ⇄', '', !hardOpen) + '</div>' +
+          row(btn('pact','星辉契约','',save.done<6),pactInfo)+
           row(btn('lan:goStage', icon('cross') + (state.peerOnline ? '双机出发！' : '等待搭档加入…'), 'primary', !state.peerOnline)) +
           '</div>';
       } else if (state.lobbyTab === 'trial') {
@@ -11223,7 +11637,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     } else {
       const st = stages[state.selectedStage] || stages[0];
       const modeText = state.lobbyTab === 'trial' ? '首领试炼' : state.lobbyTab === 'night' ? '无尽星夜' : pad(state.selectedStage) + ' ' + st.title + (state.selectedHard ? '（星蚀）' : '（普通）');
-      modePicker = '<p class="hint">房主正在选择：<b>' + modeText + '</b>。你可以先点击上方「我的装备 / 我的衣橱」自由搭配，等待房主开战！</p>';
+      modePicker = (state.lobbyTab==='stage'?row(pactInfo):'')+'<p class="hint">房主正在选择：<b>' + modeText + '</b>。你可以先点击上方「我的装备 / 我的衣橱」自由搭配，等待房主开战！</p>';
     }
 
     return {
@@ -11347,14 +11761,17 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       }
       case 'stage': {
         state.selectedStage = Number(arg) || 0;
-        if (state.selectedHard && ui.save.done < (state.selectedStage >= 6 ? 12 : 6)) state.selectedHard = false;
+        if (state.selectedHard && !ui.save.hardOpen(state.selectedStage)) state.selectedHard = false;
         syncLobbyMeta();
         ui.show('lan', true);
         return true;
       }
       case 'toggleHard': {
-        if (ui.save.done < (state.selectedStage >= 6 ? 12 : 6)) return true;
+        if (!ui.save.hardOpen(state.selectedStage)) return true;
         state.selectedHard = !state.selectedHard;
+        if (!ui.save.unlocked(state.selectedStage, state.selectedHard)) {
+          state.selectedStage = ui.save.nextStage(state.selectedStage >= 6 ? 6 : 0, state.selectedHard);
+        }
         syncLobbyMeta();
         ui.show('lan', true);
         return true;
@@ -11367,6 +11784,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       }
       case 'goStage': {
         if (!isHost() || !state.peerOnline) return true;
+        if (!ui.save.unlocked(state.selectedStage, state.selectedHard)) return true;
         ui.save.d.selected = state.selectedStage;
         ui.save.d.hard = state.selectedHard;
         ui.save.write();
@@ -11375,10 +11793,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       }
       case 'goTrial': {
         if (!isHost() || !state.peerOnline) return true;
-        const t = new StarTrial.Trial(ui.save, state.trialSet);
-        t.options = mergeOptions(t.options);
-        t.key = StarTrial.keyFor(t.options) + (state.trialSet === 'classic' ? '' : state.trialSet);
-        ui.go('fight', t);
+        // prepare() binds the actual co-op loadout and best time, also on retries.
+        ui.go('fight', new StarTrial.Trial(ui.save, state.trialSet));
         return true;
       }
       case 'goNight': {
@@ -11594,7 +12010,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   function header(){
     const {level,progress,goal}=save.rank;
     $('#s-lv').innerHTML='Lv.'+level+meter(goal?progress:1,goal);
-    $('#s-coin').innerHTML=icon('coin')+d.gold;
+    $('#s-coin').innerHTML=icon('coin')+d.gold+icon('core')+d.cores;
+    $('#s-coin').setAttribute('aria-label','星愿币 '+d.gold+'，星蚀晶核 '+d.cores+'，打开委托');
     const sound=$('[data-cmd="sound"]');
     sound.innerHTML=icon(d.sound?'sound':'mute');
     sound.setAttribute('aria-label',d.sound?'关闭声音':'开启声音');
@@ -11620,7 +12037,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   function show(command,refresh=false){
     const [name,...args]=command.split(':');
     const scroll=refresh&&menu===name?dialog.scrollTop:0;
-    if(!refresh||menu!==name)backTo=menu==='pause'?'pause':menu==='lan'&&(name==='gear'||name==='wardrobe')?'lan':'';
+    if(!refresh||menu!==name)backTo=menu==='pause'?'pause':menu==='lan'&&(name==='gear'||name==='wardrobe'||name==='pact')?'lan':'';
     menu=name;params=args;
     if(name!=='confirmImport')pending=null;
     const page=name==='lan'?StarLan.buildDialog(save):name==='encounter'?StarMap2.market(save):name==='wardrobe'||name==='book'?StarBook.build(save,game,name,args):
@@ -11675,8 +12092,8 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
   function atlas(){
     const offset=save.page,nodes=offset?StarMap2.nodes:oldNodes;
     const level=StarBattle.levelAt(d.selected,d.hard),best=save.records[d.selected];
-    hub.innerHTML=`<div class="world-top route-top"><button data-cmd="chart" aria-label="星愿大陆 ⇄ 晨光群岛">${offset?'晨光群岛':'星愿大陆'} ⇄<b>★ ${save.pageStars()}/18　总 ${save.stars}/36</b></button>${btn('full','退出全屏','leave-full')}${btn('trial',icon(save.done<6?'lock':'crown')+'星夜试炼')}${btn('night',icon(save.done<6?'lock':'spark')+'无尽星夜')}${btn('hard',(d.hard?'星蚀':'普通')+' ⇄'+(save.done<(offset?12:6)?icon('lock'):''))}</div>`+
-      (d.meal?'<div class="meal-ready">'+icon('pumpkin')+StarSave.meals[d.meal].name+' · 已装好</div>':'')+
+    hub.innerHTML=`<div class="world-top route-top"><button data-cmd="chart" aria-label="星愿大陆 ⇄ 晨光群岛">${offset?'晨光群岛':'星愿大陆'} ⇄<b>★ ${save.pageStars()}/18　总 ${save.stars}/36</b></button>${btn('full','退出全屏','leave-full')}${btn('pact',icon('pact')+'契约 '+save.heat,'',save.done<6)}${btn('trial',icon(save.done<6?'lock':'crown')+'星夜试炼')}${btn('night',icon(save.done<6?'lock':'spark')+'无尽星夜')}${btn('hard',(d.hard?'星蚀':'普通')+' ⇄'+(!save.hardOpen(offset)?icon('lock'):''))}</div>`+
+      (d.meal?'<div class="meal-ready">'+icon('pumpkin')+StarSave.meals[d.meal].name+(d.contracts.includes('scarce')?' · 本场保留':' · 已装好')+'</div>':'')+
       (d.encounter?'<button data-cmd="encounter" class="encounter '+(offset?'bay':'')+'">'+icon(d.encounter==='ship'?'coin':'letter')+(d.encounter==='ship'?'商船':'漂流瓶')+'</button>':'')+
       nodes.map((p,j)=>{
         const i=j+offset;
@@ -11750,8 +12167,10 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     if(StarLan.isHost()){
       if(trial){
         trial.options=StarLan.mergeOptions(trial.options);
-        if(trial.bosses)trial.key=StarTrial.keyFor(trial.options)+(trial.set==='classic'?'':trial.set);
-        else trial.key=StarTrial.keyFor(trial.options);
+        if(trial.bosses){
+          trial.key=StarTrial.keyFor(trial.options)+(trial.set==='classic'?'':trial.set);
+          trial.best=save.d.trialBest[trial.key]||0;
+        }else trial.key=StarTrial.keyFor(trial.options);
         game=trial.next(effect,retry);
       }else{
         game=new Battle(d.selected,{...StarLan.mergeOptions(save.options()),retry},effect);
@@ -11812,27 +12231,30 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       const blocked=game.barrier&&h.kit[2]==='meteor';
       const wait=!!h.cd||!h.hp||!!blocked;
       if(hudCache.skW[i]!==wait){hudCache.skW[i]=wait;k.btn.classList.toggle('waiting',wait)}
-      const skT=!h.hp?'倒下':h.cd?Math.ceil(h.cd)+' s':blocked?'先破盾':i&&d.solo?'自动':i?'↓ 就绪':'S 就绪';
+      const skT=!h.hp?'倒下':h.cd?Math.ceil(h.cd)+' s':blocked?'先破盾':i&&game.solo?'自动':i?'↓ 就绪':'S 就绪';
       if(hudCache.skT[i]!==skT){hudCache.skT[i]=skT;k.small.textContent=skT}
     }
-    const ready=game.charge>=100;
+    const ready=game.charge>=game.chargeNeed;
+    const exhausted=game.revivesLeft===0&&game.living.length<2;
+    const forced=exhausted&&['phoenix','eclipse'].includes(game.barrier);
     if(hudCache.bondR!==ready){hudCache.bondR=ready;hud.bondBtn.classList.toggle('ready',ready)}
-    const bw=Math.round(game.charge)+'%';
+    const bw=Math.floor(game.charge/game.chargeNeed*100)+'%';
     if(hudCache.bondW!==bw){hudCache.bondW=bw;hud.bondBar.style.width=bw}
-    const bt=ready?game.near?'就绪':'靠近':Math.floor(game.charge)+'%';
+    const bt=forced?'破盾':exhausted?'耗尽':ready?game.near?'就绪':'靠近':bw;
     if(hudCache.bondT!==bt){hudCache.bondT=bt;hud.bondSmall.textContent=bt}
     let msg=ttl>0?tip:'';
     if(game.started&&!game.result){
-      if(game.team.some(h=>!h.hp))msg='靠近倒下的伙伴 '+game.rescueTime+' 秒即可救援';
+      if(game.team.some(h=>!h.hp))msg='靠近倒下的伙伴 '+game.currentRescueTime+' 秒即可救援';
       if(!e&&game.pickup)msg='跳到浮台上，拿到金星才能继续';
       if(e?.boss&&e.action&&!e.action.run)msg=e.action.type==='moon'?'月蚀 · 快进入金色光柱！':e.action.label+' · 躲开红色预警';
-      if(e?.stun>0)msg='破防！伤害 ×1.6';
+      if(e?.stun>0)msg=e.boss&&game.team.some(h=>h.rune==='glass_breaker')?'破防！孤注破阵 ×1.85':'破防！伤害 ×1.6';
       if(game.freeze>0)msg='时停 '+game.freeze.toFixed(1)+' 秒';
       if(game.gate)msg=game.solo?'向右进入星门 →':'两人一起进入右侧星门 →';
       if(game.shift)msg='';
       if(game.prison)msg='伙伴被冻住了！靠近攻击冰晶或拥抱';
       if(game.barrier)msg=game.barrier==='whale'?'踩响潮汐海螺 · 还剩 '+game.seals.length+' 枚':game.barrier==='stag'?'四秒内点亮双花苞 '+(game.padTime?game.padTime.toFixed(1):''):game.barrier==='phoenix'?(game.seals.length?'各接一股星流 · 还剩 '+game.seals.length+' 股':'靠近拥抱 · 敲响晨钟'):game.barrier==='fox'?'跳上浮台夺回信件，击破护盾':game.barrier==='dragon'?'触碰冰铃破盾 · 还剩 '+game.seals.length+' 枚':'靠拢后按空格或点拥抱，击破月影';
     }
+    if(game.revivesLeft===0&&game.started&&!game.result)msg='复活次数已耗尽'+(forced&&ready?' · 可直接拥抱破盾':game.barrier?' · '+msg:'');
     const ch=!msg||!!game.result;
     if(hudCache.callHidden!==ch){hudCache.callHidden=ch;call.hidden=ch}
     if(!ch&&hudCache.callText!==msg){hudCache.callText=msg;call.textContent=msg}
@@ -11859,7 +12281,7 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
       if(game.endless)game.endless.finish(game,save);
       else if(game.trial)game.trial.finish(game,save);
       else if(type==='win')game.prize=save.reward(game);
-      else{save.recordKills(game);save.write()}
+      else{save.consolation(game);save.recordKills(game);save.write()}
       if(StarLan.isHost())StarLan.onHostFinish(game);
       header();
       delay=type==='win'?.96:.58;clear();
@@ -11973,8 +12395,23 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
     if(StarBook.command(code,controls)){StarLan.onLocalProfileChanged();return}
     if(StarBadges.command(code,controls))return;
     switch(cmd){
+      case 'pactToggle':case 'heatPay':{
+        if(save.done<6||StarLan.isGuest())return;
+        if(cmd==='pactToggle')save.toggleContract(arg);else toast(save.claimHeat(i));
+        StarLan.onLocalProfileChanged();refresh();show('pact',true);return;
+      }
+      case 'exchange':case 'craft':{
+        const note=cmd==='craft'?save.workshop(arg):save.exchange(arg);
+        if(note)toast(note);refresh();show(cmd==='craft'?'workshop':'glory',true);return;
+      }
+      case 'runeEquip':
+        if(i>1||i<0||v!=='none'&&!d.runes.includes(v))return;
+        d.runeEquip[i]=v==='none'?null:v;save.write();StarLan.onLocalProfileChanged();show('gear:'+i);return;
+      case 'reroll':
+        if(!StarLan.isGuest()&&game?.endless?.reroll())show('result',true);
+        return;
       case 'chart':
-        if(save.done<6){toast('通过普通第 6 关后扬帆前往晨光群岛');return}
+        if(!save.hardOpen(0)){toast('通过普通第 6 关后扬帆前往晨光群岛');return}
         if(!save.page&&save.done<12)d.hard=false;
         save.focus(save.page?0:6);go('map');return;
       case 'trade':
@@ -12049,10 +12486,10 @@ const packed={"assets/pixel.woff2":"d09GMk9UVE8ACpooAA4AAABOcIwACpnOAAEAAAAAAAAA
         if(cmd==='reset')d.selected=game.index;
         save.write();go('fight',null,cmd==='reset');return;
       case 'hard':
-        if(save.done<6){toast('通过普通第 6 关，开启星蚀难度');return}
+        if(!save.hardOpen(0)){toast('通过普通第 6 关，开启星蚀难度');return}
         if(save.page&&save.done<12){toast('通过普通第 12 关，开启群岛星蚀');return}
         d.hard=!d.hard;save.focus(save.page);
-        save.write();atlas();toast(d.hard?'星蚀 · 敌人生命 +35%，攻击更快':'普通难度');return;
+        save.write();atlas();toast(d.hard?'星蚀 · 敌人生命 +50%，攻击更快':'普通难度');return;
       case 'equip':
         if(save.itemOpen(v)){d.gear[i][items[v].slot]=v;save.write();audio.fx('switch');StarLan.onLocalProfileChanged()}
         show('gear:'+i+':'+v,true);break;

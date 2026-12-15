@@ -64,7 +64,8 @@
   function header(){
     const {level,progress,goal}=save.rank;
     $('#s-lv').innerHTML='Lv.'+level+meter(goal?progress:1,goal);
-    $('#s-coin').innerHTML=icon('coin')+d.gold;
+    $('#s-coin').innerHTML=icon('coin')+d.gold+icon('core')+d.cores;
+    $('#s-coin').setAttribute('aria-label','星愿币 '+d.gold+'，星蚀晶核 '+d.cores+'，打开委托');
     const sound=$('[data-cmd="sound"]');
     sound.innerHTML=icon(d.sound?'sound':'mute');
     sound.setAttribute('aria-label',d.sound?'关闭声音':'开启声音');
@@ -90,7 +91,7 @@
   function show(command,refresh=false){
     const [name,...args]=command.split(':');
     const scroll=refresh&&menu===name?dialog.scrollTop:0;
-    if(!refresh||menu!==name)backTo=menu==='pause'?'pause':menu==='lan'&&(name==='gear'||name==='wardrobe')?'lan':'';
+    if(!refresh||menu!==name)backTo=menu==='pause'?'pause':menu==='lan'&&(name==='gear'||name==='wardrobe'||name==='pact')?'lan':'';
     menu=name;params=args;
     if(name!=='confirmImport')pending=null;
     const page=name==='lan'?StarLan.buildDialog(save):name==='encounter'?StarMap2.market(save):name==='wardrobe'||name==='book'?StarBook.build(save,game,name,args):
@@ -145,8 +146,8 @@
   function atlas(){
     const offset=save.page,nodes=offset?StarMap2.nodes:oldNodes;
     const level=StarBattle.levelAt(d.selected,d.hard),best=save.records[d.selected];
-    hub.innerHTML=`<div class="world-top route-top"><button data-cmd="chart" aria-label="星愿大陆 ⇄ 晨光群岛">${offset?'晨光群岛':'星愿大陆'} ⇄<b>★ ${save.pageStars()}/18　总 ${save.stars}/36</b></button>${btn('full','退出全屏','leave-full')}${btn('trial',icon(save.done<6?'lock':'crown')+'星夜试炼')}${btn('night',icon(save.done<6?'lock':'spark')+'无尽星夜')}${btn('hard',(d.hard?'星蚀':'普通')+' ⇄'+(save.done<(offset?12:6)?icon('lock'):''))}</div>`+
-      (d.meal?'<div class="meal-ready">'+icon('pumpkin')+StarSave.meals[d.meal].name+' · 已装好</div>':'')+
+    hub.innerHTML=`<div class="world-top route-top"><button data-cmd="chart" aria-label="星愿大陆 ⇄ 晨光群岛">${offset?'晨光群岛':'星愿大陆'} ⇄<b>★ ${save.pageStars()}/18　总 ${save.stars}/36</b></button>${btn('full','退出全屏','leave-full')}${btn('pact',icon('pact')+'契约 '+save.heat,'',save.done<6)}${btn('trial',icon(save.done<6?'lock':'crown')+'星夜试炼')}${btn('night',icon(save.done<6?'lock':'spark')+'无尽星夜')}${btn('hard',(d.hard?'星蚀':'普通')+' ⇄'+(!save.hardOpen(offset)?icon('lock'):''))}</div>`+
+      (d.meal?'<div class="meal-ready">'+icon('pumpkin')+StarSave.meals[d.meal].name+(d.contracts.includes('scarce')?' · 本场保留':' · 已装好')+'</div>':'')+
       (d.encounter?'<button data-cmd="encounter" class="encounter '+(offset?'bay':'')+'">'+icon(d.encounter==='ship'?'coin':'letter')+(d.encounter==='ship'?'商船':'漂流瓶')+'</button>':'')+
       nodes.map((p,j)=>{
         const i=j+offset;
@@ -220,8 +221,10 @@
     if(StarLan.isHost()){
       if(trial){
         trial.options=StarLan.mergeOptions(trial.options);
-        if(trial.bosses)trial.key=StarTrial.keyFor(trial.options)+(trial.set==='classic'?'':trial.set);
-        else trial.key=StarTrial.keyFor(trial.options);
+        if(trial.bosses){
+          trial.key=StarTrial.keyFor(trial.options)+(trial.set==='classic'?'':trial.set);
+          trial.best=save.d.trialBest[trial.key]||0;
+        }else trial.key=StarTrial.keyFor(trial.options);
         game=trial.next(effect,retry);
       }else{
         game=new Battle(d.selected,{...StarLan.mergeOptions(save.options()),retry},effect);
@@ -282,27 +285,30 @@
       const blocked=game.barrier&&h.kit[2]==='meteor';
       const wait=!!h.cd||!h.hp||!!blocked;
       if(hudCache.skW[i]!==wait){hudCache.skW[i]=wait;k.btn.classList.toggle('waiting',wait)}
-      const skT=!h.hp?'倒下':h.cd?Math.ceil(h.cd)+' s':blocked?'先破盾':i&&d.solo?'自动':i?'↓ 就绪':'S 就绪';
+      const skT=!h.hp?'倒下':h.cd?Math.ceil(h.cd)+' s':blocked?'先破盾':i&&game.solo?'自动':i?'↓ 就绪':'S 就绪';
       if(hudCache.skT[i]!==skT){hudCache.skT[i]=skT;k.small.textContent=skT}
     }
-    const ready=game.charge>=100;
+    const ready=game.charge>=game.chargeNeed;
+    const exhausted=game.revivesLeft===0&&game.living.length<2;
+    const forced=exhausted&&['phoenix','eclipse'].includes(game.barrier);
     if(hudCache.bondR!==ready){hudCache.bondR=ready;hud.bondBtn.classList.toggle('ready',ready)}
-    const bw=Math.round(game.charge)+'%';
+    const bw=Math.floor(game.charge/game.chargeNeed*100)+'%';
     if(hudCache.bondW!==bw){hudCache.bondW=bw;hud.bondBar.style.width=bw}
-    const bt=ready?game.near?'就绪':'靠近':Math.floor(game.charge)+'%';
+    const bt=forced?'破盾':exhausted?'耗尽':ready?game.near?'就绪':'靠近':bw;
     if(hudCache.bondT!==bt){hudCache.bondT=bt;hud.bondSmall.textContent=bt}
     let msg=ttl>0?tip:'';
     if(game.started&&!game.result){
-      if(game.team.some(h=>!h.hp))msg='靠近倒下的伙伴 '+game.rescueTime+' 秒即可救援';
+      if(game.team.some(h=>!h.hp))msg='靠近倒下的伙伴 '+game.currentRescueTime+' 秒即可救援';
       if(!e&&game.pickup)msg='跳到浮台上，拿到金星才能继续';
       if(e?.boss&&e.action&&!e.action.run)msg=e.action.type==='moon'?'月蚀 · 快进入金色光柱！':e.action.label+' · 躲开红色预警';
-      if(e?.stun>0)msg='破防！伤害 ×1.6';
+      if(e?.stun>0)msg=e.boss&&game.team.some(h=>h.rune==='glass_breaker')?'破防！孤注破阵 ×1.85':'破防！伤害 ×1.6';
       if(game.freeze>0)msg='时停 '+game.freeze.toFixed(1)+' 秒';
       if(game.gate)msg=game.solo?'向右进入星门 →':'两人一起进入右侧星门 →';
       if(game.shift)msg='';
       if(game.prison)msg='伙伴被冻住了！靠近攻击冰晶或拥抱';
       if(game.barrier)msg=game.barrier==='whale'?'踩响潮汐海螺 · 还剩 '+game.seals.length+' 枚':game.barrier==='stag'?'四秒内点亮双花苞 '+(game.padTime?game.padTime.toFixed(1):''):game.barrier==='phoenix'?(game.seals.length?'各接一股星流 · 还剩 '+game.seals.length+' 股':'靠近拥抱 · 敲响晨钟'):game.barrier==='fox'?'跳上浮台夺回信件，击破护盾':game.barrier==='dragon'?'触碰冰铃破盾 · 还剩 '+game.seals.length+' 枚':'靠拢后按空格或点拥抱，击破月影';
     }
+    if(game.revivesLeft===0&&game.started&&!game.result)msg='复活次数已耗尽'+(forced&&ready?' · 可直接拥抱破盾':game.barrier?' · '+msg:'');
     const ch=!msg||!!game.result;
     if(hudCache.callHidden!==ch){hudCache.callHidden=ch;call.hidden=ch}
     if(!ch&&hudCache.callText!==msg){hudCache.callText=msg;call.textContent=msg}
@@ -329,7 +335,7 @@
       if(game.endless)game.endless.finish(game,save);
       else if(game.trial)game.trial.finish(game,save);
       else if(type==='win')game.prize=save.reward(game);
-      else{save.recordKills(game);save.write()}
+      else{save.consolation(game);save.recordKills(game);save.write()}
       if(StarLan.isHost())StarLan.onHostFinish(game);
       header();
       delay=type==='win'?.96:.58;clear();
@@ -443,8 +449,23 @@
     if(StarBook.command(code,controls)){StarLan.onLocalProfileChanged();return}
     if(StarBadges.command(code,controls))return;
     switch(cmd){
+      case 'pactToggle':case 'heatPay':{
+        if(save.done<6||StarLan.isGuest())return;
+        if(cmd==='pactToggle')save.toggleContract(arg);else toast(save.claimHeat(i));
+        StarLan.onLocalProfileChanged();refresh();show('pact',true);return;
+      }
+      case 'exchange':case 'craft':{
+        const note=cmd==='craft'?save.workshop(arg):save.exchange(arg);
+        if(note)toast(note);refresh();show(cmd==='craft'?'workshop':'glory',true);return;
+      }
+      case 'runeEquip':
+        if(i>1||i<0||v!=='none'&&!d.runes.includes(v))return;
+        d.runeEquip[i]=v==='none'?null:v;save.write();StarLan.onLocalProfileChanged();show('gear:'+i);return;
+      case 'reroll':
+        if(!StarLan.isGuest()&&game?.endless?.reroll())show('result',true);
+        return;
       case 'chart':
-        if(save.done<6){toast('通过普通第 6 关后扬帆前往晨光群岛');return}
+        if(!save.hardOpen(0)){toast('通过普通第 6 关后扬帆前往晨光群岛');return}
         if(!save.page&&save.done<12)d.hard=false;
         save.focus(save.page?0:6);go('map');return;
       case 'trade':
@@ -519,10 +540,10 @@
         if(cmd==='reset')d.selected=game.index;
         save.write();go('fight',null,cmd==='reset');return;
       case 'hard':
-        if(save.done<6){toast('通过普通第 6 关，开启星蚀难度');return}
+        if(!save.hardOpen(0)){toast('通过普通第 6 关，开启星蚀难度');return}
         if(save.page&&save.done<12){toast('通过普通第 12 关，开启群岛星蚀');return}
         d.hard=!d.hard;save.focus(save.page);
-        save.write();atlas();toast(d.hard?'星蚀 · 敌人生命 +35%，攻击更快':'普通难度');return;
+        save.write();atlas();toast(d.hard?'星蚀 · 敌人生命 +50%，攻击更快':'普通难度');return;
       case 'equip':
         if(save.itemOpen(v)){d.gear[i][items[v].slot]=v;save.write();audio.fx('switch');StarLan.onLocalProfileChanged()}
         show('gear:'+i+':'+v,true);break;

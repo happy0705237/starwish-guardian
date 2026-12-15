@@ -1,7 +1,8 @@
 'use strict';
 // 无头 Chrome，使用键盘事件与确定的动画时钟。通关进度和战场状态由游戏产生。
 const {openBrowser,portable,url}=require('./browser.cjs');
-const {route}=require('./star-routes.cjs');
+const {route,loadout}=require('./star-routes.cjs');
+const {equipTeam}=require('./expansion.cjs');
 const assert=require('node:assert/strict'),path=require('node:path');
 (async()=>{
   const browser=await openBrowser(),errors=[];
@@ -38,18 +39,20 @@ const assert=require('node:assert/strict'),path=require('node:path');
     await click('sound');await snap('world');
     await click('node:2');assert.equal(await p.locator('main').getAttribute('data-scene'),'map');
     for(const hard of [false,true]){
-      if(hard){
-        await click('chart');await click('hard');await click('duo');
-        await click('gear');
-        for(let i=0;i<2;i++)for(const k of ['fan','pendant','meteor']){
-          if(k==='fan')await click('gear:'+i);
-          await click('gear:'+i+':'+k);
-          if(await p.locator('[data-cmd="equip:'+i+':'+k+'"]').isEnabled())await click('equip:'+i+':'+k);
-        }
-        await click('close');
-      }
+      if(hard){await click('chart');await click('hard');await click('duo')}
       await click('go');
       for(let i=0;i<12;i++){
+        if(!hard&&i===1){
+          const data=()=>p.evaluate(()=>JSON.parse(localStorage.getItem(StarSave.key)));
+          const before=await data();
+          await click('start');
+          await p.evaluate(()=>advance(1450));
+          assert.match(await p.locator('#s-title').innerText(),/再试/);
+          assert.match(await p.locator('#s-dialog').innerText(),/探索保底：星愿币 \+11 · 经验 \+9/);
+          assert.deepEqual(await data(),{...before,gold:before.gold+11,xp:before.xp+9});
+          console.log('PASS idle loss, +11 gold and +9 xp only, no advance, retry');
+          await click('reset');
+        }
         const options=await p.evaluate(()=>readOptions());
         assert.equal(options.hard,hard);assert.equal(options.solo,!hard);
         const steps=route(i,{...options,retry:!hard&&i===1});
@@ -63,15 +66,6 @@ const assert=require('node:assert/strict'),path=require('node:path');
           if(prev&&prev[1]<10&&String(prev[0])===String(move))prev[1]++;
           else groups.push([move,1]);
         }
-        if(!hard&&i===1){
-          const before=await p.evaluate(()=>localStorage.getItem(StarSave.key));
-          await click('start');
-          await p.evaluate(()=>advance(1450));
-          assert.match(await p.locator('#s-title').innerText(),/再试/);
-          assert.equal(await p.evaluate(()=>localStorage.getItem(StarSave.key)),before);
-          console.log('PASS idle loss, no reward or advance, retry');
-          await click('reset');
-        }
         await click('start');
         const split=Math.min(23,groups.length);
         await p.evaluate(seq=>playRoute(seq),groups.slice(0,split));
@@ -81,7 +75,10 @@ const assert=require('node:assert/strict'),path=require('node:path');
         console.log(hard?'duo eclipse':'solo normal',i+1,record);
         assert.equal(record.r?.stars,3);assert.ok(record.title);
         if(!hard&&[0,5,11].includes(i))await snap('won-'+(i+1));
-        if(i<11)await click('next');
+        if(!hard&&i===10){
+          // 末关和星蚀长战改用弓、围巾与冰冻/治疗组合。只通过菜单换装。
+          await click('map');await equipTeam(p,click,loadout(11));await click('go');
+        }else if(i<11)await click('next');
         else{
           await p.keyboard.press('Escape');
           assert.equal(await p.locator('#battle').getAttribute('data-scene'),'map','Esc after result');

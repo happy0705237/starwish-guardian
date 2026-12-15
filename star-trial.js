@@ -9,6 +9,18 @@
   };
   const keyFor=({hard,solo})=>(hard?'eclipse':'normal')+(solo?'Solo':'Duo');
   const mode=({hard,solo})=>(hard?'星蚀':'普通')+' · '+(solo?'单人':'双人');
+  const tiers=['未定级','铜','银','金','星耀'];
+  function award(save,g,t){
+    const d=save.d,key=t.key,old=d.trialTiers[key]||0;
+    const limit=t.bosses.reduce((sum,i)=>sum+StarBattle.levelAt(i,t.options.hard).par,0);
+    const ratio=t.total/limit;
+    const tier=ratio<=.7&&!t.downs&&t.hits<=t.bosses.length?4:
+      ratio<=.9&&!t.downs?3:ratio<=1.1?2:1;
+    g.trialTier=tier;
+    g.sealsEarned=({classic:6,dawn:8,both:18}[t.set])*(t.options.hard?1.5:1)+(tier>old?[0,8,12,18,28][tier]:0);
+    d.seals+=g.sealsEarned;d.trialTiers[key]=Math.max(tier,old);
+    g.wardUnlocked=save.unlockRune('vanguard_ward');
+  }
   class Trial {
     constructor(save,set='classic'){
       if(!Object.hasOwn(sets,set)||set!=='classic'&&save.done<12)throw Error('请先通过普通第 12 关');
@@ -40,12 +52,16 @@
       this.total+=g.time;this.downs+=g.downs;this.hits+=g.hits;
       if(g.result==='win'){
         this.times.push(g.time);this.hp=g.team.map(h=>h.hp);
-        if(this.complete&&(!this.best||this.total<this.best)){
-          this.record=true;this.best=this.total;save.d.trialBest[this.key]=this.total;
+        if(this.complete){
+          award(save,g,this);
+          this.best=save.d.trialBest[this.key]||0;
+          if(!this.best||this.total<this.best){
+            this.record=true;this.best=this.total;save.d.trialBest[this.key]=this.total;
+          }
         }
       }
       save.recordKills(g);save.write();
     }
   }
-  window.StarTrial={Trial,bosses,sets,gifts,keyFor,mode};
+  window.StarTrial={Trial,tiers,award,bosses,sets,gifts,keyFor,mode};
 })();

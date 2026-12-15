@@ -347,8 +347,9 @@
         if(d)star(x+dir*27,y-24,3);
       }
       c.restore();
+      if(h.wardHit&&h.hp)text('盾',x,y-57,'#83ffff',11);
       if(!h.hp){
-        bar(x-17,y-55,34,h.rescue/g.rescueTime,'#62f1ab');text('救援',x,y-61,'#e6ffcb',11);
+        bar(x-17,y-55,34,h.rescue/g.currentRescueTime,'#62f1ab');text(g.revivesLeft?'救援':'次数耗尽',x,y-61,'#e6ffcb',11);
       }else if(!g.hug){
         if(g.started)actionBars(g,h,x,y,t);
         if(!g.started){

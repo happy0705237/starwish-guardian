@@ -102,3 +102,21 @@
  .battle-log>div{grid-template-columns:1.15fr .85fr .75fr 1.1fr}
  .boss-line{padding:.55em .2em}
 }
+
+#s-coin,.route-top button{white-space:nowrap}
+.route-top [data-cmd=pact]{color:#efc5ff}
+#s-dialog .phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}
+#s-dialog .phase-grid button{min-width:0;height:auto;padding:.65em;white-space:normal}
+#s-dialog .phase-grid small{display:block;line-height:1.45}
+@media(max-width:850px),(max-height:520px){
+  #battle .route-top{gap:.22em}
+  #battle .route-top button{padding:0 .42em;font-size:.86em}
+  #battle .route-top [data-star],#s-lv .meter{display:none}
+  #battle nav{gap:.3em;font-size:.92em}
+  #battle #s-coin{gap:.14em;padding:0 .32em}
+}
+@media(max-width:390px){
+  #battle .route-top button{font-size:.79em}
+  #battle nav{font-size:.86em}
+  #s-dialog .phase-grid{grid-template-columns:1fr}
+}

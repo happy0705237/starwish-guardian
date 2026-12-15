@@ -31,7 +31,7 @@
     ['comet','星夜远航','在无尽模式中完成第 10 波',10,120,(d,b)=>b.depth],
     ['coral','潮音入梦','击败潮音鲸灵',1,65,d=>d.kills.whale||0],
     ['petals','花雨同行','击败晨露鹿王',1,75,d=>d.kills.stag||0],
-    ['chord','晨钟初响','普通通关两卷',12,100,d=>d.normal.length],
+    ['chord','晨钟初响','普通通关两卷',12,100,d=>d.normal.filter(Boolean).length],
     ['friend','水上伙伴','浪花达到 Lv.5',28,80,d=>d.petXP.otter||0],
     ['voyage','星海拾遗','收齐第二卷普通星星',18,120,d=>total(d.normal.slice(6))],
     ['summit','六星连珠','完成双卷大试炼',1,180,d=>+Object.keys(d.trialBest).some(k=>k.endsWith('both'))]

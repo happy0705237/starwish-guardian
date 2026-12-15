@@ -54,7 +54,7 @@ const old={
   // 对错误内容重新计算校验和，确保真正触发嵌套字段校验。
   const cases=[
     d=>d.gear[0][0]='scarf',d=>d.petXP.cat=29,d=>delete d.bag.carrot,d=>d.bag.tomato=-1,
-    d=>d.ranks.fan=4,d=>d.plots[0].watered='yes',d=>d.plots[2].crop='pear',
+    d=>d.ranks.fan=5,d=>d.plots[0].watered='yes',d=>d.plots[2].crop='pear',
     d=>d.decor[1]='lamp',d=>d.decor[1]='flowers',d=>d.normal[2].stars=4,
     d=>d.eclipse[0].best=0,d=>d.eclipse[0].extra=1,d=>d.readMail=['unknown'],
     d=>d.kills={wisp:1.2},d=>d.kills=JSON.parse('{"__proto__":1}'),d=>d.trialBest={normalSolo:-1},
@@ -98,8 +98,8 @@ const old={
   const expected={gold:115,xp:119};assert.deepEqual(s.bonus(0),expected);
   const game={index:0,meal:s.useMeal(),result:'win',starsWon:3,time:9,report:{kills:{bat:5}}};
   const reward=s.reward(game);
-  assert.deepEqual({gold:reward.gold,xp:reward.xp},expected);
-  assert.equal(s.d.gold,275);assert.equal(s.d.xp,119);
+  assert.deepEqual({gold:reward.gold,xp:reward.xp},{...expected,gold:expected.gold+50});
+  assert.equal(s.d.gold,265);assert.equal(s.d.xp,119);
   assert.equal(s.reward(game),undefined);assert.equal(s.d.kills.bat,5);
   assert.deepEqual(s.bonus(0),{gold:32,xp:25});
   console.log('PASS six recipes, ingredient refunds, one battle per meal and single pudding payout');

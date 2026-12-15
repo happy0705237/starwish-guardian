@@ -37,7 +37,7 @@ const cleared=n=>Array.from({length:n},()=>({stars:3,best:34.5}));
 {
   const rays=[],g=new Battle(0,{gear:[['bow','scarf','meteor'],defaults[1]]},(type,p)=>{if(type==='ray')rays.push(p)});
   const h=g.team[0];h.x=210;h.y=300;
-  g.enemies=[[170,281],[255,201],[330,281],[470,281],[550,281]].map(([x,y],k)=>({...g.enemies[0],hp:300,max:300,x,y,k}));
+  g.enemies=[[170,281],[255,201],[330,281],[470,281],[550,281]].map(([x,y],k)=>({...g.enemies[0],hp:300,max:300,limit:300,x,y,k}));
   g.shoot(h,'charge');assert.equal(rays.length,1);near(rays[0].length,430);
   assert.deepEqual(g.enemies.map(e=>e.max-e.hp),[0,0,48,48,48]);
   flush(g);assert.equal(g.report.damage[0],144);
@@ -78,6 +78,14 @@ const cleared=n=>Array.from({length:n},()=>({stars:3,best:34.5}));
     assert.deepEqual(comboFor(gear('reflect',s)),comboFor(gear(s,'reflect')));
   }
   assert.equal(comboFor(gear('reflect','reflect')).name,'同心拥抱');
+  const whale=new Battle(7,{retry:true,gear:gear('reflect','meteor')});
+  hug(whale);
+  const {x,y}=whale.stars[0];
+  whale.attacks=Array.from({length:6},(_,i)=>({x:x+86*i,y,bubble:true,chain:true}));
+  whale.projectiles(dt);
+  assert.equal(whale.attacks.length,0);
+  assert.equal(whale.report.bond,60+6*32);assert.deepEqual(whale.report.damage,[0,0]);
+  assert.ok(whale.charge>6*4);
   for(const count of [0,1,3,6]){
     const g=new Battle(1,{retry:true,gear:gear('reflect','meteor')});
     g.attacks=Array.from({length:count},()=>orb(g.team[0]));
@@ -92,7 +100,7 @@ const cleared=n=>Array.from({length:n},()=>({stars:3,best:34.5}));
   assert.equal(h.hp,4);assert.equal(f.report.damage[0],44);
   const ice=new Battle(1,{retry:true,gear:gear('reflect','freeze')});
   ice.team[0].cd=1;ice.team[1].cd=7;hug(ice);
-  assert.equal(ice.freeze,1.5);assert.deepEqual(ice.team.map(p=>p.cd),[0,4]);
+  near(ice.freeze,1.5*.78);assert.deepEqual(ice.team.map(p=>p.cd),[0,4]);
   console.log('PASS three mirrored combinations, projectile cap, charge accounting and overlapping effects');
 }
 {
@@ -120,7 +128,7 @@ const cleared=n=>Array.from({length:n},()=>({stars:3,best:34.5}));
         assert.equal(g.result,'win');assert.equal(g.starsWon,3);count++;
         if(g.level.boss){
           const {damage,pet,bond}=g.report;
-          assert.equal(damage[0]+damage[1]+pet+bond,Math.round(g.level.hp*(hard?1.35:1)));
+          assert.equal(damage[0]+damage[1]+pet+bond,Math.round(g.level.hp*(hard?1.5:1)*(solo?1:1.55)));
         }
       }
     }
@@ -146,7 +154,7 @@ async function browserCheck(){
     await page.evaluate(()=>{
       const s=new StarSave.Save(),d=s.d;
       d.normal=d.eclipse=Array(6).fill({stars:3,best:23});
-      d.gold=1400;d.sound=false;d.petXP={cat:28,bunny:28,fox:28};s.write();
+      d.gold=1400;d.cores=9;d.sound=false;d.petXP={cat:28,bunny:28,fox:28};s.write();
     });
     await page.reload();await page.evaluate(()=>document.fonts.ready);
     await click('gear');
@@ -156,7 +164,7 @@ async function browserCheck(){
       await click('equip:0:'+id);
       for(let n=0;n<3;n++)await click('up:0:'+id);
     }
-    assert.equal((await data()).gold,140);
+    assert.equal((await data()).gold,290);
     assert.deepEqual((await data()).gear[0],['bow','twin','reflect']);
     assert.match(await page.locator('#s-dialog').innerText(),/当前合体技.*花镜守望/);
     for(const width of [1280,621,390,320]){

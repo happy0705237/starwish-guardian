@@ -5,11 +5,11 @@
   Object.assign(names,{jelly:'泡影水母',crab:'礁壳蟹',bee:'花灯蜂',vine:'藤蔓花精',cloudling:'云翼偶',sentinel:'星环卫',whale:'潮音鲸灵',stag:'晨露鹿王',phoenix:'破晓炽凤'});
   const sequel=[
     ['贝壳栈道','第 502 天，海风把一张会唱歌的海图吹到了窗前。','踩上潮汐木板拾星。戳破泡泡反击，绕到蟹壳背后，最后守住船灯。','小船停在灯塔下。海獭把一枚空壳贴到媛媛耳边，里面有一头鲸在哼歌。'],
-    ['潮音鲸灵','深海送来一段低音，浪尖升起一座会游泳的小岛。','借喷泉躲浪。半血踩响三枚海螺，流霞扇也能串响。','第一枚晨曦音符从海螺中滚出来。海獭跟着跳上了船，我们给它取名叫浪花。','whale',2580],
+    ['潮音鲸灵','深海送来一段低音，浪尖升起一座会游泳的小岛。','借喷泉躲浪。半血踩响三枚海螺，流霞扇也能串响。','第一枚晨曦音符从海螺中滚出来。海獭跟着跳上了船，我们给它取名叫浪花。','whale',6600],
     ['风车花坡','风车转得飞快，竟然把我们的船吹到了山上。','踩气流高跳，迎风冲刺。最后点亮两侧风铃，清除蜂群。','我们把船系在风车脚下。花丛里有一行湿漉漉的蹄印，旁边是两朵并排的花苞。'],
-    ['晨露鹿王','樱枝抖落一场小雨，水珠里映出四头一模一样的鹿。','找金角真身。四秒内碰亮左右花苞，或用星弦穿过两朵。','第二枚音符挂在鹿角上。dandan 踮起脚去摘，连人带音符被吹上了云端。','stag',3000],
+    ['晨露鹿王','樱枝抖落一场小雨，水珠里映出四头一模一样的鹿。','找金角真身。四秒内碰亮左右花苞，或用星弦穿过两朵。','第二枚音符挂在鹿角上。dandan 踮起脚去摘，连人带音符被吹上了云端。','stag',6900],
     ['云端星梯','晴光照着一半台阶，另一半还睡在星影里。','浮台闪烁时换色。最后一幕跳起冲刺穿过三道星环。','天门外的钟架空空的。媛媛拉住我的手，我们听见云海下传来巨大的心跳声。'],
-    ['破晓炽凤','晨钟藏在一对金色翅膀里，只差最后一个音。','各接一股星流，再靠近拥抱。涅槃后冲刺穿过旋转光束。','第三枚音符落进我们紧握的手。云海升起一口金钟，两个人一起推，钟声一路追上了太阳。','phoenix',3600]
+    ['破晓炽凤','晨钟藏在一对金色翅膀里，只差最后一个音。','各接一股星流，再靠近拥抱。涅槃后冲刺穿过旋转光束。','第三枚音符落进我们紧握的手。云海升起一口金钟，两个人一起推，钟声一路追上了太阳。','phoenix',8600]
   ];
   for(const [title,intro,tip,story,boss,hp] of sequel)stages.push({title,intro,tip,story,boss,hp,outfit:[2,4,11][Math.floor((stages.length-6)/2)]});
   const act=(name,geom,traits='',mobs='',star=null)=>({name,plats:geom.map(([x,y,w=108])=>[x,y,w]),traits:traits.split(' ').filter(Boolean),mobs:mobs?mobs.split(' '):[],star});
@@ -31,11 +31,21 @@
     [hall('晨钟光阶','movingPlat tide',2),boss('炽金云殿',low),boss('万丈日出云海',path,'movingPlat tide')]
   ];
   stages.forEach((s,i)=>{
-    s.par=[48,54,65,68,70,80,72,76,75,85,86,96][i];
+    s.par=[65,72,85,88,88,102,92,96,95,108,105,120][i];
     s.acts=chapters[i];s.plats=s.acts[s.boss?1:0].plats;
-    if(!s.boss){s.waves=s.acts.flatMap(a=>a.traits.includes('defendLamp')?[a.mobs.slice(0,2),a.mobs.slice(2)]:[a.mobs]);s.route=s.acts.filter(a=>a.star!==null).map(a=>a.star)}
+    if(!s.boss){
+      for(const a of s.acts){
+        a.waves=a.traits.includes('defendLamp')?[a.mobs.slice(0,2),a.mobs.slice(2),[a.mobs[0],a.mobs[1]]]:
+          [a.mobs,[...a.mobs].reverse().slice(0,2)];
+      }
+      s.waves=s.acts.flatMap(a=>a.waves);
+      s.route=s.acts.filter(a=>a.star!==null).map(a=>a.star);
+    }
   });
-  const hp={bat:90,snow:146,wisp:211,jelly:155,crab:192,bee:150,vine:180,cloudling:195,sentinel:220};
+  const hp={bat:250,snow:265,wisp:435,jelly:270,crab:310,bee:400,vine:445,cloudling:525,sentinel:565};
+  // 试炼连续作战、无尽逐段加压，保留原曲线，不叠加主线时长调整。
+  const challengeHp={bat:90,snow:146,wisp:211,jelly:155,crab:192,bee:150,vine:180,cloudling:195,sentinel:220,
+    fox:1800,dragon:2750,eclipse:3850,whale:3300,stag:3900,phoenix:4700};
   const center=p=>p.x+p.w/2;
   const near=(p,q,r)=>Math.hypot(p.x-q.x,p.y-q.y)<r;
   const body=h=>({x:h.x,y:h.y-20});
@@ -44,7 +54,7 @@
   Object.assign(Battle.prototype,{
     has(key){return this.scene?.traits.includes(key)},
     buildAct(i){
-      this.act=i;this.scene=this.level.acts[i];this.elapsed=0;
+      this.act=i;this.actWave=0;this.waveWait=0;this.scene=this.level.acts[i];this.elapsed=0;
       this.attacks=[];this.bullets=[];this.stars=[];this.risks=[];this.nodes=[];this.prison=null;
       this.lamp=null;this.gate=false;this.pickup=null;this.gust=0;this.fountain=0;this.padTime=0;
       const geom=this.hard&&this.level.boss&&i===1?this.level.plats:this.scene.plats;
@@ -54,7 +64,7 @@
       });
       this.floor=[...this.platforms,{x:0,y:300,w:640}];
       for(const h of this.team){
-        h.ride=null;h.portal=0;h.root=0;
+        h.wardHit=Number(h.rune==='vanguard_ward');h.doubleJump=false;h.ride=null;h.portal=0;h.root=0;
         if(i!==2||!this.level.boss)Object.assign(h,{x:68+h.id*56,y:300,vx:0,vy:0,ground:true,airDash:false,extraDash:false,dash:0});
       }
       const node=(kind,x,y,n=1)=>this.nodes.push({kind,x,y,n});
@@ -62,7 +72,7 @@
       if(this.has('switchPads'))for(const x of [112,528])node('pad',x,285);
       if(this.has('rings'))for(const x of [144,320,496])node('ring',x,202);
       if(this.has('spring'))for(const x of [154,414])node('spring',x,295);
-      if(this.has('defendLamp'))this.lamp={x:this.index===6?467:320,y:270,hp:10,left:12,second:false};
+      if(this.has('defendLamp'))this.lamp={x:this.index===6?467:320,y:270,hp:12,left:this.hard?28:24,second:false};
       if(this.scene.star!==null){
         const p=this.platforms[this.scene.star];
         this.pickup={x:center(p),y:p.y-28,platform:p};
@@ -70,6 +80,7 @@
     },
     loadAct(i){
       this.buildAct(i);
+      if(!this.level.boss)this.waveNo=this.level.acts.slice(0,i).reduce((n,a)=>n+a.waves.length,0);
       if(this.has('hall'))this.enemies=[];
       else if(i!==2||!this.level.boss)this.spawn();
       if(i===2&&this.level.boss){
@@ -86,25 +97,31 @@
     objective(){
       if(this.gate)return this.solo?'向右进入星门':'一起进入星门';
       if(this.has('hall'))return this.pickup?'拾星 · 避开伏击':'星门充能 '+Math.ceil(10-this.elapsed)+' 秒';
-      if(this.lamp)return '守灯 '+Math.ceil(this.lamp.left)+' 秒 · '+this.lamp.hp+'/10';
+      if(this.lamp)return '守灯 '+Math.ceil(this.lamp.left)+' 秒 · '+this.lamp.hp+'/12';
+      if(!this.level.boss&&this.actWave===1&&!this.enemies.length)return '下一波即将抵达';
       if(this.has('rings'))return this.nodes.every(o=>o.on)?'星环已亮 · 清敌':'冲过星环 '+this.nodes.filter(o=>o.kind==='ring'&&o.on).length+'/3';
       if(this.has('switchPads'))return this.nodes.every(o=>o.on)?'双印已亮 · 清敌':'点亮双印 '+this.nodes.filter(o=>o.kind==='pad'&&o.on).length+'/2';
-      return this.pickup?'清敌 · 拾金星':'★ 已拾取 · 清敌';
+      return this.actWave+'/2 波 · '+(this.pickup?'清敌拾星':'清敌');
     },
     progress(dt){
       if(this.lamp){
         if(!this.lamp.hp){this.finish('loss');return}
-        if(!this.lamp.second&&this.lamp.left<=6){this.lamp.second=true;this.spawn(true)}
+        if(this.actWave===1&&this.lamp.left<=(this.hard?19:16)){this.lamp.second=true;this.spawn(true)}
+        if(this.actWave===2&&this.lamp.left<=(this.hard?10:8))this.spawn(true);
         if(!this.lamp.left){this.finish('win');return}
       }
       if(this.level.boss&&!this.has('hall')){
         if(!this.enemies.length)this.finish('win');
         return;
       }
+      if(!this.level.boss&&!this.lamp&&!this.enemies.length&&this.actWave<this.scene.waves.length){
+        if((this.waveWait+=dt)>=.75-1e-8)this.spawn();
+        return;
+      }
       if(this.lamp||this.enemies.length||this.pickup||this.nodes.some(o=>['pad','ring'].includes(o.kind)&&!o.on)||this.has('hall')&&this.elapsed<10)return;
       if(this.act===2){this.finish('win');return}
       if(!this.gate){this.gate=true;this.emit('gate')}
-      if(this.solo?this.living[0]?.x>=584:this.team.every(h=>h.hp&&h.x>=584))this.passage();
+      if(this.solo?this.living[0]?.x>=584:this.team.every(h=>h.hp?h.x>=584:this.revivesLeft<=0))this.passage();
     },
     terrain(dt){
       this.elapsed+=dt;
@@ -186,7 +203,7 @@
       if(--o.n>0){this.emit('note','再击打 '+o.n+' 次');return}
       o.on=true;this.emit('chime',o);
       if(o.kind==='shell'){o.kind='spring';o.y=295}
-      if(o.kind==='bellProp')this.freeze+=2;
+      if(o.kind==='bellProp')this.freezeFor(2);
       if(o.kind==='bellProp'||o.kind==='lanternProp'||o.kind==='pad'&&this.nodes.filter(v=>v.kind==='pad').every(v=>v.on)){
         this.emit('shock',o);
         for(const e of this.enemies)this.hit(e,o.kind==='pad'?235:o.kind==='lanternProp'?93:15,'prop',id);
@@ -218,7 +235,7 @@
       this.seals.splice(this.seals.indexOf(s),1);this.emit('seal',s);
       if(this.barrier==='stag')this.padTime=4;
       if(this.seals.length)return;
-      if(this.barrier==='phoenix')this.charge=100;
+      if(this.barrier==='phoenix')this.charge=this.chargeNeed;
       else this.unseal();
     },
     guide(h,key,leader=this.team[1-h.id]){
@@ -230,7 +247,7 @@
       }
       if(!this.barrier&&!this.gate){
         const pad=this.nodes.find(o=>o.kind==='pad'&&!o.on&&o.x>320);
-        if(pad&&leader.x<292&&this.charge<90&&leader.hp>0)key.dir=Math.sign(pad.x-h.x);
+        if(pad&&leader.x<292&&this.charge<this.chargeNeed-10&&leader.hp>0)key.dir=Math.sign(pad.x-h.x);
         if(this.has('portalPair')&&Math.abs(leader.x-h.x)>420)key.dir=Math.sign(h.x-leader.x);
         if(this.has('iceFloor')&&Math.abs(h.x-leader.x)<45&&!key.dir)key.dir=Math.abs(h.vx)>50?-Math.sign(h.vx):0;
         if(this.has('breeze')&&!key.dir&&Math.abs(leader.x-h.x)>35)key.dir=Math.sign(leader.x-h.x);
@@ -242,5 +259,5 @@
       return key;
     }
   });
-  window.StarActs={hp};
+  window.StarActs={hp,challengeHp};
 })();

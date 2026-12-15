@@ -45,6 +45,16 @@
       ]);
     }
     switch (id) {
+      case 'core':
+        mirror(4,4,['.......Y','......YO','.....YLM','....YLMm','...YLMmm','..YLMmmj','.OLMmmjj','OMmmmjjj','.OjmMMmm','..OjmMMm','...OjmMM','....OjmM','.....Ojm','......Oj','.......O']);twinkle(9,9,'Y');break;
+      case 'dust':
+        mirror(4,4,['....Oyyy','....wEEE','.....CCu','.....Ccu','....CCcu','...Ccc..','..Cc....','.Cc....U','.Cc.UUUu','.CUUuccu','.CUucWWc','.UucUGcu','..Uubuub','...Uubbb','....bbbb']);twinkle(17,7,'c');break;
+      case 'seal':
+        mirror(4,4,['.....YYY','...YYOOy','..YOoxxr','.YOxrrRR','.YOxrRRR','.Yoxrrrr','.Ooxrrrx','..Oowxxx','...OOooo','...rrxxr','..RRrx.r','..Rrx...','.Rrrx...','.rrx....','.rx.....']);star(12,9);break;
+      case 'rune':
+        mirror(4,4,['....cCCC','...cGUUU','..cGUubb','..GUubbc','.cUubbcc','.GUubccj','.GUuccjb','.GUucjbb','.GUuccjb','.GUubccj','.GUubbcc','..Uubbcc','..uubbcc','...uubbb','....bbbb']);twinkle(12,11,'k');break;
+      case 'pact':
+        stamp(4,4,['...YYYYYYYYYY','..YWWLLLMMMyO','..YWLLMMMmmYO','..YLLMmmjjjYO','..YLMMmjjjjYO','..YMMmjjjjjYO','..YMmmjjjjjYO','..YmmMjjjjjYO','..YmmmMMjjmYO','..YMmmmMMMmyO','..YLMmmmmmmYO','..YLLLMMMmmYO','..YYYYYYYYYYO','...OOOOOOOOO']);twinkle(14,10);twinkle(16,16,'R');break;
       case 'nova':
         mirror(3,4,['.......yy','.....yYYY','....OYWyy','...OyWYOO','...oyYYOo','..OOyYYOo','..OYYYOOo','.OyYYYOOo','OyyyyyyyO','OYYYYYYYY','..eOOOOOO','.......EE']);twinkle(4,4);twinkle(20,6);break;
       case 'compass':

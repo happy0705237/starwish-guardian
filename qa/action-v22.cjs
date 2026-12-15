@@ -12,7 +12,7 @@ function setup(main='wand',opts={}){
   const g=new Battle(0,{solo:false,gear:[[main,'scarf','meteor'],defaults[1]],...opts},(type,p)=>events.push(type));
   const [h,m]=g.team,e=g.enemies[0];
   g.enemies=[e];g.started=true;g.freeze=100;
-  Object.assign(e,{x:220,y:281,hp:9000,max:9000});
+  Object.assign(e,{x:220,y:281,hp:9000,max:9000,limit:2790});
   m.x=440;
   const tick=(key={},n=1,mate={})=>{while(n--)g.step(dt,[key,mate])};
   const hold=(n=Math.round(items[main].hold*120))=>{tick({attack:true,attackHold:true});tick({attackHold:true},n-1);tick()};
@@ -99,7 +99,7 @@ console.log('PASS manual default, dash displacement, cooldown, airborne limit, l
   for(const [n,damage] of [[65,15],[66,70],[87,70],[88,48]]){
     const {g,hold,tick,events}=setup('bow');hold(n);tick({},30);
     assert.equal(g.report.damage[0],damage);assert.equal(events.includes('perfect'),damage===70);
-    if(damage===70)near(g.charge,8+48*1.45*.16);
+    if(damage===70)near(g.charge,8+48*1.45*.12);
   }
   const d=setup('bow');d.tick({...dash,...tap});assert.equal(d.g.report.damage[0],32);
 }

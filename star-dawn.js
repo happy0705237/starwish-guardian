@@ -24,7 +24,9 @@
       this.risks.push(r);return r;
     },
     orb(e,angle,speed,extra={}){
-      this.attacks.push({type:'orb',x:e.x,y:e.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:5,damage:1,kind:e.kind,sender:e.k,graze:0,...extra});
+      const b={type:'orb',x:e.x,y:e.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:5,damage:1,kind:e.kind,sender:e.k,graze:0,...extra};
+      if(this.hasContract('swift')){b.vx*=1.15;b.vy*=1.15}
+      this.attacks.push(b);
     },
     hallAttack(t,dt){
       if(Math.floor(t/2.6)===Math.floor((t-dt)/2.6)&&t>dt)return;
@@ -78,7 +80,7 @@
     },
     launchSpecial(e,a){
       const {type,lines,end,x,y}=a,aim=Math.atan2(y-e.y,x-e.x);
-      const ray=(k,u,v,delay=0,life=.32,w=14,n=1,extra)=>this.risk(k,u,v,delay,life,w,n,extra);
+      const ray=(k,u,v,delay=0,life=.32,w=14,n=1,extra)=>this.risk(k,u,v,delay,life,w,e.rage&&['cross','wheel','surf','dive','breach','ice','fire'].includes(k)?3:n,extra);
       switch(type){
         case 'phantom':case 'petals':case 'zig':case 'dive':case 'sting':
           lines.forEach(([u,v],i)=>ray(type,u,v,type==='zig'?i*.34:0,type==='zig'?.34:.6,e.boss?30:16,e.boss?2:1,{travel:true,mover:u.real||!a.illusion?e:null,ghost:e.kind}));
@@ -87,6 +89,7 @@
           break;
         case 'thorns':lines.forEach(([u,v],i)=>ray('thorn',u,v,.14*i,.36,23));break;
         case 'prison':
+          if(e.rage)for(const dx of [-70,70])ray('ice',pt(x+dx,65),pt(x+dx,300),.65,.26,16);
           if(a.target.hp&&!a.target.grace&&!a.target.shield&&Math.abs(a.target.x-x)<44){
             this.prison={h:a.target,left:3};this.cancel(a.target);this.emit('iceLock',a.target);
           }
@@ -118,8 +121,8 @@
     },
     weaken(e,fraction){
       if(!e?.hp||this.barrier)return;
-      e.stagger+=e.limit*fraction;
-      if(e.stagger>=e.limit){e.stagger=0;e.stun=2.2;e.action=null;e.wait=.7;this.attacks=[];this.risks=[];this.emit('break',e)}
+      e.stagger+=e.limit*fraction*(this.bestiaryMastery.has(e.kind)?1.12:1);
+      if(e.stagger>=e.limit)this.breakGuard(e);
     },
     dispel(e){
       e.action=null;e.wait=1.1;this.weaken(e,e.kind==='fox'?.4:.72);this.emit('chime',e);
@@ -170,7 +173,8 @@
         for(const h of this.living)if(dist(body(h),o)<26)this.hurt(h,1);
         return o.life>0;
       });
-      this.risks=this.risks.filter(r=>{
+      const pending=this.risks;this.risks=[];
+      const active=pending.filter(r=>{
         r.age+=dt;
         if(r.age<0)return true;
         const {a,b,age,life,type}=r;
@@ -187,12 +191,15 @@
         for(const h of this.living){
           if(type==='wind'||type==='vortex'){
             if(!h.dash)h.x=Math.max(16,Math.min(624,h.x+dt*(type==='wind'?-85:(320-h.x)*.65)));
+           }else if(type==='volatile'||type==='starfall'){
+            if(dist(body(h),a)<=r.width&&!(r.resolved&(1<<h.id)))this.contact(h,r,r.damage);
           }else if((r.travel?dist(body(h),r.head):this.lineDist(body(h),a,b))<r.width+10){
             this.contact(h,r,r.damage);
           }
         }
         return age<life;
       });
+      if(!this.barrier&&!this.shift)this.risks=active.concat(this.risks);
       if(this.lamp){
         for(const e of this.enemies){
           const l=this.lamp;

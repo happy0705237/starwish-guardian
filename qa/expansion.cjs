@@ -36,6 +36,19 @@ function attach(p){
   };
   return {click,data,snap};
 }
+async function equipTeam(p,click,gear){
+  await click('gear');
+  for(const [id,kit] of gear.entries()){
+    await click('gear:'+id);
+    for(const item of kit){
+      const choice=id+':'+item;
+      await click('gear:'+choice);
+      if(await p.locator('[data-cmd="equip:'+choice+'"]').isEnabled())await click('equip:'+choice);
+    }
+  }
+  await click('close');
+  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem(StarSave.key)).gear),gear);
+}
 async function create(browser,uri,errors,small=false){
   const p=await browser.newPage({offline:true,isMobile:small,hasTouch:small,viewport:small?{width:320,height:640}:{width:1280,height:800}});
   p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
@@ -92,7 +105,7 @@ async function runTrial(p,blessings,shot,set='classic'){
   assert.deepEqual((await data()).trialBest,save.d.trialBest);
   console.log('PASS',trial.key,trial.total.toFixed(2)+'s','carry HP, three choices, record, main save unchanged');
 }
-module.exports={sequence,attach,create};
+module.exports={sequence,attach,create,equipTeam};
 if(require.main===module)(async()=>{
   const b=await openBrowser(),errors=[];
   try{
@@ -145,7 +158,8 @@ if(require.main===module)(async()=>{
     await mobile.click('go');await mobile.click('start');assert.equal((await mobile.data()).meal,null);
     await q.evaluate(frames=>play(frames),sequence(new StarBattle.Battle(full.selected,Object.assign(new StarSave.Save(),{d:full}).options())));
     assert.match(await q.locator('#s-title').innerText(),/胜利/);
-    assert.equal((await mobile.data()).gold-full.gold,138);
+    assert.match(await q.locator('#s-dialog').innerText(),/评价 SS ×1\.5/);
+    assert.equal((await mobile.data()).gold-full.gold,207);
     await p.evaluate(()=>{
       const s=new StarSave.Save();
       Object.assign(s.d,{normal:Array.from({length:12},()=>({stars:3,best:44})),hard:false,solo:true,xp:1770,selected:6});

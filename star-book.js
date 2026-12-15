@@ -3,12 +3,16 @@
 (() => {
   const {icon,btn,people,pad}=StarMenus;
   const {stages,names}=StarBattle;
-  const suits=['初次见面','心跳假日','夜跑搭档','海风球场','山间露营','晴空汽水','橘猫耳朵','初雪围巾','心形手势','小院午后','星河舞会','桃花约定'];
-  const requirements=['','','普通第 6 关','普通第 1 关','普通累计 9 星','普通第 5 关','任一宠物 Lv.3','普通第 2 关','星蚀累计 3 星','','普通第 3 关','普通第 4 关'];
+  const suits=['初次见面','心跳假日','夜跑搭档','海风球场','山间露营','晴空汽水','橘猫耳朵','初雪围巾','心形手势','小院午后','星河舞会','桃花约定','汐湾水手','晨钟礼服','深海星纱','炽凤羽衣','星蚀誓约','破晓星冠'];
+  const requirements=['','','普通第 6 关','普通第 1 关','普通累计 9 星','普通第 5 关','任一宠物 Lv.3','普通第 2 关','星蚀累计 3 星','','普通第 3 关','普通第 4 关','普通第 8 关','普通第 12 关','星蚀第 7 关','星蚀第 12 关','领取热度 8 奖励','领取热度 12 奖励或荣耀兑换'];
   const total=records=>records.reduce((sum,r)=>sum+(r?.stars||0),0);
   function unlocked(save,id){
     if(id===null)return true;
     if(!Number.isInteger(id)||id<0||id>=suits.length)return false;
+    if(id>=12){
+      const d=save.d;
+      return !![d.normal[7],d.normal[11],d.eclipse[6],d.eclipse[11],d.heatClaimed.includes(8),d.heatClaimed.includes(12)||d.trialShop.includes('crown')][id-12];
+    }
     if(id===4)return total(save.d.normal)>=9;
     if(id===6)return Object.keys(StarSave.pets).some(p=>save.petLevel(p)>=3);
     if(id===8)return total(save.d.eclipse)>=3;
@@ -37,7 +41,7 @@
     const count=suits.filter((_,i)=>unlocked(save,i)).length;
     const action=btn('wear:'+who+':auto','随场景','',auto)+btn('wear:'+who+':'+selected,locked?'未解锁':preview&&equal?'已穿上':'穿上','primary',locked||!preview||equal);
     return {title:'双人衣橱',ico:'bag',wide:true,body:
-      '<div class="wb-tabs">'+tabs+'<small>已收集 '+count+' / 12</small></div>'+
+      '<div class="wb-tabs">'+tabs+'<small>已收集 '+count+' / 18</small></div>'+
       '<div class="wb-closet"><div class="wb-mirror"><div class="wb-scene"><canvas width="154" height="88" data-try="'+worn.map(v=>v??'-').join(',')+'"></canvas>'+
       '<div class="wb-names">'+names+'</div></div><h3>'+title+'</h3><small>'+label+'</small><div class="row">'+action+'</div></div>'+
       '<div class="wb-grid">'+grid+'</div></div>'};
@@ -109,7 +113,7 @@
   const unseen=(save,page)=>page.open&&!save.d.readMail.includes(page.id);
   function hasNews(save){
     const {journal,mail}=contents(save);
-    return journal.some(page=>unseen(save,page))||mail.some(page=>unseen(save,page));
+    return Object.keys(names).some(id=>save.mastery(id).ready)||journal.some(page=>unseen(save,page))||mail.some(page=>unseen(save,page));
   }
   function pick(save,sections,[group,id]){
     const next=pages=>pages.find(p=>unseen(save,p));
@@ -121,9 +125,9 @@
   function book(save,args){
     const sections=contents(save);
     const {group,pages,page}=pick(save,sections,args);
-    const red=p=>group!=='monsters'&&unseen(save,p);
+    const red=p=>group==='monsters'?save.mastery(p.id).ready:unseen(save,p);
     const tabs=Object.entries({journal:'旅行日记',mail:'远方来信',monsters:'魔物图鉴'}).map(([key,title])=>{
-      const news=key!=='monsters'&&sections[key].some(p=>unseen(save,p));
+      const news=sections[key].some(p=>key==='monsters'?save.mastery(p.id).ready:unseen(save,p));
       return btn('book:'+key,title,(key===group?'on ':'')+(news?'wb-news':''));
     }).join('');
     const index=pages.map(p=>btn('book:'+group+':'+p.id,'<em>'+(p.open?p.tag:icon('lock'))+'</em>'+(p.short||p.title),
@@ -133,8 +137,11 @@
     if(!page.open){
       article='<div class="wb-locked">'+icon('letter')+'<h3>'+(page.short||page.title)+'</h3><p>'+page.need+'</p></div>';
     }else if(group==='monsters'){
+      const m=save.mastery(page.id);
+      const reward=[m.gold?'星愿币 +'+m.gold:'',m.cores?'晶核 +'+m.cores:'',m.seals?'徽印 +'+m.seals:'',m.lv===1?'破防 +12%':''].filter(Boolean).join(' · ');
       article=hero+'<h3>'+page.title+'　<small>击败 '+page.kills+' 次</small></h3><p>'+page.bio+'</p><p class="wb-move">'+page.move+'</p>'+
-        '<small>从本版起记录击败次数</small>';
+        '<p>熟练度 Lv.'+m.lv+(m.lv>=2?' · 破防 +12%':'')+(m.target?' · '+m.target+' 次奖励 '+reward:' · 已满级')+'</p>'+
+        (m.target?btn('mastery:'+page.id,'领取熟练奖励','primary',!m.ready):'');
     }else{
       const next=page.id==='d5'?btn('book:journal:wish',icon('letter')+'拼好两半心愿信','primary'):'';
       article=hero+'<h3>'+page.title+'</h3><p>'+page.text+'</p>'+(page.from?'<div class="wb-sign">—— '+page.from+'</div>':next);
@@ -187,6 +194,7 @@
   }
   function command(code,{save,show,toast,refresh}){
     const [cmd,arg,choice]=code.split(':');
+    if(cmd==='mastery'){const note=save.claimMastery(arg);if(note)toast(note);refresh();show('book:monsters:'+arg,true);return true}
     if(cmd==='wardrobe'){show(code,choice!==undefined);return true}
     if(cmd==='wear'){
       const id=choice==='auto'?null:Number(choice);

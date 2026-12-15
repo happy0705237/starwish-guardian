@@ -494,7 +494,7 @@ function decodeQrFromRgba(width, height, rgba) {
       };
 
       const startAt = Date.now();
-      while (Date.now() - startAt < 65000) {
+      while (Date.now() - startAt < 120000) {
         const st = await host.evaluate(() => {
           const g = window.__hostBattle;
           if (!g) return null;
@@ -508,6 +508,9 @@ function decodeQrFromRgba(width, height, rgba) {
             time: g.time,
             freeze: g.freeze,
             charge: g.charge,
+            chargeNeed: g.chargeNeed,
+            holdRate: g.holdRate,
+            revivesLeft: g.revivesLeft,
             hug: g.hug,
             gate: g.gate,
             barrier: g.barrier,

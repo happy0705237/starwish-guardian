@@ -164,6 +164,8 @@
     return {
       kit,
       ranks,
+      rune: d.runeEquip[role],
+      bestiaryMastery: save.options().bestiaryMastery,
       outfit: d.outfits[role] ?? null,
       autoAttack: !!d.autoAttack,
       level: save.rank.level,
@@ -190,6 +192,7 @@
       profile: myProfile(),
     };
     if (isHost()) {
+      payload.contracts = ui.save.options().contracts;
       payload.hostRole = state.hostRole;
       payload.selectedStage = state.selectedStage;
       payload.selectedHard = state.selectedHard;
@@ -597,6 +600,7 @@
       case 'hello': {
         state.peerProfile = data.profile || null;
         if (isGuest()) {
+          state.contracts = Array.isArray(data.contracts) ? data.contracts.filter(id => Object.hasOwn(StarBattle.contracts,id)) : [];
           if (typeof data.hostRole === 'number') state.hostRole = data.hostRole;
           if (typeof data.selectedStage === 'number') state.selectedStage = data.selectedStage;
           if (typeof data.selectedHard === 'boolean') state.selectedHard = data.selectedHard;
@@ -721,10 +725,14 @@
     gear[gr] = guestP.kit.slice();
     outfits[hr] = hostP.outfit;
     outfits[gr] = guestP.outfit;
+    const profiles = hr ? [guestP, hostP] : [hostP, guestP];
     autoByHero[hr] = !!hostP.autoAttack;
     autoByHero[gr] = !!guestP.autoAttack;
     return {
       ...baseOpts,
+      heroProfiles: profiles.map(p => ({level:p.level,ranks:p.ranks})),
+      runes: profiles.map(p => Object.hasOwn(StarBattle.runes,p.rune) ? p.rune : null),
+      bestiaryMastery: hostP.bestiaryMastery,
       solo: false,
       gear,
       outfits,
@@ -742,24 +750,16 @@
     if (!gp || !game.team?.[gr]) return;
     const h = game.team[gr];
     const kit = h.kit;
-    const hpBase = kit[1] === 'scarf' ? 9 : kit[1] === 'pendant' ? 6 : 7;
-    const hpRank = gp.ranks?.[kit[1]] || 0;
-    const wRank = gp.ranks?.[kit[0]] || 0;
-    const sRank = gp.ranks?.[kit[2]] || 0;
-    const lv = Math.max(1, gp.level || 1);
-    const mealSoup = Number(game.meal === 'soup');
-    const extraEmber = 2 * (game.talents?.ember || 0);
-    const maxHp = hpBase + Math.floor(lv / 3) + hpRank + mealSoup + extraEmber;
-    const hpRatio = h.max ? h.hp / h.max : 1;
-    h.max = maxHp;
-    h.hp = Math.min(maxHp, Math.max(1, Math.round(maxHp * hpRatio)));
-    const blessings = game.trial?.blessings || [];
-    const might = blessings.filter(id => id === 'might').length;
-    const haste = blessings.filter(id => id === 'haste').length;
-    const boost = (game.meal === 'pie' ? 1.12 : 1) * (1 + 0.18 * might) * (1 + 0.16 * (game.talents?.fire || 0));
-    h.power = (1 + (lv - 1) * 0.03 + wRank * 0.07) * boost;
-    const baseCd = items[kit[2]].cd * (kit[1] === 'feather' ? 0.85 : 1);
-    h.cooldown = baseCd * (1 - sRank * 0.05) * game.cdRate * (0.8 ** haste) * (0.82 ** (game.talents?.wing || 0));
+    // 与本地共用配装公式，保留上一航段的剩余生命和祝福。
+    const gifts=game.trial?.blessings||[], r=game.talents||{};
+    const stats=StarBattle.heroStats(kit,{
+      level:gp.level,ranks:gp.ranks,meal:game.meal,rune:h.rune,
+      boost:(game.meal==='pie'?1.12:1)*(1+.18*gifts.filter(k=>k==='might').length)*(1+.16*(r.fire||0)),
+      cdRate:(game.teamCdRate||game.cdRate)*.8**gifts.filter(k=>k==='haste').length*.82**(r.wing||0)
+    });
+    stats.max+=2*(r.ember||0)+(game.endless?.upgrades.vitality||0);
+    stats.hp=Math.min(stats.max,h.hp);
+    Object.assign(h,stats);
   }
 
   function buildBattleContext(game) {
@@ -768,6 +768,9 @@
       index: game.index,
       hard: !!game.hard,
       hostRole: state.hostRole,
+      battleId: game.lanId,
+      contracts: game.contracts, runes: game.runes, par: game.level.par,
+      chargeNeed: game.chargeNeed, revivesLeft: Number.isFinite(game.revivesLeft)?game.revivesLeft:null,
       gear: game.team.map(h => h.kit.slice()),
       outfits: game.outfits.slice(),
       meal: game.meal || null,
@@ -799,6 +802,7 @@
 
   function onHostBattlePrepared(game) {
     if (!isHost()) return;
+    game.lanId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
     applyPeerHeroStats(game);
     snapAcc = 0;
     snapSeq = 0;
@@ -897,7 +901,8 @@
       started: !!g.started,
       result: g.result || '',
       freeze: R(g.freeze),
-      charge: R(g.charge),
+      charge: g.charge, chargeNeed: g.chargeNeed, revivesLeft: Number.isFinite(g.revivesLeft)?g.revivesLeft:null,
+      currentRescueTime: g.currentRescueTime,
       hug: R(g.hug),
       gate: !!g.gate,
       fog: !!g.fog,
@@ -929,7 +934,7 @@
         type: r.type,
         a: { x: R(r.a.x), y: R(r.a.y) },
         b: { x: R(r.b.x), y: R(r.b.y) },
-        age: R(r.age), life: R(r.life), width: r.width,
+        age: R(r.age), life: R(r.life), width: r.width, damage:r.damage,
         travel: !!r.travel,
         head: r.head ? { x: R(r.head.x), y: R(r.head.y) } : null,
         mover: !!r.mover,
@@ -938,7 +943,7 @@
       team: g.team.map(h => ({
         id: h.id, x: R(h.x), y: R(h.y), vx: R(h.vx), vy: R(h.vy),
         dir: h.dir, ground: !!h.ground, hp: h.hp, max: h.max,
-        kit: h.kit.slice(), cd: R(h.cd), dash: R(h.dash), dashCD: R(h.dashCD),
+        wardHit: h.wardHit, rune: h.rune, kit: h.kit.slice(), cd: R(h.cd), dash: R(h.dash), dashCD: R(h.dashCD),
         dashDir: h.dashDir, airDash: !!h.airDash, follow: R(h.follow),
         wind: R(h.wind), spin: R(h.spin), string: R(h.string), taut: h.taut || 0,
         anchor: h.anchor ? { x: R(h.anchor.x), y: R(h.anchor.y) } : null,
@@ -1023,7 +1028,10 @@
       teamHp: game.team.map(h => h.hp),
       teamMax: game.team.map(h => h.max),
       charge: game.charge,
-      lampHp: game.lamp ? game.lamp.hp : 10,
+      lampHp: game.lamp ? game.lamp.hp : 12, battleId: game.lanId,
+      grade:game.grade||null, heat:game.heat, coresEarned:game.coresEarned||0,
+      dustEarned:game.dustEarned||0, sealsEarned:game.sealsEarned||0, trialTier:game.trialTier||0,
+      consolation:game.consolation||null, lossRatio:game.lossRatio, boss:game.level.boss||null,
       trial: game.trial ? {
         set: game.trial.set,
         bosses: game.trial.bosses.slice(),
@@ -1061,11 +1069,12 @@
       ? { ...base, boss: null, tip: StarNight.weather[ctx.nightMeta.climate][1] }
       : base;
     const m = {
-      isMirror: true,
+      isMirror: true, lanId:ctx.battleId, contracts:ctx.contracts||[], runes:ctx.runes||[],
+      chargeNeed:ctx.chargeNeed||100, revivesLeft:ctx.revivesLeft??Infinity, currentRescueTime:ctx.rescueTime,
       index: ctx.index,
       hard: ctx.hard,
       solo: false,
-      level,
+      level:{...level,par:ctx.par||level.par},
       act: 0,
       scene: { name: level.acts?.[0]?.name || level.title, traits: level.acts?.[0]?.traits || [] },
       elapsed: 0,
@@ -1133,12 +1142,25 @@
   }
 
   function onGuestStart(ctx) {
+    // Carry this guest's own awards across segments, including a mid-segment reconnect.
+    let coins = 0;
+    if (ctx.nightMeta?.segment > 0) {
+      let previous = mirror?.endless;
+      if (!previous) {
+        try { previous = JSON.parse(sessionStorage.getItem('starwish.lan.paid'))?.result?.endless; } catch {}
+      }
+      if (previous?.seed === ctx.nightMeta.seed &&
+          (previous.segment + 1 === ctx.nightMeta.segment || mirror?.lanId === ctx.battleId)) {
+        coins = previous.coins;
+      }
+    }
     mirrorCtx = ctx;
     state.hostRole = ctx.hostRole;
     state.waitingPeer = false;
     prevSnap = currSnap = null;
     lastSnapSeq = 0;
     mirror = createMirror(ctx);
+    if (mirror.endless) mirror.endless.coins = coins;
     ui.enterGuestBattle(mirror, ctx);
     sendGuestInput(true);
     updateHeaderBadge();
@@ -1170,6 +1192,9 @@
     mirror.result = snap.result;
     mirror.freeze = snap.freeze;
     mirror.charge = snap.charge;
+    mirror.chargeNeed = snap.chargeNeed||100;
+    mirror.revivesLeft = snap.revivesLeft??Infinity;
+    mirror.currentRescueTime = snap.currentRescueTime||mirror.rescueTime;
     mirror.hug = snap.hug;
     mirror.gate = snap.gate;
     mirror.fog = snap.fog;
@@ -1241,8 +1266,15 @@
   }
 
   function onGuestResult(payload) {
-    if (!mirror || mirror._guestResultApplied) return;
+    if (!mirror || mirror._guestResultApplied || payload.battleId!==mirror.lanId) return;
+    // Replaying a final snapshot after reconnect must never pay twice.
+    let replay=null;
+    try {
+      const last=JSON.parse(sessionStorage.getItem('starwish.lan.paid'));
+      if(payload.battleId && last?.id===payload.battleId) replay=last.result;
+    } catch {}
     mirror._guestResultApplied = true;
+    mirror.grade=payload.grade;mirror.heat=payload.heat||0;mirror.lossRatio=payload.lossRatio;
     mirror.result = payload.result;
     mirror.time = payload.time;
     mirror.downs = payload.downs;
@@ -1261,13 +1293,17 @@
 
     // Independent local save for guest
     const save = ui.save;
-    const savedHard = save.d.hard;
+    if(replay){
+      Object.assign(mirror,replay);ui.onGuestBattleFinished(mirror);return;
+    }
+    const savedHard = save.d.hard, savedSelection=save.d.selected;
     try {
       if (payload.mode === 'stage') {
         save.d.hard = !!payload.hard;
         if (payload.result === 'win') {
           mirror.prize = save.reward(mirror);
         } else {
+          save.consolation(mirror);
           save.recordKills(mirror);
           save.write();
         }
@@ -1281,7 +1317,8 @@
           best = t.total;
           save.d.trialBest[key] = t.total;
         }
-        mirror.trial = { ...t, best, record, options: { hard: payload.hard, solo: false } };
+        mirror.trial = { ...t, key, best, record, options: { hard: payload.hard, solo: false } };
+        if(t.complete && payload.result==='win')StarTrial.award(save,mirror,mirror.trial);
         save.recordKills(mirror);
         save.write();
       } else if (payload.mode === 'night' && payload.night) {
@@ -1291,18 +1328,24 @@
         const old = save.d.nightBest[key];
         const newRecord = n.cleared > 0 && (!old || old.waves < n.cleared || (old.waves === n.cleared && old.ms > ms));
         if (newRecord) save.d.nightBest[key] = { waves: n.cleared, ms, seed: n.seed };
-        if (payload.result === 'win' && n.gold) save.d.gold += n.gold;
         mirror.newRecord = newRecord;
-        mirror.gold = n.gold;
-        mirror.endless = { ...n };
+        mirror.level.boss=payload.boss;
+        mirror.endless = { ...n, coins: mirror.endless.coins };
+        StarNight.award(save,mirror,mirror.endless,payload.result==='win');
         save.recordKills(mirror);
         save.write();
       }
     } finally {
       save.d.hard = savedHard;
+      if(savedHard!==!!payload.hard||!save.unlocked(save.d.selected))save.d.selected=savedSelection;
       save.write();
     }
 
+    try {
+      const result={};
+      for(const k of ['trial','endless','prize','consolation','gold','coresEarned','dustEarned','sealsEarned','trialTier','wardUnlocked','newRecord'])result[k]=mirror[k];
+      sessionStorage.setItem('starwish.lan.paid',JSON.stringify({id:payload.battleId,result}));
+    } catch {}
     ui.playMirrorEffect(payload.result, null, null, null);
     ui.onGuestBattleFinished(mirror);
   }
@@ -1565,12 +1608,13 @@
 
     // 4. Bond energy & pulse (diff-only)
     if (bondBtn) {
-      const ready = game.charge >= 100;
+      const ready = game.charge >= game.chargeNeed;
+      const exhausted = game.revivesLeft===0 && game.living.length<2;
       if (handsPrev.bReady !== ready) {
         handsPrev.bReady = ready;
         bondBtn.classList.toggle('ready', ready);
       }
-      const txt = ready ? (game.near ? '拥抱!' : '靠近') : Math.floor(game.charge) + '%';
+      const txt = exhausted && !['phoenix','eclipse'].includes(game.barrier) ? '耗尽' : ready ? (game.near||exhausted ? '拥抱!' : '靠近') : Math.floor(game.charge/game.chargeNeed*100) + '%';
       if (bondSmall && handsPrev.bText !== txt) {
         handsPrev.bText = txt;
         bondSmall.textContent = txt;
@@ -1584,7 +1628,7 @@
     const [w, c, s] = profile.kit || ['wand', 'scarf', 'meteor'];
     const suitName = profile.outfit != null ? '自定义穿搭' : '随场景穿搭';
     return (items[w]?.name || w) + ' · ' + (items[c]?.name || c) + ' · ' + (items[s]?.name || s) +
-      ' ｜ Lv.' + (profile.level || 1) + ' · ' + suitName + (profile.autoAttack ? ' · 自动普攻' : '');
+      ' ｜ Lv.' + (profile.level || 1) + ' · ' + suitName + ' · ' + (StarBattle.runes[profile.rune]?.[0]||'无符文') + (profile.autoAttack ? ' · 自动普攻' : '');
   }
 
   function buildDialog(save) {
@@ -1637,6 +1681,8 @@
     }
 
     // 4. Active Room (QR Invite + Lobby)
+    const pactIds=isHost()?save.options().contracts:state.contracts||[];
+    const pactInfo='契约 '+pactIds.length*2+' · '+(pactIds.map(id=>StarBattle.contracts[id][0]).join('、')||'未启用')+' · 图鉴克制以房主为准';
     const mine = myProfile();
     const peer = state.peerProfile;
     const hr = state.hostRole;
@@ -1703,9 +1749,9 @@
         btn('lan:tab:night', '无尽星夜', state.lobbyTab === 'night' ? 'on' : '')
       );
       if (state.lobbyTab === 'stage') {
-        const hardOpen = save.done >= (state.selectedStage >= 6 ? 12 : 6);
+        const hardOpen = save.hardOpen(state.selectedStage);
         const grid = stages.map((st, idx) => {
-          const unlocked = idx === 0 || (state.selectedHard ? (save.done >= (idx >= 6 ? 12 : 6) && (idx === 6 || !!save.d.eclipse[idx - 1])) : !!save.d.normal[idx - 1]);
+          const unlocked = save.unlocked(idx, state.selectedHard);
           return btn('lan:stage:' + idx, pad(idx) + (st.boss ? '👑' : ''), state.selectedStage === idx ? 'on' : '', !unlocked);
         }).join('');
         const st = stages[state.selectedStage];
@@ -1714,6 +1760,7 @@
           '<div class="lan-stage-grid">' + grid + '</div>' +
           '<div class="lan-stage-meta"><span>' + pad(state.selectedStage) + ' · ' + st.title + (state.selectedHard ? '（星蚀）' : '（普通）') + '</span>' +
           btn('lan:toggleHard', (state.selectedHard ? '星蚀' : '普通') + ' ⇄', '', !hardOpen) + '</div>' +
+          row(btn('pact','星辉契约','',save.done<6),pactInfo)+
           row(btn('lan:goStage', icon('cross') + (state.peerOnline ? '双机出发！' : '等待搭档加入…'), 'primary', !state.peerOnline)) +
           '</div>';
       } else if (state.lobbyTab === 'trial') {
@@ -1738,7 +1785,7 @@
     } else {
       const st = stages[state.selectedStage] || stages[0];
       const modeText = state.lobbyTab === 'trial' ? '首领试炼' : state.lobbyTab === 'night' ? '无尽星夜' : pad(state.selectedStage) + ' ' + st.title + (state.selectedHard ? '（星蚀）' : '（普通）');
-      modePicker = '<p class="hint">房主正在选择：<b>' + modeText + '</b>。你可以先点击上方「我的装备 / 我的衣橱」自由搭配，等待房主开战！</p>';
+      modePicker = (state.lobbyTab==='stage'?row(pactInfo):'')+'<p class="hint">房主正在选择：<b>' + modeText + '</b>。你可以先点击上方「我的装备 / 我的衣橱」自由搭配，等待房主开战！</p>';
     }
 
     return {
@@ -1862,14 +1909,17 @@
       }
       case 'stage': {
         state.selectedStage = Number(arg) || 0;
-        if (state.selectedHard && ui.save.done < (state.selectedStage >= 6 ? 12 : 6)) state.selectedHard = false;
+        if (state.selectedHard && !ui.save.hardOpen(state.selectedStage)) state.selectedHard = false;
         syncLobbyMeta();
         ui.show('lan', true);
         return true;
       }
       case 'toggleHard': {
-        if (ui.save.done < (state.selectedStage >= 6 ? 12 : 6)) return true;
+        if (!ui.save.hardOpen(state.selectedStage)) return true;
         state.selectedHard = !state.selectedHard;
+        if (!ui.save.unlocked(state.selectedStage, state.selectedHard)) {
+          state.selectedStage = ui.save.nextStage(state.selectedStage >= 6 ? 6 : 0, state.selectedHard);
+        }
         syncLobbyMeta();
         ui.show('lan', true);
         return true;
@@ -1882,6 +1932,7 @@
       }
       case 'goStage': {
         if (!isHost() || !state.peerOnline) return true;
+        if (!ui.save.unlocked(state.selectedStage, state.selectedHard)) return true;
         ui.save.d.selected = state.selectedStage;
         ui.save.d.hard = state.selectedHard;
         ui.save.write();
@@ -1890,10 +1941,8 @@
       }
       case 'goTrial': {
         if (!isHost() || !state.peerOnline) return true;
-        const t = new StarTrial.Trial(ui.save, state.trialSet);
-        t.options = mergeOptions(t.options);
-        t.key = StarTrial.keyFor(t.options) + (state.trialSet === 'classic' ? '' : state.trialSet);
-        ui.go('fight', t);
+        // prepare() binds the actual co-op loadout and best time, also on retries.
+        ui.go('fight', new StarTrial.Trial(ui.save, state.trialSet));
         return true;
       }
       case 'goNight': {

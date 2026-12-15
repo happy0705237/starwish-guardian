@@ -3,7 +3,7 @@
   const {icon,btn,row,people}=StarMenus,{meals}=StarSave;
   const {bosses,gifts,keyFor,mode}=StarTrial;
   const info=s=>'<p class="hint">'+s+'</p>';
-  const summary=d=>'普通 '+d.normal.length+'/12　星蚀 '+d.eclipse.filter(Boolean).length+'/12　'+icon('coin')+d.gold;
+  const summary=d=>'普通 '+d.normal.filter(Boolean).length+'/12　星蚀 '+d.eclipse.filter(Boolean).length+'/12　'+icon('coin')+d.gold;
   function kitchen(save){
     const d=save.d;
     const bag=row(...Object.entries(d.bag).map(([id,n])=>icon(id)+StarSave.crops[id].name+' ×'+n));
@@ -31,7 +31,8 @@
     return {title:'星夜试炼',ico:'crown',body:
       row(...['classic','dawn','both'].map((id,i)=>btn('trial:'+id,['星愿三首领','晨光三首领','双卷六首领'][i],id===set?'on':'')))+
       '<div class="boss-line">'+bosses.map(i=>'<div><canvas width="122" height="100" data-chief="'+i+'"></canvas>'+StarBattle.stages[i].title+'</div>').join('')+'</div>'+
-      row(mode(d),best?'最快 '+secs(best):'暂无纪录')+
+      row(mode(d),best?'最快 '+secs(best):'暂无纪录',StarTrial.tiers[d.trialTiers[keyFor(d)+(set==='classic'?'':set)]||0])+
+      row('试炼徽印 '+icon('seal')+d.seals,btn('glory','荣耀兑换','',save.done<6))+
       info('跳过殿前幕，依次击败首领。每场保留剩余生命，选一项祝福再出发。仅累计战斗用时，重来从第一场开始。')+
       '<p class="light">试炼不消耗便当，不影响主线成绩。单人和双人分别计时。</p>'+
       row(btn('close','返回'),btn(set==='classic'?'challenge':'challenge:'+set,locked?'普通第 '+(set==='classic'?6:12)+' 关后开启':'开始连战','primary',locked))};
@@ -42,6 +43,7 @@
     const again=row(btn('map','返回地图'),btn('reset','重新连战','primary'));
     if(lost)return {title:'试炼止步 · '+g.level.title,ico:'cross',body:head+info(g.level.tip)+report(g)+again};
     if(t.complete)return {title:'星夜试炼 · 完成',ico:'crown',body:head+
+      row('段位 · '+StarTrial.tiers[g.trialTier],icon('seal')+'徽印 +'+g.sealsEarned,g.wardUnlocked?'获得晨曦庇佑':'')+
       info(t.times.map((n,i)=>StarBattle.stages[bosses[i]].title+' '+secs(n)).join('　')+'\n全程受击 '+t.hits+' 次　倒下 '+t.downs+' 次')+
       '<h3>最后一战 · '+g.level.title+'</h3>'+report(g)+again};
     const choices=Object.entries(gifts).map(([id,v])=>btn('bless:'+id,icon(v.icon)+'<strong>'+v.name+'</strong><small>'+v.text+'</small>','tile')).join('');

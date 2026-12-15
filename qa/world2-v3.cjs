@@ -49,6 +49,12 @@ function complete(g,acts){
     s.acts.forEach(a=>titles.add(a.name));
     assert.equal(save.unlocked(i),true);
     if(i<11)assert.equal(save.unlocked(i+1),false);
+    // 用第一卷的实际收入强化两人的共用主手，第二卷延续本档。
+    if(i===6){
+      for(const rank of [1,2]){
+        save.upgrade('wand');assert.equal(save.d.ranks.wand,rank);
+      }
+    }
     const g=new Battle(i,save.options());
     complete(g,[0,1,2]);
     assert.equal(g.starsWon,3,s.title);
@@ -79,7 +85,7 @@ function complete(g,acts){
   const [h,m]=g.team;
   h.x=608;g.enemies=[];
   g.progress(dt);assert.ok(!g.gate,'star not collected');
-  g.pickup=null;g.progress(dt);assert.ok(g.gate&&!g.shift);
+  g.pickup=null;repeat(89,()=>g.progress(dt));assert.equal(g.actWave,2);g.enemies=[];g.progress(dt);assert.ok(g.gate&&!g.shift);
   Object.assign(h,{hp:3,cd:2.25,wind:.18,combo:2,chain:.53,shots:8});
   Object.assign(m,{x:596,hp:4,cd:7.35,gold:true});
   g.charge=73;
@@ -136,13 +142,13 @@ function complete(g,acts){
   }
   for(const i of [2,6]){
     const g=inAct(i,2);
-    g.terrain(6.1);g.progress(dt);
-    assert.equal(g.enemies.length,4);assert.ok(g.lamp.second);
+    g.terrain(8.1);g.progress(dt);
+    assert.equal(g.enemies.length,6);assert.ok(g.lamp.second);g.terrain(8);g.progress(dt);assert.equal(g.enemies.length,9);
     g.lamp.hp=1;g.orb(g.lamp,0,0);g.hazards(dt);g.progress(dt);
     assert.equal(g.result,'loss');
   }
   for(const i of [4,8,10]){
-    const g=inAct(i,2),p=g.team[0];g.enemies=[];
+    const g=inAct(i,2),p=g.team[0];g.enemies=[];g.progress(.75);assert.ok(g.enemies.some(e=>e.elite));g.enemies=[];
     for(const o of g.nodes){
       g.progress(dt);assert.equal(g.result,'');
       p.x=o.x;p.y=o.y+20;
@@ -151,7 +157,7 @@ function complete(g,acts){
     }
     g.progress(dt);assert.equal(g.result,'win');
   }
-  console.log('PASS interactive props, spring, two waves, lamp loss, paired switches and dash-only rings');
+  console.log('PASS interactive props, spring, three waves, lamp loss, paired switches and dash-only rings');
 }
 {
   // 逐种验证半血锁血，直接交互破盾时不借助路线的伤害或 AI。
@@ -324,7 +330,7 @@ function prepare(i,turn,expected,phase2=false){
   s.plant(1,'tomato');assert.equal(s.plot(1).sec,45);
   win();win();s.plant(2,'berry');assert.equal(s.plot(2).sec,60);
   assert.equal(s.pat('otter'),undefined);
-  now+=60000;assert.ok(s.harvest(2));assert.equal(d.bag.berry,1);
+  now+=60000;assert.ok(s.harvest(2));assert.equal(d.bag.berry,2);
   win();assert.ok(s.pat('otter'));assert.equal(d.petXP.otter,1);
   assert.ok(!s.pat('otter').includes('+1'));s.plant(2,'melon');assert.equal(s.plot(2),null);
   win();s.plant(2,'melon');assert.equal(s.plot(2).sec,150);
@@ -332,7 +338,7 @@ function prepare(i,turn,expected,phase2=false){
   assert.ok(!s.trade('lunch'));assert.ok(s.harvest(0));assert.ok(s.trade('lunch'));
   assert.equal(s.useMeal(),'bento');
   assert.ok(s.cook('souffle'));assert.equal(s.useMeal(),'souffle');
-  assert.deepEqual([d.bag.melon,d.bag.berry],[0,0]);
+  assert.deepEqual([d.bag.melon,d.bag.berry],[0,3]);
   d.bag.berry=2;assert.ok(s.cook('berrypie'));assert.equal(s.useMeal(),'berrypie');
   const budget=d.gold;
   assert.ok(s.place(0,'chime')&&s.place(1,'arch'));
@@ -381,7 +387,7 @@ function prepare(i,turn,expected,phase2=false){
     assert.equal(f.combo,StarBattle.comboFor(gear(skill).reverse()));
     if(skill==='meteor')assert.equal(f.stars.filter(o=>o.echo).length,3);
     if(skill==='bloom')assert.ok(f.aura&&f.team.every(h=>h.hp===7));
-    if(skill==='freeze')assert.ok(f.freeze===2&&f.enemies[0].weak===5);
+    if(skill==='freeze')assert.ok(f.freeze===2*.78&&f.enemies[0].weak===5);
     if(skill==='reflect')assert.ok(f.team.every(h=>h.mirror===3&&!h.cd));
   }
   assert.equal(names.size,4);
@@ -406,7 +412,7 @@ function prepare(i,turn,expected,phase2=false){
     assert.equal(new Trial(save,set).best,trial.total);
   }
   assert.equal(Object.keys(d.trialBest).length,3);
-  assert.deepEqual(d.normal,before);assert.equal(d.meal,'souffle');assert.equal(d.gold,160);
+  assert.deepEqual(d.normal,before);assert.equal(d.meal,'souffle');assert.equal(d.gold,100);
   const types=new Set(),biomes=new Set();
   for(const seed of [1234,1235,1236])for(let i=0;i<18;i++){
     const chart=StarNight.sector(seed,i,false);

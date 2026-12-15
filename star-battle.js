@@ -8,7 +8,7 @@
     bell: {name:'霜晶铃',slot:0,unlock:4,cd:.48,hold:.5,moves:['地面震击凝聚霜铃，空中下砸激起冰柱和霜浪。','引爆霜铃，冰环减缓附近光弹。','霜铃向外展开，冲撞敌人。']},
     bow:  {name:'星轨弓',slot:0,unlock:6,cd:.26,hold:.55,moves:['向前速射，直线穿透两个目标。','贯穿光炮。收环后 0.18 秒内松手触发满月一击。','瞬发半蓄力贯穿箭。']},
     harp: {name:'同心星弦',slot:0,unlock:6,eclipse:1,cd:.4,hold:.5,moves:['交错音符点亮光弦。拉远至金色再靠拢，引发音爆。','放置 3 秒星锚，形成三角弦阵。','向搭档冲刺引爆金弦，获得短暂护盾。']},
-    scarf:   {name:'同心围巾', slot:1, unlock:0, text:'生命上限从 7 增至 9。适合留在搭档身边救援。'},
+    scarf:   {name:'同心围巾', slot:1, unlock:0, text:'生命上限从 7 增至 8。适合留在搭档身边救援。'},
     feather: {name:'风羽徽章', slot:1, unlock:0, text:'跑速提高 20%，主动技能的冷却时间缩短 15%。'},
     pendant: {name:'月光坠', slot:1, unlock:3, text:'生命上限降至 6，普通攻击的伤害提高 25%。'},
     twin:    {name:'双生手环', slot:1, unlock:6, eclipse:2, text:'两人都站着且处于可拥抱的距离时，佩戴者的普攻伤害提高 15%。亮起的心形连线表示加成生效。'},
@@ -18,7 +18,7 @@
     reflect: {name:'星光弹反', slot:2, unlock:6, eclipse:4, cd:7, text:'举起镜盾 0.8 秒，挡住伤害。每颗触碰镜盾的光弹都会折返追敌，造成 44 点伤害。其他招式只挡伤。'},
     compass:{name:'晨星罗盘',slot:1,unlock:9,text:'空中可冲刺两次，冲刺后 1.5 秒内下次攻击伤害 +30%。'},
     nova:{name:'晨钟星鸣',slot:2,unlock:10,cd:10,text:'清除近身光弹，音环造成 36 点伤害与高破防，使敌人 3 秒内多受 15% 伤害。'},
-    bond:    {name:'同心拥抱', unlock:5, text:'拥抱强化，伤害从 60 提升到 100，护盾延长至 4 秒。'}
+    bond:    {name:'同心拥抱', unlock:5, text:'拥抱强化，伤害从 60 提升到 100，护盾延长至 2.6 秒。'}
   };
   const itemOpen=(id,done,eclipseCount=0)=>Object.hasOwn(items,id)&&items[id].unlock<=done&&(items[id].eclipse||0)<=eclipseCount;
   const itemHint=id=>items[id]?.eclipse?'星蚀第 '+items[id].eclipse+' 关':items[id]?.unlock?'普通第 '+items[id].unlock+' 关':'初始开放';
@@ -37,7 +37,7 @@
     plain:{name:'同心拥抱',text:'回复生命、获得护盾，清除飞弹并反击。'},
     freeze_meteor:{name:'碎冰星爆',text:'拥抱额外造成 40 点伤害，拥抱的破防效率翻倍。'},
     bloom_meteor:{name:'繁花星阵',text:'拥抱后留下 3 秒花阵，阵内每秒回复 1 点生命。'},
-    bloom_freeze:{name:'静谧暖冬',text:'拥抱时两人回复全部生命，护盾额外延长 2 秒。'},
+    bloom_freeze:{name:'静谧暖冬',text:'拥抱时两人回复全部生命，护盾额外延长 1.5 秒。'},
     meteor_reflect:{name:'飞星回响',text:'追击 2 道星光，每道 18 点伤害。清掉的每颗光弹再追加一道，最多再加 3 道。'},
     bloom_reflect:{name:'花镜守望',text:'两人各获得 4 秒镜盾。反弹的每颗光弹造成 44 点伤害，并让反弹者回复 1 点生命。'},
     freeze_reflect:{name:'霜镜归时',text:'冻结敌人和敌方招式 1.5 秒，两人当前的技能冷却各减少 3 秒。'}
@@ -51,7 +51,7 @@
       tip:'每幕拾一颗金星，消灭魔物后往右走进星门。断桥木舟会移动，在红枫亭击打火灯笼三次能引发冲击波。',
       story:'纸翼蝠松开爪子，掉下一柄小剑。剑柄上画着一只狐狸，尾巴尖还沾着我们信封上的金粉。'},
     {title:'赤霞狐王',outfit:3,par:35,plats:[[120,230,118],[389,230,118]],
-      boss:'fox',hp:1440,
+      boss:'fox',hp:5000,
       intro:'狐狸捧着一封信，尾巴尖上还沾着金粉。',
       tip:'红带是冲刺路线。跳上浮台避开地面冲刺。半血时跳到另一侧浮台夺回心愿信，破盾后当心第二次冲刺。',
       story:'它一直追着信上的光跑，原来是想照亮回家的路。它把流霞扇交给我们。我们扇起一阵风，送它回了山里。'},
@@ -61,7 +61,7 @@
       tip:'冲刺急停离开冰柱预警，击打三次风铃可时停。最后拦住两波敌人，守住暖灯 12 秒。',
       story:'我们在雪地里捡到一枚月光坠。把它举到路灯前，才看清里面冻着半张写了字的纸。'},
     {title:'霜铃龙',outfit:7,par:46,plats:[[80,227,100],[270,238,100],[450,227,100]],
-      boss:'dragon',hp:2190,
+      boss:'dragon',hp:6000,
       intro:'钟声响了三下，湖面上升起一双冰蓝色的翅膀。',
       tip:'跑出冰柱的预警带，跳上浮台躲冰浪。半血时触碰两侧浮台上的冰铃来破盾，双人可以分头行动。破盾后当心反向冰浪。',
       story:'铃声停下，冰里的纸慢慢展开。那是我写的前半句，「往后的每一年……」后半句落到星海里去了。'},
@@ -71,7 +71,7 @@
       tip:'冲进紫门穿到另一端，星云台踩上 1.6 秒就会消失。最后踩亮或击亮左右印记召唤星炮。',
       story:'两半心愿靠在一起，发出和我们第一次牵手时一样的温度。星河尽头，月亮缺了一角。'},
     {title:'蚀月魔灵',outfit:10,par:60,plats:[[125,232,105],[410,232,105]],
-      boss:'eclipse',hp:3070,
+      boss:'eclipse',hp:6400,
       intro:'天亮之前，最后一片月影挡住了回家的路。',
       tip:'月蚀时跑进金色光柱，跳跃躲不开全屏月影。半血时同心能量会充满，靠近搭档并拥抱来破盾。之后光柱会变窄。',
       story:'「往后的每一年，我都想和你一起看第一场日出。」媛媛念完后半句，在信末又添了一行小字。\n「明早也行，记得叫我起床。」'}
@@ -82,13 +82,40 @@
     3:{plats:[[61,219,95],[260,172,120],[478,219,95]]},
     5:{plats:[[83,224,88],[468,224,88]]}
   };
-  const levelAt=(i,hard)=>hard&&stages[i].boss&&eclipseStages[i]?{...stages[i],plats:eclipseStages[i].plats}:stages[i];
+  const levelAt=(i,hard)=>hard?{...stages[i],par:Math.round(stages[i].par*1.12),plats:eclipseStages[i]?.plats||stages[i].plats}:stages[i];
+  const contracts={
+    swift:['疾风魔潮','出招间隔 −20%，光弹速度 +15%'],iron:['坚甲宿敌','敌人生命 +35%，首领韧性提高'],
+    fragile:['薄翼同行','受击额外失去 1 点生命'],scarce:['孤星相守','全队只可复活一次，便当留在仓库'],
+    dim:['微光同心','同心获取减少 35%'],volatile:['星烬自爆','小怪阵亡自爆，首领战每 18 秒降下星陨']
+  };
+  const runes={
+    evade_bolt:['星闪追光','极限闪避追射两道星矢，额外 +4 同心','星图工坊 · 45 星尘'],
+    air_double:['云步双跃','可二段跳，空中普攻与技能伤害 +12%','星蚀 08'],
+    mirror_surge:['镜返共振','弹反或冲刺闪避使全队技能冷却减少 1.2 秒','星蚀 10'],
+    glass_breaker:['孤注破阵','生命 −2，首领破防 +35%，眩晕伤害 ×1.85','契约热度 6'],
+    bond_spark:['双心余烬','拥抱后全队普攻 +22%、跑速 +15%，持续 6 秒','荣耀兑换 · 30 徽印'],
+    vanguard_ward:['晨曦庇佑','每幕首次受击免伤，反震附近敌人','试炼通关或 25 徽印']
+  };
+  function heroStats(kit,{level=1,ranks={},meal,rune,boost=1,cdRate=1}){
+    const acc=kit[1],tier=ranks[acc]||0,feather=acc==='feather'?tier:0;
+    const max=Math.max(3,hpFor(kit)+Math.min(3,Math.floor(level/4))+(acc==='scarf'?tier:0)+Number(meal==='soup')-2*Number(rune==='glass_breaker'));
+    return {max,hp:max,rune,wardHit:Number(rune==='vanguard_ward'),tier,weapon4:ranks[kit[0]]===4,skill4:ranks[kit[2]]===4,
+      power:(1+(level-1)*.025+(ranks[kit[0]]||0)*.07)*boost,
+      speed:acc==='feather'?235*(1+.03*feather):196,
+      cooldown:skillCD(kit)*(1-.03*feather)*(1-(ranks[kit[2]]||0)*.05)*cdRate};
+  }
+  function gradeFor(g){
+    const par=g.level.par,t=g.time;
+    const points=60+(!g.downs?20:0)+(t<=par?15:0)+(t<=par*.8?5:0)+
+      (!g.hits?20:g.hits<=3?10:g.hits<=6?5:0)+Math.min(15,3*(g.report.dodges[0]+g.report.dodges[1]));
+    return points>=105?'SS':points>=88?'S':points>=70?'A':'B';
+  }
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   const ease=(a,b,x)=>a+clamp(b-a,-x,x);
   const decay=(v,dt)=>Math.max(0,v-dt);
   const close=(a,b)=>Math.abs(a.x-b.x)<84&&Math.abs(a.y-b.y)<59;
-  const hpFor=gear=>gear[1]==='scarf'?9:gear[1]==='pendant'?6:7;
+  const hpFor=gear=>gear[1]==='scarf'?8:gear[1]==='pendant'?6:7;
   const skillCD=gear=>items[gear[2]].cd*(gear[1]==='feather'?.85:1);
   // 预警和实际判定共用边界。光弹按掠过角色后的距离另算。
   function threatened(a,p){
@@ -100,9 +127,15 @@
   const moves={dash:'霞光突袭',fan:'散星',pillar:'落焰',wave:'冰浪',moon:'月蚀'};
   class Battle{
     constructor(i,{autoAttack=false,autoByHero=null,solo=true,gear=defaults,enhanced=false,hard=false,level=1,ranks={},pet=null,decor=[],
-      cozy=decor.filter(Boolean).length,meal=null,outfits=[null,null],retry=false,trialMode=false,night=false,blessings=[]}={},emit=()=>{}){
+      cozy=decor.filter(Boolean).length,meal=null,outfits=[null,null],retry=false,trialMode=false,night=false,blessings=[],contracts=[],runes=[],bestiaryMastery=[],heroProfiles=[]}={},emit=()=>{}){
       this.autoAttack=autoAttack;this.autoByHero=Array.isArray(autoByHero)?autoByHero.slice():null;this.index=i;this.level=levelAt(i,hard);this.solo=solo;this.hard=hard;this.enhanced=enhanced;
       this.emit=emit;this.started=false;this.result='';this.time=this.freeze=this.charge=this.hug=this.waveNo=this.hits=this.downs=0;
+      this.challenge=night||trialMode;
+      this.contracts=this.challenge?[]:[...new Set(contracts)].filter(k=>Object.hasOwn(StarBattle.contracts,k));
+      this.heat=this.contracts.length*2;this.runes=runes.slice();this.bestiaryMastery=new Set(bestiaryMastery);
+      this.chargeNeed=100;this.totalRescues=0;this.spark=0;this.fallClock=18;
+      this.revivesLeft=this.hasContract('scarce')?1:hard?3:Infinity;
+      if(this.hasContract('scarce'))meal=null;
       this.waveWait=0;this.bullets=[];this.attacks=[];this.stars=[];
       this.seals=[];this.barrier='';
       this.outfits=outfits.slice();this.retry=retry;this.meal=meal;this.bento=meal==='bento';
@@ -116,17 +149,15 @@
       this.cdRate=decor.includes('fountain')?.92:1;
       const might=blessings.filter(id=>id==='might').length,haste=blessings.filter(id=>id==='haste').length;
       const boost=(meal==='pie'?1.12:1)*(1+.18*might);
-      this.pet=pet;this.petWait=5*this.cdRate;this.petPulse=0;this.charge=cozy*5;
+      this.pet=pet;this.petWait=5*this.cdRate;this.petPulse=0;this.gain(cozy*5);
       this.talent=pet?.lv>=5?pet.id:null;
       this.dashRate=(this.talent==='otter'?.8:1)*(meal==='berrypie'?.78:1)*(decor.includes('arch')?.88:1);
       this.holdRate=(meal==='souffle'?.75:1)/(decor.includes('chime')?1.1:1);
       this.platforms=this.level.plats.map(([x,y,w])=>({x,y,w}));
       this.floor=[...this.platforms,{x:0,y:300,w:640}];
       this.team=gear.map((kit,id)=>{
-        const hp=hpFor(kit)+Math.floor(level/3)+(ranks[kit[1]]||0)+Number(meal==='soup');
-        return {x:68+id*56,y:300,id,dir:1,vx:0,vy:0,ground:true,hp,max:hp,kit:kit.slice(),cd:0,
-          power:(1+(level-1)*.03+(ranks[kit[0]]||0)*.07)*boost,
-          cooldown:skillCD(kit)*(1-(ranks[kit[2]]||0)*.05)*this.cdRate*.8**haste,
+        const stats=heroStats(kit,{level,ranks,...heroProfiles[id],meal,rune:runes[id]||null,boost,cdRate:this.cdRate*.8**haste});
+        return {x:68+id*56,y:300,id,dir:1,vx:0,vy:0,ground:true,...stats,kit:kit.slice(),cd:0,
           dash:0,dashCD:0,dashDir:1,airDash:false,grace:0,follow:0,bounces:0,wind:0,pending:null,
           combo:0,chain:0,slam:null,bells:[],spin:0,string:0,taut:0,anchor:null,pulse:0,gold:false,
           shots:0,reload:0,inv:0,shield:0,mirror:0,flowerMirror:0,attack:0,cast:0,rescue:0,coyote:.1,buffer:0};
@@ -134,21 +165,44 @@
       this.nodes=[];this.risks=[];this.elapsed=0;
       if(!night)this.loadAct(this.level.boss&&(retry||trialMode)?1:0);
     }
+    hasContract(id){return this.contracts.includes(id)}
+    get currentRescueTime(){return Math.min(3,this.rescueTime+this.totalRescues*.5)}
+    control(e,time){
+      if(!e?.boss)return time;
+      e.ccCount=(e.ccCount||0)+1;
+      return time*Math.max(.45,.78**e.ccCount);
+    }
+    freezeFor(time){this.freeze+=this.control(this.enemies.find(e=>e.boss),time)}
+    breakGuard(e){
+      e.stagger=0;e.stun=this.control(e,2.2);e.action=null;e.wait=.65;
+      this.attacks=this.attacks.filter(b=>b.type!=='orb'||!this.team.some(h=>dist(h,b)<=240));
+      this.emit('break',e);
+    }
+    resonate(p){
+      if(p.rune==='mirror_surge')for(const h of this.team)h.cd=decay(h.cd,1.2);
+    }
     spawn(append=false){
-      const l=this.level, list=l.boss?[l.boss]:l.waves[this.waveNo];
+      const l=this.level, list=l.boss?[l.boss]:[...l.waves[this.waveNo]];
+      if(!l.boss&&!this.solo)list.push(list[this.waveNo%list.length]);
+      if(this.lamp&&this.hard&&append)list.push(list[0]);
+      this.actWave=(this.actWave||0)+1;
+      if(!append)this.waveMax=0;
       const p=this.platforms[l.route?.[this.waveNo]];
       if(this.endless)this.pickup=p?{x:p.x+p.w/2,y:p.y-28}:null;
       this.waveNo++;this.waveWait=0;
       const arrivals=list.map((kind,k)=>{
         const boss=!!l.boss;
-        const hp=Math.round((l.hp||window.StarActs.hp[kind])*(this.has('elite')?1.52:1)*(this.hard?1.35:1));
-        const x=boss?498:[409,534,278][k],y=boss?159:[121,202,189][k];
+        const elite=!boss&&!this.endless&&this.act===2&&this.actWave===2&&k===0;
+        const baseHp=this.challenge?window.StarActs.challengeHp[kind]:l.hp||window.StarActs.hp[kind];
+        const hp=Math.round(baseHp*(elite?1.52:1)*(this.hard?1.5:1)*(this.solo?1:boss?1.55:1.45)*(this.hasContract('iron')?1.35:1));
+        const x=boss?498:[409,534,278,181,350][k],y=boss?159:[121,202,189,121,173][k];
         const p=this.platforms[k%this.platforms.length];
         const ground=kind==='crab'||kind==='vine';
         const gx=ground?p.x+p.w/2:x,gy=ground?p.y-19:y;
-        return {kind,boss,k,base:ground?p:null,x:gx,y:gy,bx:gx,by:gy,dir:-1,age:0,hp,max:hp,flash:0,stun:0,rage:false,
-          stagger:0,limit:Math.round(hp*.31),turn:0,action:null,wait:boss?1.25:1.15+k*.86};
+        return {kind,boss,elite,ccCount:0,k,base:ground?p:null,x:gx,y:gy,bx:gx,by:gy,dir:-1,age:0,hp,max:hp,flash:0,stun:0,rage:false,
+          stagger:0,limit:Math.round(hp*(boss?this.hasContract("iron")?.40:.34:.31)),turn:0,action:null,wait:(boss?1.25:1.15+k*.86)*(this.hasContract("swift")?.8:1)};
       });
+      this.waveMax+=arrivals.reduce((sum,e)=>sum+e.max,0);
       this.enemies=append?[...this.enemies,...arrivals]:arrivals;
       if(this.waveNo>1)this.emit('wave');
     }
@@ -158,22 +212,33 @@
     get starsWon(){return this.result==='win'?1+Number(this.downs===0)+Number(this.time<=this.level.par):0}
     hurt(h,n,moon=false){
       if(!h.hp||!moon&&h.grace||h.inv>0||h.shield>0)return;
+      if(h.wardHit){
+        h.wardHit=0;h.inv=.78;
+        for(const e of this.enemies)if(dist(h,e)<=120){
+          if(!e.boss)e.x=clamp(e.x+Math.sign(e.x-h.x||1)*35,16,624);
+          this.hit(e,30,'ward',h.id,3);
+        }
+        this.emit('rupture',h);return;
+      }
+      if(this.hasContract('fragile'))n=Math.max(2,n+1);
       if(this.bento&&h.hp<=n){
-        this.bento=false;h.hp=1;h.inv=1.65;this.hits++;
+        this.bento=false;h.hp=1;h.inv=1.4;this.hits++;
         this.emit('bento',h);return;
       }
-      h.hp=Math.max(0,h.hp-n);h.inv=1.08;this.hits++;
+      h.hp=Math.max(0,Math.round((h.hp-n)*100)/100);h.inv=.78;this.hits++;
       this.emit('hurt',h,n);
       if(!h.hp){this.downs++;this.cancel(h);h.vx=0;h.vy=Math.max(h.vy,0);h.rescue=0;this.emit('down',h)}
     }
     heal(h,n){
       if(!h.hp)return;
-      const gain=Math.min(n,h.max-h.hp);h.hp+=gain;
+      const gain=Math.round(Math.min(n,h.max-h.hp)*100)/100;h.hp=Math.round((h.hp+gain)*100)/100;
       if(gain)this.emit('heal',h,gain);
     }
     revive(h){
+      if(h.hp||this.revivesLeft<=0)return;
+      this.revivesLeft--;this.totalRescues++;
       this.report.rescues[1-h.id]++;
-      h.hp=3;h.inv=1.65;h.rescue=0;this.emit('revive',h);
+      h.hp=3;h.inv=1.4;h.rescue=0;this.emit('revive',h);
     }
     protect(e){
       this.barrier=e.kind;e.action=null;e.wait=2.5;e.stun=e.stagger=0;
@@ -183,7 +248,7 @@
       this.seals=ids.map(i=>{
         const p=this.platforms[i];return {x:p.x+p.w/2,y:p.y-29};
       });
-      if(e.kind==='eclipse')this.charge=100;
+      if(e.kind==='eclipse')this.charge=this.chargeNeed;
       if(e.y>300)e.y=159;
       this.risks=[];this.nodes=[];this.prison=null;
       if(['whale','stag','phoenix'].includes(e.kind))this.createSeals();
@@ -197,25 +262,31 @@
     }
     bond(){
       if(this.hug)return;
-      if(this.charge<100){this.emit('note','命中敌人积攒同心能量，满格后再拥抱');return}
-      if(!this.near){this.emit('note','再靠近一点，在同一高度拥抱');return}
+      if(this.revivesLeft===0&&this.living.length<2&&!['eclipse','phoenix'].includes(this.barrier)){
+        this.emit('note','复活次数已耗尽');return;
+      }
+      if(this.charge<this.chargeNeed){this.emit('note','命中敌人积攒同心能量，满格后再拥抱');return}
+      if(!this.near&&!(this.revivesLeft<=0&&this.living.length===1&&['eclipse','phoenix'].includes(this.barrier))){this.emit('note','再靠近一点，在同一高度拥抱');return}
       const echo=this.combo===combos.meteor_reflect;
       const flower=this.combo===combos.bloom_reflect,rewind=this.combo===combos.freeze_reflect;
       const echoes=this.combo===combos.meteor_nova?3:echo?2+Math.min(3,this.attacks.filter(b=>b.type==='orb').length):0;
       if(this.barrier==='phoenix'&&this.seals.length)return;
       if(this.barrier==='eclipse'||this.barrier==='phoenix')this.unseal();
       if(this.prison)this.rescueIce();
-      if(this.combo===combos.freeze_nova){this.freeze+=2;for(const e of this.enemies)e.weak=5}
+      if(this.combo===combos.freeze_nova){this.freezeFor(2);for(const e of this.enemies)e.weak=5}
       this.charge=0;this.hug=.54;this.report.hugs++;
+      this.chargeNeed=Math.min(180,100+25*this.report.hugs);
+      if(this.team.some(h=>h.rune==='bond_spark'))this.spark=6;
       const frost=this.combo===combos.freeze_meteor,winter=this.combo===combos.bloom_freeze;
       const mid=clamp((this.team[0].x+this.team[1].x)/2,30,610);
       const face=this.team[0].x<this.team[1].x?1:-1;
       for(const h of this.team){
         this.cancel(h);const down=!h.hp;
         if(down)this.revive(h);
+        if(!h.hp)continue;
         this.heal(h,winter?h.max:(down?0:2)+this.extraHeal);
         h.dir=h.id?-face:face;h.x=mid-h.dir*12;h.vx=h.vy=0;h.y=Math.min(...this.team.map(a=>a.y));
-        h.shield=Math.max(h.shield,(this.enhanced?4:2.6)+(winter?2:0));
+        h.shield=Math.max(h.shield,(this.enhanced?2.6:1.8)+(winter?1.5:0));
         if(flower){h.mirror=h.flowerMirror=4;h.shield=Math.max(h.shield,4)}
         if(this.combo===combos.nova_reflect){h.cd=0;h.mirror=3}
         if(this.combo===combos.bloom_nova)this.heal(h,3);
@@ -223,7 +294,7 @@
       }
       this.attacks=[];
       const pos={x:mid,y:this.team[0].y-25};
-      if(rewind)this.freeze+=1.5;
+      if(rewind)this.freezeFor(1.5);
       for(let i=0;i<echoes;i++)this.stars.push({...pos,echo:true,delay:i*.12,side:i%2?1:-1});
       if(this.combo===combos.bloom_meteor||this.combo===combos.bloom_nova)this.aura={...pos,r:96,left:3,pulses:3};
       this.emit('bond',{...pos,combo:this.combo.name,frost,winter,echo,flower,rewind});
@@ -241,26 +312,29 @@
       if(e.hp<=0||this.barrier)return;
       // 只计实际扣血。首领在半血处锁血，过量伤害不记入战报。
       const floor=e.boss&&!e.rage?Math.ceil(e.max/2):0;
-      const n=Math.min(e.hp-floor,Math.round(damage*this.armor(e,type,owner)*(e.stun>0?1.6:1)*(this.talent==='fox'&&this.freeze>0?1.2:1)));
+      const glass=e.boss&&this.team[owner]?.rune==='glass_breaker',mastery=this.bestiaryMastery.has(e.kind)?1.12:1;
+      const n=Math.min(e.hp-floor,Math.round(damage*this.armor(e,type,owner)*(e.stun>0?glass?1.85:1.6:1)*(this.talent==='fox'&&this.freeze>0?1.2:1)));
       e.hp-=n;e.flash=.125;
-      if(type==='bond')this.report.bond+=n;
+      if(type==='bond'||owner==='bond')this.report.bond+=n;
       else if(type==='cat')this.report.pet+=n;
       else if(owner===0||owner===1)this.report.damage[owner]+=n;
       this.emit('hit',e,n,type);
-      if(type!=='bond')this.charge=Math.min(100,this.charge+damage*.16);
-      if(!e.hp){this.report.kills[e.kind]++;this.emit('vanish',e);return}
-      if(!e.boss)return;
+      if(type!=='bond')this.gain(damage*.12);
+      if(!e.hp){
+        if(!e.boss&&this.hasContract('volatile'))this.risk('volatile',{x:e.x,y:e.y},{x:e.x,y:e.y},.85,.18,52,2);
+        this.report.kills[e.kind]++;this.emit('vanish',e);return}
+      if(!e.boss){
+        if(!e.stun&&(e.stagger+=damage*stagger*mastery)>=e.limit){e.stun=.45;e.stagger=0;e.action=null}
+        return;
+      }
       if(!e.rage&&e.hp<=floor){
         e.rage=true;this.protect(e);return;
       }
       if(e.stun<=0){
         const double=type==='bell'||type==='bond'&&this.combo===combos.freeze_meteor;
         const claw=this.talent==='cat'&&items[type]?.slot===0;
-        e.stagger+=damage*(double?2:stagger)*this.staggerRate*(claw?1.25:1);
-        if(e.stagger>=e.limit){
-          e.stagger=0;e.stun=2.2;e.action=null;e.wait=.65;
-          this.attacks=[];this.risks=[];this.emit('break',e);
-        }
+        e.stagger+=damage*(double?2:stagger)*this.staggerRate*mastery*(glass?1.35:1)*(claw?1.25:1);
+        if(e.stagger>=e.limit)this.breakGuard(e);
       }
     }
     move(h,key,dt){
@@ -276,9 +350,11 @@
         h.slam=null;h.vy=0;this.emit('dash',h);
       }
       const slow=h.wind&&h.kit[0]==='bow'?.78:1;
-      h.vx=h.dash?h.dashDir*635:ease(h.vx,axis*slow*(h.kit[1]==='feather'?235:196),dt*(this.has('iceFloor')&&h.y===300&&!axis&&!h.follow?425:2040));
+      h.vx=h.dash?h.dashDir*635:ease(h.vx,axis*slow*h.speed*(this.spark?1.15:1),dt*(this.has('iceFloor')&&h.y===300&&!axis&&!h.follow?425:2040));
       if(h.dash)h.dir=h.dashDir;else if(axis)h.dir=axis;
-      if(!h.dash&&h.coyote&&h.buffer){
+      const second=!h.coyote&&!h.ground&&!h.doubleJump&&h.rune==='air_double';
+      if(!h.dash&&(h.coyote||second)&&h.buffer){
+        if(second)h.doubleJump=true;
         h.vy=-431;h.coyote=h.buffer=0;this.emit('jump',h);
       }
       h.x=clamp(h.x+h.vx*dt,16,624);
@@ -288,7 +364,7 @@
       if(h.y<86){h.y=86;h.vy=Math.max(0,h.vy)}
       if(h.vy>=0)for(const p of this.floor){
         if(!p.off&&h.x>=p.x-4&&h.x<=p.x+p.w+4&&old<=p.y&&h.y>=p.y){
-          h.y=p.y;h.vy=0;h.ground=true;h.airDash=false;h.bounces=0;this.onFloor(h,p);
+          h.y=p.y;h.vy=0;h.ground=true;h.doubleJump=false;h.airDash=false;h.bounces=0;this.onFloor(h,p);
           if(h.slam)this.land(h);
           break;
         }
@@ -303,7 +379,7 @@
         h.kit[2]==='reflect'?!h.cd&&!h.mirror&&!this.freeze&&this.incoming(h):
         this.enemies.length>0&&!this.freeze&&this.time>1;
       const key={dir,jump,skill},weapon=h.kit[0],risk=!this.freeze&&this.incoming(h);
-      const foe=this.nearest(h),regroup=this.charge>=96||this.barrier||!foe;
+      const foe=this.nearest(h),regroup=this.charge>=this.chargeNeed-4||this.barrier||!foe;
       if(!regroup){
         if(weapon==='blade'||weapon==='bell'){
           key.dir=Math.abs(foe.x-h.x)>34?Math.sign(foe.x-h.x):0;
@@ -347,20 +423,22 @@
       const id=h.kit[2];
       if(h.cd>0||!h.hp||!this.enemies.length&&id!=='bloom'||this.barrier&&id==='meteor')return;
       h.cd=h.cooldown;h.cast=.45;
+      const scale=(h.skill4?1.15:1)*this.airBonus(h);
+      if(h.skill4)this.gain(8);
       this.emit(id,h);
       if(id==='nova'){
         const c={x:h.x,y:h.y-20};
         this.attacks=this.attacks.filter(b=>b.type!=='orb'||dist(c,b)>202);
-        for(const e of this.enemies)if(dist(c,e)<=202){this.hit(e,36,id,h.id,4);e.weak=3}
+        for(const e of this.enemies)if(dist(c,e)<=202){this.hit(e,36*scale,id,h.id,4);e.weak=3}
       }else if(id==='meteor'){
-        for(let i=0;i<3;i++)this.stars.push({delay:i*.21,side:i-1,id:h.id});
+        for(let i=0;i<3;i++)this.stars.push({delay:i*.21,side:i-1,id:h.id,scale});
       }else if(id==='bloom'){
-        for(const p of this.living){this.heal(p,2);p.shield=Math.max(p.shield,1.4)}
+        for(const p of this.living){this.heal(p,h.skill4?2.3:2);p.shield=Math.max(p.shield,1.4)}
       }else if(id==='reflect'){
-        h.mirror=Math.max(h.mirror,.8);h.shield=Math.max(h.shield,.8);
+        h.reflectScale=scale;h.mirror=Math.max(h.mirror,.8);h.shield=Math.max(h.shield,.8);
       }else{
-        this.freeze+=2.2;
-        for(const e of this.enemies)this.hit(e,34,id,h.id);
+        this.freezeFor(2.2);
+        for(const e of this.enemies)this.hit(e,34*scale,id,h.id);
       }
     }
     nearest(h){
@@ -370,9 +448,10 @@
     cancel(h){
       h.wind=h.follow=h.dash=h.grace=h.spin=0;h.used=false;h.slam=h.pending=null;
     }
-    gain(n){this.charge=Math.min(100,this.charge+n)}
+    gain(n){this.charge=Math.min(this.chargeNeed,this.charge+n*(this.hasContract('dim')?.65:1))}
+    airBonus(h){return h.rune==='air_double'&&!h.ground?1.12:1}
     power(h){
-      return h.power*(h.kit[1]==='pendant'?1.25:h.kit[1]==='twin'&&this.linked?1.15:1);
+      return h.power*this.airBonus(h)*(this.spark?1.22:1)*(h.kit[1]==='pendant'?1.25+h.tier*.05:h.kit[1]==='twin'&&this.linked?1.15+h.tier*.04:1);
     }
     action(h,key,dt){
       const type=h.kit[0],limit=items[type].hold*this.holdRate;
@@ -462,7 +541,7 @@
     }
     shoot(h,mode='tap'){
       const from={x:h.x,y:h.y-19},type=h.kit[0],target=this.nearest(h);
-      const dash=mode==='dash',full=mode==='charge'||mode==='perfect',power=this.power(h)*(h.boost?1.3:1);
+      const dash=mode==='dash',full=mode==='charge'||mode==='perfect',power=this.power(h)*(h.boost?1.3+.08*h.tier:1)*((dash||full)&&h.weapon4?1.15:1);
       h.boost=0;this.strike(from,type==='blade'||type==='bell'?105:72,h);
       h.shots++;h.reload=items[type].cd;h.attack=.2;h.last=mode;
       const aim=target?Math.atan2(target.y-from.y,target.x-from.x):h.dir<0?Math.PI:0;
@@ -489,7 +568,7 @@
         }
       }else if(type==='bell'){
         if(dash){
-          h.spin=.55;h.spinHit=new Set();this.emit('frost',from);
+          h.spinPower=power;h.spin=.55;h.spinHit=new Set();this.emit('frost',from);
         }else if(full){
           this.area(h,from,212,(44+19*h.bells.length)*power);
           h.bells=[];
@@ -507,9 +586,9 @@
       }else{
         const mate=this.team[1-h.id];
         if(dash&&h.dashDir*(mate.x-h.x)>=0){
-          this.boom(h,true);
+          this.boom(h,true,power);
         }else if(full){
-          h.anchor={...from,left:3};h.string=3;this.emit('anchor',from);
+          h.anchor={...from,left:3,power};h.string=3;this.emit('anchor',from);
         }else{
           h.string=2.2;
           for(const note of [-1,1])this.launch(h,from,aim,525,(dash?22:10)*power,{note,radius:11});
@@ -574,9 +653,9 @@
           this.hit(e,(dash?32:48)*(perfect?1.45:1)*power,'bow',h.id,2);
       }
     }
-    boom(h,shield){
+    boom(h,shield,power=this.power(h)){
       const mate=this.team[1-h.id],c={x:(h.x+mate.x)/2,y:(h.y+mate.y)/2-19};
-      this.area(h,c,190,48*this.power(h),2);
+      this.area(h,c,190,48*power,2);
       h.string=h.taut=0;h.anchor=null;
       if(shield)for(const p of this.living)p.shield=Math.max(p.shield,.85);
       this.emit('boom',c);
@@ -586,10 +665,10 @@
       return h.anchor?[[a,b],[a,h.anchor],[b,h.anchor]]:[[a,b]];
     }
     sustain(h,dt){
-      const power=this.power(h),c={x:h.x,y:h.y-19};
+      const power=h.anchor?.power||this.power(h),c={x:h.x,y:h.y-19};
       if(h.kit[0]==='bell'){
         if(h.spin)for(const e of this.enemies)if(dist(e,c)<102&&!h.spinHit.has(e)){
-          this.hit(e,34*power,'bell',h.id);h.spinHit.add(e);
+          this.hit(e,34*(h.spinPower||power),'bell',h.id);h.spinHit.add(e);
         }
         h.bells=h.bells.filter((b,i)=>{
           const a=this.time*(h.spin?14:4)+i*2*Math.PI/h.bells.length;
@@ -603,7 +682,7 @@
       if(!mate.hp||!h.string&&!h.anchor){h.taut=0;return}
       const d=dist(h,mate),side=Math.sign(h.x-mate.x);
       if(d>240&&!h.taut)h.taut=side;
-      if(h.taut&&(d<100||side!==h.taut)){this.boom(h,false);return}
+      if(h.taut&&(d<100||side!==h.taut)){this.boom(h,false,power);return}
       if(h.pulse||this.barrier)return;
       h.pulse=.16;
       const segments=this.strings(h);
@@ -624,7 +703,7 @@
         const target=this.enemies.find(e=>e.hp>0);
         if(!target)continue;
         if(s.echo)this.bullets.push({type:'echo',x:s.x,y:s.y,target,damage:18,bend:s.side*1.1,age:0});
-        else this.bullets.push({type:'meteor',id:s.id,x:target.x-68+s.side*52,y:-20,target,damage:24,bend:0,age:0});
+        else this.bullets.push({type:'meteor',id:s.id,x:target.x-68+s.side*52,y:-20,target,damage:24*(s.scale||1),bend:0,age:0});
       }
       this.stars=this.stars.filter(s=>s.delay>0);
       // 碰撞可在遍历中追加反弹弹体，留到下一模拟步。
@@ -639,7 +718,8 @@
         const speed=b.type==='meteor'||b.comet?615:b.type==='echo'||b.type==='reflect'?560:437;
         b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;
         b.x+=b.vx*dt;b.y+=b.vy*dt;
-        this.pop(b,20,b.id);
+        // 合体追弹没有个人编号，引爆泡泡计入合体伤害，仍按泡泡规则充能。
+        this.pop(b,20,b.type==='echo'?'bond':b.id);
         if(dist(e,b)>(e.boss?27:13))return true;
         this.hit(e,b.damage,b.type==='echo'?'bond':b.type,b.id);
         if(b.comet)for(const m of this.enemies)if(m!==e&&dist(e,m)<112)this.hit(m,b.damage,b.type,b.id);
@@ -684,7 +764,12 @@
       if(!p.hp||!p.grace&&(p.inv||p.shield))return;
       if(p.grace)p.dashCD=decay(p.dashCD,.4);
       this.report.dodges[p.id]++;
-      this.charge=Math.min(100,this.charge+6+(p.grace&&this.talent==='otter'?4:0));
+      this.gain(6+(p.grace&&this.talent==='otter'?4:0));
+      if(p.grace)this.resonate(p);
+      if(p.rune==='evade_bolt'){
+        this.gain(4);const target=this.nearest(p);
+        if(target)for(const bend of [-1,1])this.bullets.push({type:'wand',id:p.id,x:p.x,y:p.y-20,target,damage:18*p.power,bend,age:0});
+      }
       this.emit('dodge',p,p.grace&&this.talent==='otter'?10:6);
     }
     release(e,a){
@@ -694,7 +779,7 @@
       // 冲刺和冰浪还要等到真正越过角色才给奖励，避免跳早落地挨打也计闪避。
       for(const p of this.living)if(threatened(a,p))a.risk&=~(1<<p.id);
       if(type==='fan'){
-        const speed=(e.boss?193:142)*(e.rage?1.19:1)*(this.hard?1.17:1);
+        const speed=(e.boss?193:142)*(e.rage?1.19:1)*(this.hard?1.17:1)*(this.hasContract("swift")?1.15:1);
         const angle=Math.atan2(y-e.y,x-e.x);
         for(let i=0;i<a.n;i++){
           const r=angle+(i-(a.n-1)/2)*a.spread;
@@ -720,7 +805,7 @@
     }
     recover(e){
       e.action=null;
-      e.wait=(e.boss?(e.rage?.57:1.08):1.73+e.k*.29)*(this.hard?.75:1);
+      e.wait=(e.boss?(e.rage?.57:1.08):1.73+e.k*.29)*(this.hard?.68:1)*(this.hasContract("swift")?.8:1);
     }
     enemy(e,dt){
       if(this.barrier)return;
@@ -765,9 +850,9 @@
       const target=this.enemies.find(e=>e.hp&&e.k===b.sender)||this.enemies.find(e=>e.hp);
       if(!target)return;
       (b.source||b).resolved|=1<<p.id;
-      this.bullets.push({type:'reflect',x:b.x,y:b.y,vx:-b.vx,vy:-b.vy,id:p.id,target,damage:44,bend:0,age:0});
+      this.bullets.push({type:'reflect',x:b.x,y:b.y,vx:-b.vx,vy:-b.vy,id:p.id,target,damage:44*(p.reflectScale||1),bend:0,age:0});
       if(p.flowerMirror)this.heal(p,1);
-      this.emit('rebound',p);
+      this.resonate(p);this.emit('rebound',p);
     }
     contact(p,a,damage){
       if(p.grace){this.dodge(p,a);a.evaded=(a.evaded||0)|(1<<p.id)}
@@ -823,7 +908,7 @@
           this.emit('fluff',p,overflow);
         }
       }else if(id==='fox'){
-        this.freeze+=.6+lv*.15;this.petWait=15-lv;
+        this.freezeFor(.6+lv*.15);this.petWait=15-lv;
       }else{
         this.hit(this.enemies.find(e=>e.hp),15+5*lv,'cat');this.petWait=7;
       }
@@ -845,6 +930,12 @@
         }
         return;
       }
+      this.spark=decay(this.spark,dt);
+      if(this.level.boss&&this.enemies.length&&this.hasContract('volatile')&&(this.fallClock-=dt)<=0){
+        this.fallClock+=18;
+        const h=this.living[0];
+        if(h){const p={x:h.x,y:h.y-20};this.risk('starfall',p,p,1.1,.2,38,2)}
+      }
       this.terrain(dt);
       this.hug=decay(this.hug,dt);
       this.healAura(dt);
@@ -852,7 +943,7 @@
       const lead=this.living[0];
       for(const h of this.team){
         for(const s of ['cd','reload','shield','inv','cast','attack','mirror','flowerMirror','dashCD','dash','grace','follow','chain','spin','pulse','string'])h[s]=decay(h[s],dt);
-        if(!h.dash&&Math.abs(h.vx)>235)h.vx=0;
+        if(!h.dash&&Math.abs(h.vx)>h.speed*(this.spark?1.15:1))h.vx=0;
         let key=keys[h.id]||{};
         if(this.solo){
           if(h===lead)key={...keys[0],skill:keys[0].skill||key.skill};
@@ -867,11 +958,11 @@
         if(h.hp&&!this.hug)this.action(h,key,dt);
         this.interact(h);
         if(h.hp&&this.pickup&&Math.abs(h.x-this.pickup.x)<25&&Math.abs(h.y-21-this.pickup.y)<31){
-          this.emit('pickup',this.pickup,this.starGain);this.pickup=null;this.charge=Math.min(100,this.charge+this.starGain);
+          this.emit('pickup',this.pickup,this.starGain);this.pickup=null;this.gain(this.starGain);
         }
         if(!h.hp){
-          h.rescue=this.near?h.rescue+dt:0;
-          if(h.rescue>=this.rescueTime-1e-8)this.revive(h);
+          h.rescue=this.revivesLeft>0&&this.near?h.rescue+dt:0;
+          if(h.rescue>=this.currentRescueTime-1e-8)this.revive(h);
         }
       }
       for(const h of this.living)this.sustain(h,dt);
@@ -905,9 +996,10 @@
     }
     finish(result){
       this.result=result;
+      if(result==='win'&&!this.trial&&!this.endless)this.grade=gradeFor(this);
       this.emit(result);
     }
   }
-  window.StarBattle={Battle,items,names,stages,defaults,hpFor,skillCD,levelAt,comboFor,itemOpen,itemHint,petTalents};
+  window.StarBattle={Battle,heroStats,contracts,runes,gradeFor,items,names,stages,defaults,hpFor,skillCD,levelAt,comboFor,itemOpen,itemHint,petTalents};
   if(typeof module==='object'&&module.exports){require('./star-acts.js');require('./star-dawn.js')}
 })();

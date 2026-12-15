@@ -82,7 +82,7 @@ const assert=require('node:assert/strict');
       push(2,[],.74,0,16);push(2,[],.38,0,7);
       expect(key('KeyD')&&!key('ArrowRight'),'solo movement and stick hysteresis');
       push(2,[0],.82,0,21);push(2);
-      expect($('#enemy-info').innerText.includes('已拾取'),'jump and movement collect a star');
+      expect(/1\/2 波 · 清敌\s*$/.test($('#enemy-info').innerText),'jump and movement collect a star');
       push(2,[2],0,0,32);expect(key('KeyE'),'X holds charge');push(2);expect(!key('KeyE'),'X release');
       push(2,[1]);expect(key('KeyQ'),'B dash');push(2);
       push(2,[3,4]);expect(key('KeyS')&&key('ArrowDown'),'Y and solo LB skill keys');

@@ -48,6 +48,16 @@
     {top:navy,legs:ink,print:'star'},
     {top:silk,legs:khaki,tee:true,print:'heart'},
   ];
+  // 12–17 两人共用主题色，头饰、披风和裙摆随角色动作绘制。
+  const gala=[
+    ['#235478','#1185bc','#4bd5e4','#d3ffff'],['#935332','#d9933e','#ffdc88','#fff7de'],
+    ['#221e62','#4035aa','#797bf4','#90eaff'],['#95253c','#e64721','#ff902b','#fff38b'],
+    ['#360f55','#7f2175','#d950ac','#ffb4ed'],['#bc7725','#ffc43e','#fff59b','#fffde8']
+  ];
+  gala.forEach((top,i)=>{
+    const trim=[silk,rose,blue,apricot,navy,sky][i],base={top,sleeve:trim,scarf:trim,emblem:i,print:i?'star':'v'};
+    girl.push({...base,dress:true});boy.push({...base,legs:i===1?silk:ink,coat:true,boots:true});
+  });
   const facePaint = {
     '#':edge, a:'#e77b77',b:'#ffb18d',c:'#ffd2ac',d:'#ffe2be',e:'#ffeacc',
     p:'#ff8a87',q:'#ffc0a1',t:'#fff4df',s:'#913959',v:'#ec6177',
@@ -391,7 +401,12 @@
       if(hug) stamp(2,18,['s..s','.ss.'],facePaint);
       else if (isAir || !id) stamp(3,19,['sss','.v.'],facePaint);
       else stamp(2,19,['l..l','.ss.'],facePaint);
-      if(kit.kitten) {
+      if(kit.emblem!=null){
+        const badge=[['.wwwww.','wwwwwww','bbbbbbb'],['...y...','..yyy..','.ywyyy.','yyyyyyy','...w...'],
+          ['....ww.','...ww..','..ww..w','.wwwww.','..y....'],['y..y..y','yy.y.yy','.yyyyy.','..ywy..'],
+          ['..www..','.ww....','.ww..y.','..www..'],['...y...','y.ywy.y','yyyyyyy','.ywywy.','.yyyyy.']][kit.emblem];
+        stamp(kit.emblem===5?-3:-10,-4,badge,{w:silk[3],y:'#ffc842',b:sky[1]});
+      }else if(kit.kitten) {
         // Cat ear clips follow the same tilt as the fringe, including during hugs.
         const ear=['.##......','#hw#.....','#hwh#....','#hrrh#...','#hrrrh#..','#hrrrrh#.','#hoooohh#','.#######.'];
         const colors={'#':edge,h:apricot[2],w:apricot[3],o:apricot[1],r:rose[3]};
@@ -399,6 +414,13 @@
         stamp(4,-5,ear.map(row=>row.split('').reverse().join('')),colors);
       } else if(!id) stamp(-16,7,bow,bowPaint);
       g.restore();
+    }
+    if(kit.emblem!=null){
+      for(let j=0;j<12+kit.emblem;j++){
+        const x=-5-Math.floor(j*(.52+kit.emblem*.055));
+        rect(x,24+j,7,1,top[1]);rect(x,24+j,2,1,kit.sleeve[2]);
+        if(j%4===2)rect(x+3,24+j,1,1,top[3]);
+      }
     }
     if(!id) hairTail();
     arm(false,farHand);

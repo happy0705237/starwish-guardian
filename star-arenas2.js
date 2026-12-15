@@ -158,7 +158,7 @@
     if(g.lamp){
       const {x,y,hp,left}=g.lamp;
       box(x-5,y,10,31,'#6f3143');light(x,y,48,'#ffcf51');icon('nova',x,y,40);
-      box(x-32,y-36,64,12,'#361a46');box(x-30,y-34,hp*6,4,'#ff7280');box(x-30,y-29,60-left*5,3,'#ffe08d');
+      box(x-32,y-36,64,12,'#361a46');box(x-30,y-34,hp*5,4,'#ff7280');box(x-30,y-29,60-left*60/(g.hard?28:24),3,'#ffe08d');
     }
     const beam=(a,b,k,w)=>{
       c.save();c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.lineWidth=w;c.strokeStyle=k;c.stroke();c.restore();
@@ -181,6 +181,12 @@
     for(const r of g.risks){
       const {a,b,type,age}=r;
       if(type==='wind')continue;
+      if(type==='volatile'||type==='starfall'){
+        const w=r.width;ring(a.x,a.y,w,w,'#ff315d',3);
+        if(age<0){const k=w*(1+age/(type==='volatile'?.85:1.1));ring(a.x,a.y,k,k,'#ffac71',2)}
+        else light(a.x,a.y,w*1.5,'#ff6023');
+        star(a.x,a.y,age<0?6:16);continue;
+      }
       if(type==='vortex'){
         light(a.x,a.y,112,'#6f24a9');
         for(let j=0;j<150;j++)box(a.x+cos(t*4+j*.12)*j*.6,a.y+sin(t*4+j*.12)*j*.41,3,3,'#f0acff');

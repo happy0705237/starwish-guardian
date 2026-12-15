@@ -28,7 +28,7 @@ function hug(g){g.charge=100;g.bond()}
   assert.equal(flowers.aura,null);assert.deepEqual(flowers.team.map(h=>h.hp),[6,3]);
   const warm=combo('freeze','bloom',{enhanced:true});
   warm.team[0].hp=0;warm.team[1].hp=1;hug(warm);
-  assert.ok(warm.team.every(h=>h.hp===h.max&&h.shield===6));
+  assert.ok(warm.team.every(h=>h.hp===h.max&&h.shield===4.1));
   assert.deepEqual(warm.report.rescues,[0,1]);
   const last=new Battle(5,{retry:true,gear:gear('freeze','meteor')});
   const boss=last.enemies[0];
@@ -46,11 +46,11 @@ function hug(g){g.charge=100;g.bond()}
     outfits:[0,null],retry:true,blessings:['might','haste','haste']},(...args)=>events.push(args));
   const [a,b]=g.team;
   assert.equal(g.charge,15);assert.equal(g.retry,true);assert.deepEqual(g.outfits,[0,null]);
-  assert.deepEqual([a.max,b.max],[10,8]);near(a.power,1.18);near(a.cooldown,8*.92*.8*.8);
+  assert.deepEqual([a.max,b.max],[9,8]);near(a.power,1.18);near(a.cooldown,8*.92*.8*.8);
   near(g.petWait,5*.92);g.petWait=0;g.assist(dt);
   assert.equal(g.report.pet,25);near(g.petWait,7*.92);
   g.started=true;g.pickup={x:a.x,y:a.y-21};b.hp=0;
-  g.step(dt);assert.equal(events.find(e=>e[0]==='pickup')[2],25);assert.equal(g.charge,44);
+  g.step(dt);assert.equal(events.find(e=>e[0]==='pickup')[2],25);assert.equal(g.charge,43);
   for(let i=1;i<95;i++)g.step(dt);
   assert.equal(b.hp,0);g.step(dt);assert.equal(b.hp,3);
   assert.deepEqual(g.report.rescues,[1,0]);
@@ -109,7 +109,7 @@ function hug(g){g.charge=100;g.bond()}
 }
 {
   for(const hard of [false,true])for(const [index,level] of stages.entries()){
-    const options={solo:!hard,hard,gear:hard?loadout(index,true):defaults,enhanced:hard||index>=5,pet:{id:'cat',lv:1}};
+    const options={solo:!hard,hard,gear:hard?loadout(index,true):defaults,level:hard?11:Math.min(9,1+index),ranks:hard?{fan:4,bow:3,scarf:2,pendant:3,meteor:2}:index>=6?{wand:2,scarf:1,feather:1}:{},enhanced:hard||index>=5,pet:{id:'cat',lv:hard?5:1}};
     const g=new Battle(index,options);
     let hp=0;
     const seen=new Set();
@@ -122,9 +122,10 @@ function hug(g){g.charge=100;g.bond()}
     }
     const {damage,bond,pet,kills}=g.report;
     assert.equal(g.result,'win',level.title);
-    assert.equal(damage[0]+damage[1]+bond+pet,hp,level.title);
+    // 守灯以倒计时结束为胜，未击杀的敌人保留剩余生命。
+    assert.equal(damage[0]+damage[1]+bond+pet,hp-g.enemies.reduce((n,e)=>n+e.hp,0),level.title);
     for(const [id,n] of Object.entries(kills)){
-      const expected=level.boss?[level.boss]:g.level.waves.flat();
+      const expected=Array.from(seen).filter(e=>!e.hp).map(e=>e.kind);
       assert.equal(n,expected.filter(k=>k===id).length);
     }
   }
